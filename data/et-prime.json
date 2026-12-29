@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Prime & Mint",
- "generated_at": "2026-12-29T17:36:53Z",
+ "generated_at": "2026-12-29T20:56:54Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -179,7 +179,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T16:47:05Z",
+   "sample_date": "2026-12-29T19:13:35Z",
    "error": null
   },
   {
@@ -189,7 +189,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T16:19:27Z",
+   "sample_date": "2026-12-29T19:32:16Z",
    "error": null
   },
   {
@@ -199,11 +199,113 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T17:22:01Z",
+   "sample_date": "2026-12-29T18:33:34Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "46bd49e34d90",
+   "title": "Dollar reaches 22-month high as Fed minutes loom",
+   "link": "https://www.livemint.com/market/dollar-reaches-22-month-high-as-fed-minutes-loom-11798572737309.html",
+   "summary": "GLOBAL-FOREX/ (UPDATE 6):FOREX-Dollar reaches 22-month high as Fed minutes loom",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-29T19:32:16Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T20:56:54Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "a0fb733837f6",
+   "title": "Will businesses risk losing ITC over RCM lapses from Jan 2027? Experts explain potential e-invoicing compliance gaps",
+   "link": "https://www.livemint.com/companies/news/will-businesses-risk-losing-itc-over-rcm-lapses-from-jan-2027-experts-explain-potential-e-invoicing-compliance-gaps-11798568661764.html",
+   "summary": "The GST Network has introduced two new reporting categories,&nbsp;RCM on Domestic&nbsp;and RCM on Import of Services, for these transactions. The facility was made available in the sandbox environment from December 15 to 31, 2026, for testing and voluntary IRN generation",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-29T19:13:35Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T20:56:54Z",
+   "topics": [
+    "GST"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "cf17ea466091",
+   "title": "Google says hacker stole code of two Gemini AI models in data breach",
+   "link": "https://www.livemint.com/companies/google-says-hacker-stole-code-of-two-gemini-ai-models-in-data-breach-11798570446119.html",
+   "summary": "ALPHABET-GEMINI-AI:Google says hacker stole code of two Gemini AI models in data breach",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-29T18:54:05Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T20:56:54Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "4fd39fb42a2c",
+   "title": "US 10-year yield highest in nearly a month, 7-year-note auction sees lukewarm demand",
+   "link": "https://www.livemint.com/market/us-10-year-yield-highest-in-nearly-a-month-7-year-note-auction-sees-lukewarm-demand-11798569218318.html",
+   "summary": "USA-BONDS/ (UPDATE 1):TREASURIES-US 10-year yield highest in nearly a month, 7-year-note auction sees lukewarm demand",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-29T18:33:37Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T20:56:54Z",
+   "topics": [],
+   "val_score": 1,
+   "val_signals": [
+    "Rates & macro"
+   ]
+  },
+  {
+   "id": "001ab457d38a",
+   "title": "What is ₹1.5 lakh PM-RAHAT scheme? 10,923 accident victims lost cashless cover: MoRTH data in Lok Sabha — here’s why",
+   "link": "https://www.livemint.com/money/what-is-1-5-lakh-pm-rahat-scheme-10-923-accident-victims-lost-cashless-cover-morth-data-in-lok-sabha-here-s-why-11798565960491.html",
+   "summary": "PM-RAHAT provides eligible road accident victims with cashless treatment of up to ₹1.5 lakh for seven days, aiming to ensure care during the critical Golden Hour. 10,923 beneficiaries were discharged from the programme. Here's why.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T18:33:34Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T20:56:54Z",
+   "topics": [
+    "Budget / policy"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "c6c66dddbb1f",
+   "title": "Credit card rewards: Are cashback, points and vouchers making you spend more? How to know if the benefits are worth it",
+   "link": "https://www.livemint.com/money/personal-finance/credit-card-rewards-are-cashback-points-and-vouchers-making-you-spend-more-how-to-know-if-the-benefits-are-worth-it-11798558261260.html",
+   "summary": "Credit card rewards can encourage overspending, while annual fees, redemption charges and high interest rates can erode their value. Here's how consumers can assess whether cashback and reward points are worth it.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T18:03:26Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T20:56:54Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "750c4d8cdec3",
    "title": "Man shocked by ₹1.75 lakh mobile bill after 6-day Nepal trip; NCDRC orders telecom firm to pay ₹25,000",
