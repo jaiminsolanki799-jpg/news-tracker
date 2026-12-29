@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Prime & Mint",
- "generated_at": "2026-12-29T15:07:11Z",
+ "generated_at": "2026-12-29T15:38:58Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -179,7 +179,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T14:47:28Z",
+   "sample_date": "2026-12-29T15:35:36Z",
    "error": null
   },
   {
@@ -199,11 +199,95 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T14:40:52Z",
+   "sample_date": "2026-12-29T15:37:30Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "02f6a3442af7",
+   "title": "Have you taken a gold loan? A 29% fall in gold prices could trigger margin calls and put your jewellery at risk",
+   "link": "https://www.livemint.com/money/personal-finance/have-you-taken-a-gold-loan-a-29-fall-in-gold-prices-could-trigger-margin-calls-and-put-your-jewellery-at-risk-11798557788216.html",
+   "summary": "Gold loans surged 73% in 2026, but a sharp correction in gold prices is putting borrowers at risk of margin calls and jewellery auctions. Here's why lenders are demanding additional collateral and what borrowers should do.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T15:37:30Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T15:38:58Z",
+   "topics": [
+    "RBI / banking"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "e78cad8df92c",
+   "title": "Investing in 2027? 5 investment options Indian investors should watch - from mutual funds to gold ETFs; list",
+   "link": "https://www.livemint.com/money/personal-finance/investing-in-2027-5-investment-options-indian-investors-should-watch-from-mutual-funds-to-gold-etfs-list-11798555566840.html",
+   "summary": "The company expects 2027 to offer investment opportunities across different asset classes. It has stressed the importance of diversifying portfolios and following disciplined investment strategies to manage market uncertainty.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T15:37:10Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T15:38:58Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "517d8da29771",
+   "title": "Three extensions, no take-off: SpiceJet flights grounded till 21 January",
+   "link": "https://www.livemint.com/companies/news/three-extensions-no-take-off-spicejet-flights-grounded-till-21-january-11798555998688.html",
+   "summary": "The airline has pushed back its restart deadline for a third time as funding remains elusive, while unpaid salaries, vendor dues, and aircraft repossessions compound its troubles.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-29T15:35:36Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T15:38:58Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "ee3e00d73a16",
+   "title": "Regulator eases Sir Ratan Tata Trust freeze partially; wants two of its three trustees to give up life tenure",
+   "link": "https://www.livemint.com/companies/sir-ratan-tata-trust-freeze-lifted-charity-commissioner-section-30a-tata-sons-agm-11798554034073.html",
+   "summary": "The Charity Commissioner partly lifted a seven-month freeze on Sir Ratan Tata Trust, allowing it to meet and appoint three trustees by 15 January. The order also requires two of its three current lifetime trustees to relinquish permanent status.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-29T15:17:02Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T15:38:58Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "ab7234b2407c",
+   "title": "Jio Financial gets Irdai nod to start general insurance business with Allianz",
+   "link": "https://www.livemint.com/companies/news/jio-financial-gets-irdai-nod-to-start-general-insurance-business-with-allianz-11798554500103.html",
+   "summary": "A 50:50 venture with Germany's Allianz will add direct underwriting to Jio Financial's insurance distribution and reinsurance businesses.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-29T15:08:32Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T15:38:58Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "f01b56bc2ebb",
    "title": "HDFC Bank lawsuit: US court picks Dutch fund as lead plaintiff over alleged MSRDC payments- What is the case?",
