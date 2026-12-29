@@ -1,11 +1,13 @@
 name: Refresh news
 
-# Fetches the feeds listed in sources.json and commits the updated data files.
-# GitHub Pages then serves those files to the dashboards.
+# Fetches the feeds and pages listed in sources.json and commits the updated data
+# files. GitHub Pages then serves those files to the dashboards.
 #
 # Keep this a plain scheduled job. One short run does the work and ends.
 # It must never start another run of itself, never wait inside the runner,
-# and never need a personal access token. CI checks these three rules.
+# and never need a personal access token or any other secret. CI looks for the
+# obvious forms of these three, but it is a tripwire, not proof: read every change
+# to this file line by line.
 
 on:
   schedule:

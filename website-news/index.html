@@ -5,17 +5,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#f7f1e5">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Startup and technology edition of a personal reading list.">
 <title>Startups &amp; Tech · The News Desk</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap">
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/theme.js"></script>
-<script src="../assets/app.js" defer></script>
+<link rel="stylesheet" media="print" data-fonts href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css?v=2">
+<script src="../assets/theme.js?v=2"></script>
+<script src="../assets/app.js?v=2" defer></script>
 </head>
 <body data-dashboard="website-news">
 <a class="skip-link" href="#list">Skip to the stories</a>
@@ -35,6 +37,7 @@
   </div>
   <h1 class="masthead-title">Startups &amp; Tech</h1>
   <p class="tagline">The CapTable <span class="sep">·</span> YourStory <span class="sep">·</span> StartupTalky <span class="sep">·</span> Entrackr <span class="sep">·</span> TechCrunch</p>
+  <p class="masthead-note">Personal reading list <span class="sep">·</span> not affiliated with any publisher</p>
   <div class="masthead-meta">
     <p class="dateline" id="dateline"></p>
     <p class="updated" id="updated" aria-live="polite"></p>
@@ -80,9 +83,8 @@
           <span class="filter-label" id="topic-label">Topic</span>
           <div class="chips" id="chips-topic" role="group" aria-labelledby="topic-label"></div>
         </div>
-        <div class="filter-row">
-          <span class="filter-label" id="source-label">Source</span>
-          <div class="chips" id="chips-source" role="group" aria-labelledby="source-label"></div>
+        <div class="filters-done">
+          <button type="button" class="btn btn-primary" id="filters-done">Show stories</button>
         </div>
       </div>
     </details>
@@ -112,7 +114,7 @@
 
 <footer class="footer">
   <p>Personal reading list. Not affiliated with any publisher. Headlines link to the original articles.</p>
-  <p class="footer-links"><a href="../">Front page</a><a href="../et-prime/">Prime &amp; Mint</a><a href="../website-news/" aria-current="page">Startups &amp; Tech</a></p>
+  <p class="footer-links"><a href="../">Front page</a><a href="../et-prime/">Business Desk</a><a href="../website-news/" aria-current="page">Startups &amp; Tech</a></p>
 </footer>
 
 <button type="button" class="top" id="top" aria-label="Back to top" hidden>
@@ -163,8 +165,8 @@
     <pre class="ai-prompt-text" id="ai-prompt"></pre>
   </details>
 
-  <div class="ai-inpage">
-    <p class="sheet-label">Or get the answer on this page</p>
+  <details class="ai-inpage" id="ai-inpage">
+    <summary>Answer on this page with your own Gemini key</summary>
     <div class="ai-key" id="ai-key-wrap">
       <div class="ai-key-form">
         <label for="ai-key">Your Gemini API key</label>
@@ -176,9 +178,9 @@
       </div>
       <p class="ai-key-saved">A Gemini key is saved in this browser. <button type="button" class="link-btn" id="ai-key-clear">Remove key</button></p>
     </div>
-    <button type="button" class="btn btn-primary" id="ai-run">Answer here with Gemini</button>
+    <button type="button" class="btn" id="ai-run">Answer here with Gemini</button>
     <div class="ai-answer" id="ai-answer" aria-live="polite"></div>
-  </div>
+  </details>
 </section>
 </body>
 </html>

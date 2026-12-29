@@ -41,15 +41,77 @@ jobs:
               print("ok", path)
           PY
 
-      - name: Refresh workflow stays a plain scheduled job
+      - name: README states the real number of requests
         run: |
-          # The refresh must not restart itself, wait inside the runner, or use a token.
-          f=.github/workflows/refresh.yml
+          python3 - <<'PY'
+          # The README tells publishers how many requests one refresh makes. Count them
+          # from sources.json: one for each source, plus one robots.txt for each website
+          # whose page (type "html") is read. Every "N requests" in the two files must agree.
+          import json, re, sys
+          from urllib.parse import urlsplit
+          with open("sources.json", encoding="utf-8") as fh:
+              dashboards = json.load(fh)["dashboards"]
+          sources = [source for dash in dashboards.values() for source in dash["sources"]]
+          sites = {urlsplit(source["url"]).netloc.lower() for source in sources if source.get("type") == "html"}
+          total = len(sources) + len(sites)
+          bad = False
+          for path in ("README.md", "CLAUDE.md"):
+              with open(path, encoding="utf-8") as fh:
+                  stated = re.findall(r"(\d+) requests", fh.read())
+              if not stated or any(int(number) != total for number in stated):
+                  print(f"::error file={path}::{path} must say \"{total} requests\" ({len(sources)} sources "
+                        f"plus {len(sites)} robots.txt, counted from sources.json); it says: {stated or 'nothing'}.")
+                  bad = True
+              else:
+                  print("ok", path, "says", total, "requests")
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Workflows stay plain jobs
+        run: |
+          # A tripwire, not proof. In every workflow file it looks for the obvious forms
+          # of three forbidden things: starting or re-running a workflow, waiting inside
+          # the runner, and using a token or secret of our own. See "Rules" in CLAUDE.md.
+          # One letter of each word searched for is in [brackets], so that this step,
+          # which is searched like everything else, does not find itself.
           bad=0
-          for pattern in '/dispatches' 'repository_dispatch' 'workflow_run' 'gh workflow run' 'sleep ' 'secrets\.'; do
-            if grep -nE -- "$pattern" "$f" | grep -vE '^[0-9]+:\s*#'; then
-              echo "::error file=$f::Found '$pattern'. Keep the refresh a plain scheduled job."
-              bad=1
-            fi
+          find_in() {   # find_in '<pattern>': the lines of $code that match, as number:text
+            printf '%s\n' "$code" | grep -niE -- "$1" || true
+          }
+          report() {    # report '<what is wrong>' '<lines found>'
+            [ -n "$2" ] || return 0
+            bad=1
+            while IFS=: read -r number _; do
+              echo "::error file=$f,line=$number::$1 Line $number: $(sed -n "${number}p" "$f")"
+            done <<< "$2"
+          }
+          for f in .github/workflows/*.yml .github/workflows/*.yaml; do
+            [ -e "$f" ] || continue
+            # Blank out what is never run: comment lines, a comment at the end of a line
+            # (only when no quote or backslash comes before it, so nothing can hide
+            # behind a '#' inside a string), "name:" lines and the Run-workflow trigger.
+            # GitHub's own built-in token is not a personal token: that one name passes.
+            code=$(sed -E \
+              -e 's/^[[:space:]]*#.*$//' \
+              -e 's/^([^"'\''#\\]*[[:space:]])#.*$/\1/' \
+              -e 's/^[[:space:]]*(-[[:space:]]+)?name:[[:space:]].*$//' \
+              -e 's/^[[:space:]]*workflow_dis[p]atch:[[:space:]]*$//' \
+              -e 's/s[e]crets\.GITHUB_TOKEN([^[:alnum:]_]|$)/built-in-token\1/g' "$f")
+            report "This starts another run." "$(find_in 'dis[p]atch')"
+            report "This chains one workflow to another." "$(find_in 'workflow_(r[u]n|c[a]ll)')"
+            report "This drives workflows from inside a run." \
+              "$(find_in '(^|[^[:alnum:]_-])gh[[:space:]]+(workflow|run)([[:space:]]|$)')"
+            report "This runs a finished run again." "$(find_in 'rer[u]n')"
+            report "This waits inside the runner." "$(find_in 'sl[e]ep')"
+            report "This waits inside the runner." "$(find_in 'tail[[:space:]]+-f')"
+            report "This waits inside the runner." "$(find_in 'setTim[e]out')"
+            report "This uses a token or secret of our own." "$(find_in 's[e]crets')"
+            # Other people's actions can do all three out of sight: only GitHub's own are used.
+            report "Only GitHub's own actions (actions/...) may be used." \
+              "$(find_in '(^|[^[:alnum:]_-])us[e]s:' | grep -vE 'us[e]s:[[:space:]]*["'\'']?actions/' || true)"
           done
+          if [ "$bad" != 0 ]; then
+            echo "Keep every workflow a plain job. If a line named above is harmless, reword it."
+            echo "The Run-workflow trigger is accepted only as a line of its own."
+          fi
           exit $bad

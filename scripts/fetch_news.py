@@ -5,7 +5,9 @@ What this script does, in plain words
 -------------------------------------
 1. Reads ``sources.json``: the list of websites, the topic keywords and the
    valuation-desk keywords.
-2. Downloads every feed or page, one after the other.
+2. Downloads every feed or page, one after the other, pausing a second before asking
+   the same website again. A web page (not a feed) is read only when the site's
+   robots.txt allows it.
 3. Turns each story into one tidy record: headline, link, summary, date and tags.
 4. Mixes the new stories with the ones saved earlier, drops anything older than the
    retention period, and writes ``data/<dashboard>.json`` for the website to read.
@@ -25,24 +27,32 @@ the data file, where the dashboard's status panel shows it.
 from __future__ import annotations
 
 import argparse
+import codecs
+import contextlib
 import functools
 import hashlib
 import html
 import http.client
+import ipaddress
 import json
 import os
 import re
+import signal
+import socket
 import sys
 import tempfile
+import threading
 import time
 import traceback
 import urllib.error
 import urllib.request
+import urllib.robotparser
 import xml.etree.ElementTree as ET
 import zlib
+from collections.abc import Callable, Iterator
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from html.entities import name2codepoint
+from html.entities import html5, name2codepoint
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -60,16 +70,29 @@ NAIVE_TZ = timezone(timedelta(hours=5, minutes=30))  # a date with no time zone 
 MAX_BYTES = 5 * 1024 * 1024       # never keep more than 5 MB of one response
 REQUEST_TIMEOUT = 15              # seconds allowed for one request
 RETRY_PAUSE = 0.5                 # seconds to wait before the single retry
+POLITE_PAUSE = 1.0                # seconds to wait before asking the same website again
 TIME_BUDGET_SECONDS = 240         # the whole run must finish its downloads within this
+SOURCE_TIME_LIMIT = 90            # seconds one source may take in all; the last line of defence
 BUDGET_ERROR = "skipped: time budget used up"
+ROBOTS_DENIED = "not allowed by robots.txt"
+ROBOTS_UNREADABLE = "robots.txt could not be read"
+MAX_ROBOTS_BYTES = 500_000        # a robots.txt is read up to this size
 
-MAX_TEXT_CHARS = 200_000          # longer feed texts are cut before cleaning, to stay fast
+MAX_TEXT_CHARS = 20_000           # longer feed texts are cut before cleaning, to stay fast
+MAX_LINK_CHARS = 2_000            # a longer link is never kept (real ones stay under 1,000)
+MAX_RAW_ENTRIES = 5_000           # entries read from one feed or page; the rest is ignored
+MAX_FILE_BYTES = 3 * 1024 * 1024  # a data file larger than this is never written
+ALLOWED_ENCODINGS = {"utf-8", "utf-8-sig", "utf-16", "utf-16-le", "utf-16-be",
+                     "iso8859-1", "cp1252", "ascii"}   # the only text encodings ever decoded
 SUMMARY_LIMIT = 400               # characters
 TITLE_LIMIT = 300                 # characters; real headlines are far shorter
 MIN_LINK_TITLE = 15               # shorter link texts on a web page are menus, not headlines
+MIN_REPEATED_TITLE = 20           # a headline this long, repeated at the start of a summary, is cut off
 DEFAULT_MAX_PER_FETCH = 60
 DEFAULT_RETENTION_DAYS = 10
 DEFAULT_MAX_ITEMS = 600
+HOLD_DAYS = 3                     # extra days a story is kept while its website cannot be read
+MIN_PREFIX_KEY = 40               # letters a cut-short headline needs before it is paired up
 DEFAULT_USER_AGENT = "Mozilla/5.0 (compatible; news-tracker)"
 
 TRACKING_PARAMS = {"fbclid", "gclid", "ref", "mc_cid", "mc_eid"}  # plus anything starting utm_
@@ -87,6 +110,10 @@ Item = dict[str, Any]
 # Two small seams so the tests can control time without really waiting.
 monotonic = time.monotonic
 _sleep = time.sleep
+
+# Redirects that lead to this computer or to a private network are refused. The tests
+# switch this on to reach their own throw-away server on 127.0.0.1; nothing else may.
+ALLOW_PRIVATE_REDIRECTS = False
 
 
 # ----------------------------------------------------------------------------
@@ -152,16 +179,67 @@ class FetchError(Exception):
         self.transient = transient
 
 
+def _resolve_host(host: str) -> list[str]:
+    """The numeric addresses a host name stands for; empty when it cannot be looked up.
+
+    Kept tiny so tests can replace it (they never look anything up).
+    """
+    try:
+        return sorted({str(info[4][0]) for info in socket.getaddrinfo(host, None)})
+    except (OSError, UnicodeError):
+        return []
+
+
+def _is_private_address(text: str) -> bool:
+    """True for a numeric address that is not on the public internet.
+
+    That covers this computer itself (127.0.0.1, ::1), private networks (10.x, 192.168.x),
+    link-local addresses (169.254.x, where cloud machines keep their secrets) and the like.
+    Text that is not a numeric address gives False.
+    """
+    try:
+        address = ipaddress.ip_address(text.split("%", 1)[0])
+    except ValueError:
+        return False
+    mapped = getattr(address, "ipv4_mapped", None)            # ::ffff:127.0.0.1 is 127.0.0.1
+    if mapped is not None:
+        address = mapped
+    return not address.is_global or address.is_multicast
+
+
+def _leads_inside(url: str) -> bool:
+    """True when the address points at this computer or a private network, not the public internet."""
+    try:
+        host = (urlsplit(url).hostname or "").lower().rstrip(".")
+    except ValueError:
+        return True
+    if not host or host == "localhost" or host.endswith(".localhost"):
+        return True
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:                                        # a name: check what it stands for
+        return any(_is_private_address(address) for address in _resolve_host(host))
+    return _is_private_address(host)
+
+
 class _SafeRedirects(urllib.request.HTTPRedirectHandler):
-    """Follow redirects, but only to http:// or https:// addresses."""
+    """Follow redirects, but only to public http:// or https:// addresses."""
 
     max_redirections = 5
 
     def redirect_request(self, req: urllib.request.Request, fp: Any, code: int, msg: str,
                          headers: Any, newurl: str) -> urllib.request.Request | None:
-        """Called by the library for every redirect: refuse any that leaves http/https."""
+        """Called by the library for every redirect: refuse the ones that are not safe.
+
+        Refused: anything that leaves http/https, a step down from https to plain http,
+        and an address on this computer or a private network.
+        """
         if not _is_http_url(newurl):
             raise FetchError("redirect to a non-http address refused")
+        if urlsplit(req.full_url).scheme.lower() == "https" and urlsplit(newurl).scheme.lower() != "https":
+            raise FetchError("redirect from https to plain http refused")
+        if not ALLOW_PRIVATE_REDIRECTS and _leads_inside(newurl):
+            raise FetchError("redirect to a private or local address refused")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -187,11 +265,17 @@ def _open(request: urllib.request.Request, timeout: float) -> Any:
 
 
 def _read_capped(response: Any, started: float, timeout: float) -> bytes:
-    """Read a response in pieces, stopping at 5 MB or when it takes longer than ``timeout``."""
+    """Read a response in pieces, stopping at 5 MB or when it takes longer than ``timeout``.
+
+    Each step takes only what has already arrived (``read1``) and then looks at the
+    clock, so a server that sends its answer drop by drop is cut off at ``timeout``
+    instead of holding the run for as long as it likes.
+    """
+    read = getattr(response, "read1", None) or response.read
     chunks: list[bytes] = []
     size = 0
     while size < MAX_BYTES:
-        chunk = response.read(min(65536, MAX_BYTES - size))
+        chunk = read(min(65536, MAX_BYTES - size))
         if not chunk:
             break
         chunks.append(chunk)
@@ -219,7 +303,6 @@ def _http_get_once(url: str, user_agent: str, timeout: float) -> bytes:
                   "text/html;q=0.8, */*;q=0.5",
         "Accept-Language": "en-IN,en;q=0.9",
         "Accept-Encoding": "gzip",
-        "Cache-Control": "no-cache",
     })
     started = monotonic()
     try:
@@ -253,9 +336,11 @@ def _http_get_once(url: str, user_agent: str, timeout: float) -> bytes:
 def http_get(url: str, user_agent: str, timeout: float = REQUEST_TIMEOUT) -> bytes:
     """Download one address and return the raw bytes. This is the ONLY network call.
 
-    * Only http:// and https:// addresses are accepted, also after a redirect.
+    * Only http:// and https:// addresses are accepted, also after a redirect. A redirect
+      from https down to http, or to this computer or a private network, is refused.
     * Sends ordinary browser-style headers and unpacks gzip by itself.
-    * Keeps at most 5 MB.
+    * Keeps at most 5 MB, and gives up when the answer takes longer than ``timeout``
+      to arrive, however slowly it trickles in.
     * Tries a second time only after a connection error or a server error (HTTP 5xx).
       A timeout, a "not found" or an "access denied" is not retried.
 
@@ -277,29 +362,47 @@ def http_get(url: str, user_agent: str, timeout: float = REQUEST_TIMEOUT) -> byt
 # Cleaning text and links
 # ----------------------------------------------------------------------------
 
-_CDATA = re.compile(r"<!\[CDATA\[(.*?)\]\]>", re.S)
-_HIDDEN_BLOCK = re.compile(r"<(script|style)\b[^>]*>.*?(?:</\1\s*>|\Z)", re.S | re.I)
+_HIDDEN_OPEN = re.compile(r"<(script|style)\b", re.I)
+_HIDDEN_CLOSE = {"script": re.compile(r"</script\s*>", re.I), "style": re.compile(r"</style\s*>", re.I)}
 _COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
 _INLINE_NAMES = ("a", "abbr", "b", "cite", "code", "del", "em", "font", "i", "ins", "mark", "q", "s",
                  "small", "span", "strike", "strong", "sub", "sup", "u")   # tags that sit inside a sentence
 _INLINE_TAG = re.compile(r"</?(?:" + "|".join(_INLINE_NAMES) + r")(?:\s[^<>]*)?/?>", re.I)
 _ANY_TAG = re.compile(r"</?[A-Za-z][^<>]*>|<![A-Za-z][^<>]*>|<\?[^<>]*\?>")
 _CUT_OFF_TAG = re.compile(r"</?[A-Za-z][A-Za-z0-9]*(?:\s[^<>]*)?\Z")
-_WP_FOOTER = re.compile(r"\s*The post\b.{0,300}?\bappeared first on\b.{0,150}\Z", re.S)
+_WP_FOOTER = re.compile(
+    r"\s*The post\b(?:(?!The post\b).){0,300}?\bappeared first on\b.{0,150}\Z", re.S)
+_SPELLED_ENTITY = re.compile(r"&(?:#\d{1,7}|#[xX][0-9A-Fa-f]{1,6}|[A-Za-z][A-Za-z0-9]{1,31});")
 _READ_MORE = re.compile(r"\s*\[\s*(?:…|\.{3})\s*\]\s*\Z")
 _JUNK_CHARS = re.compile(
     r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u200b\u200e\u200f\u202a-\u202e\u2060-\u2064"
     r"\u2066-\u2069\ufeff\ud800-\udfff]")
 
 
+def _known_encoding(name: Any) -> str | None:
+    """The standard name of a text encoding this script is willing to use, else ``None``.
+
+    Only a short list is accepted (UTF-8, UTF-16, Latin-1, Windows-1252, ASCII), under
+    any of their usual spellings. Python knows many more, and some of the exotic ones
+    are slow enough, or odd enough, to be used against a reader.
+    """
+    try:
+        standard = codecs.lookup(str(name or "")).name
+    except (LookupError, ValueError):
+        return None
+    return standard if standard in ALLOWED_ENCODINGS else None
+
+
 def _decode_text(data: bytes, declared: str | None = None) -> str:
     """Turn bytes into text even when the stated encoding is wrong.
 
-    Tries the encoding the document names, then UTF-8. If neither fits: a document that
-    is mostly good UTF-8 keeps its text and gets a marker in place of each bad byte; one
-    with no valid UTF-8 at all is read as an old Windows (cp1252) document.
+    Tries the encoding the document names (when it is on the short list of accepted
+    ones), then UTF-8. If neither fits: a document that is mostly good UTF-8 keeps its
+    text and gets a marker in place of each bad byte; one with no valid UTF-8 at all is
+    read as an old Windows (cp1252) document.
     """
-    for encoding in ([declared] if declared else []) + ["utf-8-sig"]:
+    named = _known_encoding(declared) if declared else None
+    for encoding in ([named] if named else []) + ["utf-8-sig"]:
         try:
             return data.decode(encoding)
         except (LookupError, UnicodeError):
@@ -326,6 +429,46 @@ def _truncate(text: str, limit: int | None) -> str:
     return cut.rstrip(" ,;:-–—([") + "…"
 
 
+def _strip_hidden_blocks(text: str) -> str:
+    """Replace every ``<script>...</script>`` and ``<style>...</style>`` block by a space.
+
+    A block that is never closed runs to the end of the text. The text is walked through
+    once from left to right, so even text built to be slow costs no extra time.
+    """
+    parts: list[str] = []
+    position = 0
+    while True:
+        opener = _HIDDEN_OPEN.search(text, position)
+        if opener is None:
+            break
+        tag_end = text.find(">", opener.end())
+        if tag_end < 0:                                       # "<script" that never ends: not a block
+            break
+        parts.append(text[position:opener.start()])
+        parts.append(" ")
+        closer = _HIDDEN_CLOSE[opener.group(1).lower()].search(text, tag_end + 1)
+        position = closer.end() if closer else len(text)
+    parts.append(text[position:])
+    return "".join(parts)
+
+
+def _decode_spelled_entities(text: str) -> str:
+    """Decode entities that are still spelled out, such as a visible ``&nbsp;`` or ``&amp;``.
+
+    They are left over when a feed escaped its text twice. Only complete, known
+    entities ("&name;" or "&#number;") are touched, so "AT&T" and "R&D;" stay as they are.
+    """
+    if "&" not in text:
+        return text
+
+    def decode(match: re.Match[str]) -> str:
+        """The character one spelled-out entity stands for, or the text unchanged if it is not one."""
+        spelled = match.group(0)
+        return html.unescape(spelled) if spelled[1] == "#" or spelled[1:] in html5 else spelled
+
+    return _squash(_SPELLED_ENTITY.sub(decode, text))
+
+
 def clean_text(s: Any, limit: int | None = None) -> str:
     """Turn a piece of feed text into plain text.
 
@@ -334,19 +477,21 @@ def clean_text(s: Any, limit: int | None = None) -> str:
     "The post ... appeared first on ..."; and, when ``limit`` is given, shortens the
     result at a word boundary and adds an ellipsis.
 
-    Tags are removed first and entities decoded afterwards, once. So text that a feed
+    Tags are removed first and entities decoded afterwards. So markup that a feed
     escaped twice (``&amp;lt;b&amp;gt;``) comes out as the literal characters ``<b>``.
     That is still only text: the website escapes everything again before showing it.
+    Entities that are still spelled out after that (some feeds escape twice, which
+    left a visible ``&nbsp;`` at the end of summaries) are decoded once more.
     """
     if s is None:
         return ""
-    text = _CDATA.sub(lambda match: match.group(1), str(s)[:MAX_TEXT_CHARS])
-    text = _HIDDEN_BLOCK.sub(" ", text)
+    text = str(s)[:MAX_TEXT_CHARS].replace("<![CDATA[", "").replace("]]>", "")
+    text = _strip_hidden_blocks(text)
     text = _COMMENT.sub(" ", text)
     text = _INLINE_TAG.sub("", text)
     text = _ANY_TAG.sub(" ", text)
     text = _CUT_OFF_TAG.sub(" ", text)
-    text = _squash(html.unescape(text))
+    text = _decode_spelled_entities(_squash(html.unescape(text)))
     text = _WP_FOOTER.sub("", text)
     text = _READ_MORE.sub("…", text).strip()
     return _truncate(text, limit)
@@ -545,27 +690,47 @@ def category_from_path(url: str) -> str | None:
     return (label[:1].upper() + label[1:]) or None
 
 
-def drop_stale_by_id(items: list[Item], pattern: str, window: int) -> list[Item]:
-    """Drop old "evergreen" links that section pages keep showing.
-
-    ``pattern`` pulls the article number out of each link. Article numbers only go up,
-    so a link whose number is more than ``window`` below the highest one seen is old.
-    Links the pattern does not match are kept, and so is everything when the pattern
-    or the window is unusable.
-    """
-    try:
-        finder = re.compile(pattern)
-        window = int(window)
-    except (re.error, TypeError, ValueError):
-        return list(items)
+def _article_numbers(items: list[Any], pattern: str) -> list[int | None]:
+    """The article number ``pattern`` finds in each item's link (``None`` where it finds none)."""
+    finder = re.compile(pattern)
     numbers: list[int | None] = []
     for item in items:
-        match = finder.search(str(item.get("link", "")))
+        link = item.get("link", "") if isinstance(item, dict) else ""
+        match = finder.search(link if isinstance(link, str) else "")
         try:
             numbers.append(int(match.group(1)) if match else None)
         except (IndexError, TypeError, ValueError):
             numbers.append(None)
+    return numbers
+
+
+def highest_article_number(items: list[Any], pattern: str) -> int | None:
+    """The highest article number among the items' links, or ``None`` when there is none."""
+    try:
+        known = [number for number in _article_numbers(items, pattern) if number is not None]
+    except (re.error, TypeError):
+        return None
+    return max(known) if known else None
+
+
+def drop_stale_by_id(items: list[Item], pattern: str, window: int, highest: int | None = None) -> list[Item]:
+    """Drop old "evergreen" links that pages keep showing.
+
+    ``pattern`` pulls the article number out of each link. Article numbers only go up,
+    so a link whose number is more than ``window`` below the highest one seen is old.
+    ``highest`` is the highest number known from elsewhere (the saved stories); with it,
+    one page that could not be read does not make old links look new.
+    Links the pattern does not match are kept, and so is everything when the pattern
+    or the window is unusable.
+    """
+    try:
+        numbers = _article_numbers(items, pattern)
+        window = int(window)
+    except (re.error, TypeError, ValueError):
+        return list(items)
     known = [number for number in numbers if number is not None]
+    if isinstance(highest, int) and not isinstance(highest, bool):
+        known.append(highest)
     if not known:
         return list(items)
     floor = max(known) - window
@@ -588,13 +753,16 @@ def _kw_pattern(keyword: str) -> re.Pattern[str]:
     * Upper and lower case are treated the same.
     * The keyword must stand on its own: "ipo" does not match inside "hippo".
     * Punctuation inside a keyword is taken literally, so "M&A", "Q3", "Sec. 7" and
-      "PE/VC" all work, and a space matches any amount of blank space.
+      "PE/VC" all work.
+    * A space in a keyword matches any amount of blank space, and also a hyphen:
+      "market cap" finds "market-cap". (Not the other way round: a keyword written
+      with a hyphen needs the hyphen.)
     * A straight apostrophe also matches a curly one ("Moody's" finds "Moody’s").
     """
     words = str(keyword).split()
     if not words:
         return re.compile(r"(?!)")                            # an empty keyword matches nothing
-    body = r"\s+".join(re.escape(word) for word in words).replace("'", "['’]")
+    body = r"(?:\s+|-)".join(re.escape(word) for word in words).replace("'", "['’]")
     text = " ".join(words)
     left = r"(?<![^\W_])" if _is_letter_or_digit(text[0]) else ""
     right = r"(?![^\W_])" if _is_letter_or_digit(text[-1]) else ""
@@ -653,6 +821,7 @@ _NAMED_ENTITY = re.compile(r"&([A-Za-z][A-Za-z0-9]*);")
 _XML_DECLARATION = re.compile(r"^\s*<\?xml[^>]*\?>")
 _XML_FORBIDDEN = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
 _XML_BUILT_IN = {"amp", "lt", "gt", "quot", "apos"}
+ENTITY_ERROR = "feed refused: it declares XML entities (<!ENTITY)"
 
 
 def _local(tag: Any) -> str:
@@ -674,14 +843,23 @@ def _declares_entities(data: bytes) -> bool:
     return False
 
 
+def _declared_xml_encoding(data: bytes) -> str | None:
+    """The text encoding named in the document's opening ``<?xml ... ?>`` line, if any."""
+    head = data.lstrip(b"\xef\xbb\xbf \t\r\n")
+    if not head.startswith(b"<?xml"):
+        return None
+    end = head.find(b"?>")
+    match = re.search(rb"encoding\s*=\s*[\"']([^\"']*)[\"']", head[: end if end >= 0 else len(head)])
+    return match.group(1).decode("ascii", "replace") if match else None
+
+
 def _repair_xml(data: bytes) -> bytes:
     """Mend the usual defects of real-world feeds so they can be read.
 
     Handles bytes that are not valid in the stated encoding, stray control characters,
     a bare "&", and HTML entities such as ``&nbsp;`` that XML does not know.
     """
-    declared = re.search(rb"encoding\s*=\s*[\"']([A-Za-z0-9._-]+)[\"']", data[:300])
-    text = _decode_text(data, declared.group(1).decode("ascii") if declared else None)
+    text = _decode_text(data, _declared_xml_encoding(data))
     text = _XML_DECLARATION.sub("", text.lstrip("\ufeff"), count=1)
     text = _XML_FORBIDDEN.sub("", text)
     text = _BARE_AMPERSAND.sub("&amp;", text)
@@ -702,8 +880,11 @@ def _xml_root(data: bytes) -> ET.Element:
     try:
         return ET.fromstring(data)
     except (ET.ParseError, ValueError, LookupError) as first_error:
+        repaired = _repair_xml(data)
+        if _declares_entities(repaired):                      # the repair must not let one through
+            raise ValueError(ENTITY_ERROR) from None
         try:
-            return ET.fromstring(_repair_xml(data))
+            return ET.fromstring(repaired)
         except (ET.ParseError, ValueError, LookupError):
             reason = _one_line(first_error, 60)
             raise ValueError(f"not a readable feed, the XML is broken ({reason})") from None
@@ -797,18 +978,29 @@ def parse_feed(xml_bytes: bytes) -> list[dict[str, Any]]:
     ``<source>`` tag when there is one, otherwise ``None``).
 
     Raises ``ValueError`` with a short message when the document is empty, is not a
-    feed, cannot be read as XML, or declares its own entities (``<!ENTITY``).
+    feed, cannot be read as XML, declares its own entities (``<!ENTITY``), or names a
+    text encoding outside the short accepted list (an exotic encoding can hide such a
+    declaration). At most 5,000 entries are read.
     """
     data = bytes(xml_bytes or b"")
     if not data.strip():
         raise ValueError("the response was empty")
     if _declares_entities(data):
-        raise ValueError("feed refused: it declares XML entities (<!ENTITY)")
+        raise ValueError(ENTITY_ERROR)
+    declared = _declared_xml_encoding(data)
+    if declared is not None and _known_encoding(declared) is None:
+        raise ValueError(f"feed refused: unsupported text encoding ({_one_line(declared, 30)})")
     root = _xml_root(data)
     kind = _local(root.tag)
     if kind not in ("rss", "rdf", "feed"):
         raise ValueError(f"not an RSS or Atom feed (it starts with <{kind[:20]}>)")
-    return [_feed_entry(element) for element in root.iter() if _local(element.tag) in ("item", "entry")]
+    entries: list[dict[str, Any]] = []
+    for element in root.iter():
+        if _local(element.tag) in ("item", "entry"):
+            entries.append(_feed_entry(element))
+            if len(entries) >= MAX_RAW_ENTRIES:
+                break
+    return entries
 
 
 # ----------------------------------------------------------------------------
@@ -877,7 +1069,8 @@ class _LinkCollector(HTMLParser):
         """Store the link that was being read and get ready for the next one."""
         if self._href is not None:
             # A heading inside the link is the headline; the rest is often "5 mins read".
-            self.links.append((self._href, ["".join(self._heading), "".join(self._text)] + self._labels))
+            if len(self.links) < MAX_RAW_ENTRIES and len(self._href) <= MAX_LINK_CHARS:
+                self.links.append((self._href, ["".join(self._heading), "".join(self._text)] + self._labels))
             self._href = None
 
     def close(self) -> None:
@@ -898,8 +1091,9 @@ def parse_html_links(html_bytes: bytes, base_url: str, link_pattern: str | None)
     Keeps every ``<a href>`` whose full address matches ``link_pattern``. The headline
     is the link text (just the heading, when the link wraps one); when that is missing
     or too short, the link's ``title`` or ``aria-label`` is used instead. Links with fewer than 15 characters of text are
-    skipped (they are menus and buttons). The same address found twice is kept once,
-    with its longest text. The result has the same shape as ``parse_feed`` returns.
+    skipped (they are menus and buttons), and so are addresses longer than 2,000
+    characters. The same address found twice is kept once, with its longest text.
+    At most 5,000 links are looked at. The result has the same shape as ``parse_feed`` returns.
     """
     try:
         wanted = re.compile(link_pattern) if link_pattern else None
@@ -920,7 +1114,9 @@ def parse_html_links(html_bytes: bytes, base_url: str, link_pattern: str | None)
             absolute = urljoin(base, href)
         except ValueError:
             continue
-        if not _is_http_url(absolute) or (wanted and not wanted.search(absolute)):
+        if len(absolute) > MAX_LINK_CHARS or not _is_http_url(absolute):
+            continue
+        if wanted and not wanted.search(absolute):
             continue
         title = ""
         for label in labels:
@@ -959,13 +1155,56 @@ def _apply_tags(item: Item, cfg: dict[str, Any]) -> None:
     item["val_signals"] = names
 
 
+def title_filter(source: dict[str, Any]) -> Callable[[str], bool]:
+    """Build the check "is this headline unwanted?" from a source's settings in sources.json.
+
+    ``exclude_title_pattern`` is a pattern (upper and lower case alike); a headline it
+    matches is unwanted. ``min_title_words`` is a number; a headline with fewer words
+    is unwanted. Search feeds need both: they also return pages that are not articles,
+    such as a share-price page or a page that is only a company name.
+    """
+    pattern = source.get("exclude_title_pattern")
+    try:
+        unwanted = re.compile(pattern, re.IGNORECASE) if pattern else None
+    except (re.error, TypeError):
+        raise ValueError("exclude_title_pattern in sources.json is not a valid pattern") from None
+    fewest = _positive_int(source.get("min_title_words"), 0)
+
+    def is_unwanted(title: str) -> bool:
+        """True when the source's settings say this headline must be dropped."""
+        if unwanted is not None and unwanted.search(title):
+            return True
+        return len(title.split()) < fewest
+
+    return is_unwanted
+
+
+def _without_repeated_headline(summary: str, title: str) -> str:
+    """Cut a summary's opening when it is just the headline again, pasted before the text.
+
+    Only when a new sentence follows the repeated headline, so "Example Corp raises
+    funds from ..." under the headline "Example Corp raises funds" is left alone.
+    Such feed texts usually stop in the middle of a word, so an ellipsis is added
+    unless the text ends in a full stop or similar.
+    """
+    if len(title) < MIN_REPEATED_TITLE or len(summary) <= len(title) + 1:
+        return summary
+    if not summary.lower().startswith(title.lower()) or not summary[len(title)].isspace():
+        return summary
+    rest = summary[len(title):].lstrip()
+    if not rest or not (rest[0].isupper() or rest[0].isdigit() or rest[0] in "\"'“‘(["):
+        return summary
+    return rest if rest[-1] in ".!?…\"'”’)" else rest + "…"
+
+
 def normalise_items(raw: list[dict[str, Any]], source: dict[str, Any], cfg: dict[str, Any],
                     now: datetime) -> list[Item]:
     """Turn the raw entries of one source into finished story records.
 
     For every entry: tidy the headline and summary (summary at most 400 characters);
-    make the link standard and keep it only if it is http(s); skip listing pages and
-    entries with no headline; apply the source's ``link_pattern``; split
+    make the link standard and keep it only if it is http(s) and at most 2,000
+    characters; skip listing pages and entries with no headline; apply the source's
+    ``link_pattern``, ``exclude_title_pattern`` and ``min_title_words``; split
     "Headline - Publisher" for Google News; set the section (fixed, or read from the
     ET Prime address); read the date. An unknown date becomes ``now`` and is flagged
     with ``date_known = False``; a date in the future is pulled back to ``now``.
@@ -982,6 +1221,7 @@ def normalise_items(raw: list[dict[str, Any]], source: dict[str, Any], cfg: dict
         wanted = re.compile(source["link_pattern"]) if source.get("link_pattern") else None
     except (re.error, TypeError):
         raise ValueError("link_pattern in sources.json is not a valid pattern") from None
+    unwanted_title = title_filter(source)
 
     items: list[Item] = []
     seen: set[str] = set()
@@ -989,6 +1229,8 @@ def normalise_items(raw: list[dict[str, Any]], source: dict[str, Any], cfg: dict
         if not isinstance(entry, dict):
             continue
         link = str(entry.get("link") or "").strip()
+        if len(link) > MAX_LINK_CHARS:
+            continue                                          # no real story link is that long
         try:
             link = urljoin(source_url, link) if link else ""
         except ValueError:
@@ -996,18 +1238,21 @@ def normalise_items(raw: list[dict[str, Any]], source: dict[str, Any], cfg: dict
         if not _is_http_url(link):
             continue                                          # no link, or not a web address
         link = canonical_link(link)
-        if (wanted and not wanted.search(link)) or looks_like_index_page(link):
+        if len(link) > MAX_LINK_CHARS or (wanted and not wanted.search(link)) or looks_like_index_page(link):
             continue
         title = clean_text(entry.get("title"), TITLE_LIMIT)
         publisher = clean_text(entry.get("publisher"), 80) or None
         if from_google or is_google_news(link):
             title, publisher = _split_google_title(title, publisher)
-        if not title:
+        if not title or unwanted_title(title):
             continue
-        summary = clean_text(entry.get("summary"), SUMMARY_LIMIT)
+        summary = clean_text(entry.get("summary"))
         title_key, summary_key = _title_key(title), _title_key(summary)
         if summary_key == title_key or (from_google and title_key and summary_key.startswith(title_key)):
             summary = ""                                      # it only repeats the headline
+        elif not from_google:
+            summary = _without_repeated_headline(summary, title)
+        summary = _truncate(summary, SUMMARY_LIMIT)
         published = parse_date(entry.get("published"))
         date_known = published is not None
         if published is None or published > now:
@@ -1034,10 +1279,12 @@ def normalise_items(raw: list[dict[str, Any]], source: dict[str, Any], cfg: dict
         if item["id"] in seen:
             continue
         seen.add(item["id"])
-        _apply_tags(item, cfg)
         items.append(item)
     items.sort(key=lambda item: item["published"], reverse=True)   # newest first; page order kept on ties
-    return items[: _positive_int(source.get("max_items_per_fetch"), DEFAULT_MAX_PER_FETCH)]
+    items = items[: _positive_int(source.get("max_items_per_fetch"), DEFAULT_MAX_PER_FETCH)]
+    for item in items:
+        _apply_tags(item, cfg)
+    return items
 
 
 def _newest_known_date(items: list[Item]) -> str | None:
@@ -1048,7 +1295,7 @@ def _newest_known_date(items: list[Item]) -> str | None:
 
 def _short_error(exc: BaseException) -> str:
     """Describe a failure in a few plain words for the log and the status panel."""
-    if isinstance(exc, FetchError):
+    if isinstance(exc, (FetchError, _SourceTooSlow)):
         text = str(exc)
     elif isinstance(exc, urllib.error.HTTPError):
         text = f"HTTP {exc.code}"
@@ -1061,15 +1308,181 @@ def _short_error(exc: BaseException) -> str:
     return _one_line(text) or type(exc).__name__
 
 
+class RunNotes:
+    """What one run remembers from one source to the next.
+
+    ``robots`` holds each website's robots.txt answer, so it is asked for only once per
+    run. ``last_host`` is the website contacted last, so that the same one is not asked
+    twice without a pause.
+    """
+
+    def __init__(self) -> None:
+        """Start a run: nothing asked yet."""
+        self.robots: dict[str, Any] = {}
+        self.last_host: str | None = None
+
+
+class _SourceTooSlow(BaseException):
+    """One source used up its whole time limit. Not an ordinary ``Exception`` on purpose:
+
+    it has to pass through code that shrugs off ordinary errors and carries on.
+    """
+
+
+@contextlib.contextmanager
+def _time_limit(seconds: float) -> Iterator[None]:
+    """Stop the enclosed work when it takes longer than ``seconds`` (by the real clock).
+
+    This is the last line of defence for the promise that a run always ends in time,
+    whatever a website sends. It uses the operating system's alarm signal; where that
+    does not exist (Windows) or cannot be used (outside the main thread), nothing is
+    limited and the ordinary timeouts still apply.
+    """
+    usable = (hasattr(signal, "SIGALRM") and hasattr(signal, "setitimer") and seconds > 0
+              and threading.current_thread() is threading.main_thread())
+    if not usable:
+        yield
+        return
+
+    def ring(signal_number: int, frame: Any) -> None:
+        """Called by the operating system when the time is up."""
+        raise _SourceTooSlow(f"stopped: took longer than {seconds:g} seconds")
+
+    try:
+        previous = signal.signal(signal.SIGALRM, ring)
+    except (ValueError, OSError):                             # no alarm can be set here: carry on without
+        yield
+        return
+    try:
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous if previous is not None else signal.SIG_DFL)
+
+
+def _timeout_left(deadline: float | None) -> float:
+    """How many seconds the next request may take. Raises ``FetchError`` when the run's time is used up."""
+    timeout = float(REQUEST_TIMEOUT)
+    if deadline is not None:
+        remaining = deadline - monotonic()
+        if remaining <= 0:
+            raise FetchError(BUDGET_ERROR)
+        timeout = max(1.0, min(timeout, remaining / 2))       # leaves room for the one retry
+    return timeout
+
+
+def _polite_get(url: str, user_agent: str, timeout: float, run: RunNotes) -> bytes:
+    """Download through ``http_get``, pausing a second first when the same website was asked just before."""
+    try:
+        host = (urlsplit(url).hostname or "").lower()
+    except ValueError:
+        host = ""
+    if host and host == run.last_host:
+        _sleep(POLITE_PAUSE)
+    run.last_host = host or None
+    return http_get(url, user_agent, timeout=timeout)
+
+
+def robots_name(user_agent: str) -> str:
+    """The short name robots.txt rules address this script by.
+
+    "Mozilla/5.0 (compatible; news-tracker; +https://...)" gives "news-tracker".
+    """
+    text = str(user_agent or DEFAULT_USER_AGENT)
+    match = re.search(r"compatible;\s*([A-Za-z][A-Za-z0-9._-]*)", text)
+    return match.group(1) if match else (text.split("/")[0].strip() or "*")
+
+
+def _read_robots(origin: str, user_agent: str, deadline: float | None, run: RunNotes) -> tuple[Any, str]:
+    """Fetch and read one website's robots.txt.
+
+    Returns ``(rules, note)``. ``rules`` is ``True`` when the site has no robots.txt
+    (HTTP 404 or 410: everything may be read), ``None`` when the file could not be read
+    (the site's pages are then skipped for this run), otherwise the parsed rules.
+    ``note`` is a few words for the log.
+    """
+    timeout = _timeout_left(deadline)
+    try:
+        body = _polite_get(origin + "/robots.txt", user_agent, timeout, run)
+    except FetchError as exc:
+        if str(exc) in ("HTTP 404", "HTTP 410"):
+            return True, f"there is none ({exc}), so every page may be read"
+        return None, f"could not be read ({_short_error(exc)}), so its pages are skipped in this run"
+    except Exception as exc:  # noqa: BLE001 - whatever went wrong, the file was not read
+        return None, f"could not be read ({_short_error(exc)}), so its pages are skipped in this run"
+    rules = urllib.robotparser.RobotFileParser()
+    rules.parse(_decode_text(body[:MAX_ROBOTS_BYTES]).splitlines())   # fed by hand: it never goes online itself
+    return rules, "read"
+
+
+def robots_problem(url: str, user_agent: str, deadline: float | None, run: RunNotes) -> str | None:
+    """Check a web page against its site's robots.txt before it is read.
+
+    Returns ``None`` when the page may be read, otherwise the reason to show:
+    "not allowed by robots.txt" or "robots.txt could not be read". The file is fetched
+    through ``http_get`` once per website and run, and the outcome is printed once.
+    """
+    parts = urlsplit(url)
+    origin = f"{parts.scheme.lower()}://{parts.netloc.lower()}"
+    first_time = origin not in run.robots
+    if first_time:
+        rules, note = _read_robots(origin, user_agent, deadline, run)
+        run.robots[origin] = rules
+    rules = run.robots[origin]
+    if rules is None:
+        problem: str | None = ROBOTS_UNREADABLE
+    elif rules is True or rules.can_fetch(robots_name(user_agent), url):
+        problem = None
+    else:
+        problem = ROBOTS_DENIED
+    if first_time:
+        if note == "read":
+            verdict = "may be read" if problem is None else f"may NOT be read by {robots_name(user_agent)}"
+            note = f"{parts.path or '/'} {verdict}"
+        _say(f"  robots.txt of {parts.netloc.lower()}: {note}")
+    return problem
+
+
+def _read_source(source: dict[str, Any], cfg: dict[str, Any], now: datetime, deadline: float | None,
+                 run: RunNotes) -> tuple[list[dict[str, Any]], list[Item]]:
+    """Download one source and turn it into story records. Raises on any failure."""
+    url = str(source.get("url") or "")
+    user_agent = str(cfg.get("user_agent") or DEFAULT_USER_AGENT)
+    kind = source.get("type", "rss")
+    if kind not in ("rss", "html"):
+        raise ValueError(f"unknown source type {kind!r} (use \"rss\" or \"html\")")
+    timeout = _timeout_left(deadline)
+    if not _is_http_url(url):
+        raise ValueError("only http:// and https:// addresses can be fetched")
+    if kind == "html":                                        # feeds are published for machines: not checked
+        problem = robots_problem(url, user_agent, deadline, run)
+        if problem:
+            raise FetchError(problem)
+        timeout = _timeout_left(deadline)                     # reading robots.txt took some of the time
+    body = _polite_get(url, user_agent, timeout, run)
+    if kind == "html":
+        raw = parse_html_links(body, url, source.get("link_pattern"))
+        if not raw:
+            raise ValueError("no matching article links found on the page")
+    else:
+        raw = parse_feed(body)
+    return raw, normalise_items(raw, source, cfg, now)
+
+
 def fetch_source(source: dict[str, Any], cfg: dict[str, Any], now: datetime,
-                 deadline: float | None = None) -> tuple[list[Item], dict[str, Any]]:
+                 deadline: float | None = None, run: RunNotes | None = None) -> tuple[list[Item], dict[str, Any]]:
     """Download and read one source. Never raises.
 
     Returns ``(items, status)``. ``status`` is the record shown in the dashboard's
     status panel: name, group, url, ok, how many entries were fetched and kept, the
     newest known date, and a short error text when something went wrong.
     ``deadline`` is the moment (on the ``monotonic`` clock) after which no new download
-    may start; a source reached after it is recorded as skipped.
+    may start; a source reached after it is recorded as skipped. ``run`` carries what
+    the run remembers between sources (robots.txt answers, the website asked last).
+
+    A web page (type "html") is read only when the site's robots.txt allows it. Feeds
+    (type "rss") are published for programs to read and are not checked.
     """
     name = str(source.get("name") or "")
     status: dict[str, Any] = {
@@ -1083,25 +1496,9 @@ def fetch_source(source: dict[str, Any], cfg: dict[str, Any], now: datetime,
         "error": None,
     }
     try:
-        timeout = float(REQUEST_TIMEOUT)
-        if deadline is not None:
-            remaining = deadline - monotonic()
-            if remaining <= 0:
-                status["error"] = BUDGET_ERROR
-                return [], status
-            timeout = max(1.0, min(timeout, remaining / 2))   # leaves room for the one retry
-        body = http_get(status["url"], str(cfg.get("user_agent") or DEFAULT_USER_AGENT), timeout=timeout)
-        kind = source.get("type", "rss")
-        if kind == "html":
-            raw = parse_html_links(body, status["url"], source.get("link_pattern"))
-            if not raw:
-                raise ValueError("no matching article links found on the page")
-        elif kind == "rss":
-            raw = parse_feed(body)
-        else:
-            raise ValueError(f"unknown source type {kind!r} (use \"rss\" or \"html\")")
-        items = normalise_items(raw, source, cfg, now)
-    except Exception as exc:  # noqa: BLE001 - one bad source must never stop the others
+        with _time_limit(SOURCE_TIME_LIMIT):
+            raw, items = _read_source(source, cfg, now, deadline, run if run is not None else RunNotes())
+    except (Exception, _SourceTooSlow) as exc:  # noqa: BLE001 - one bad source must never stop the others
         status["error"] = _short_error(exc)
         return [], status
     status.update(ok=True, fetched=len(raw), kept=len(items), sample_date=_newest_known_date(items))
@@ -1130,7 +1527,10 @@ def _stored_item(entry: Any, now: datetime) -> Item | None:
     if not isinstance(entry, dict):
         return None
     title, link = entry.get("title"), entry.get("link")
-    if not isinstance(title, str) or not title.strip() or not _is_http_url(link):
+    if not isinstance(title, str) or not _is_http_url(link):
+        return None
+    title = _decode_spelled_entities(title.strip())           # heals text saved with a visible "&amp;"
+    if not title or len(link) > MAX_LINK_CHARS:               # no real story link is that long
         return None
     published = parse_date(entry.get("published"))
     first_seen = parse_date(entry.get("first_seen"))
@@ -1140,9 +1540,9 @@ def _stored_item(entry: Any, now: datetime) -> Item | None:
     score = entry.get("val_score")
     return {
         "id": known_id,
-        "title": title.strip(),
+        "title": title,
         "link": link.strip(),
-        "summary": entry.get("summary") if isinstance(entry.get("summary"), str) else "",
+        "summary": _decode_spelled_entities(entry["summary"]) if isinstance(entry.get("summary"), str) else "",
         "source": _text_or_none(entry.get("source")) or "",
         "group": _text_or_none(entry.get("group")) or _text_or_none(entry.get("source")) or "",
         "category": _text_or_none(entry.get("category")),
@@ -1173,43 +1573,92 @@ def _refresh(old: Item, fresh: Item, now_iso: str) -> Item:
     return merged
 
 
-def _collapse_same_titles(items: list[Item]) -> list[Item]:
+def _join_cut_short_headlines(groups: dict[str, list[Item]]) -> None:
+    """Put a Google News copy whose headline was cut short together with the full story.
+
+    Google News shortens long headlines ("... any different? Part 3 of 3" arrives as
+    "... any different? Part"). Such a copy joins the story whose headline starts with
+    it, when that story has a direct link, the shortened headline still has at least
+    40 letters and digits, and exactly one story fits (with two candidates nobody can
+    tell which one it is, so nothing is joined).
+    """
+    full = [key for key, copies in groups.items()
+            if len(key) > MIN_PREFIX_KEY and not all(is_google_news(copy["link"]) for copy in copies)]
+    for key in list(groups):
+        if len(key) < MIN_PREFIX_KEY or not all(is_google_news(copy["link"]) for copy in groups[key]):
+            continue
+        fits = [other for other in full if len(other) > len(key) and other.startswith(key)]
+        if len(fits) == 1:
+            groups[fits[0]].extend(groups.pop(key))
+
+
+def _collapse_same_titles(items: list[Item], listed: set[str] | None = None) -> list[Item]:
     """Keep one copy of stories that carry the same headline.
 
-    The copy with a direct link wins over a Google News link. If the winner has no real
-    date (or no summary) and another copy has one, the winner takes it over.
+    Which copy stays: a direct link wins over a Google News link; a copy with a real
+    date wins over one without; among dated copies the newest wins; among undated
+    copies the one seen FIRST wins, so the story keeps its id and date from run to run.
+    If the winner has no real date, no summary or no section and another copy has one,
+    the winner takes it over.
+
+    ``listed`` holds the ids of stories this run found without a date. When any copy of
+    a story is in it, the winner's id is added, so the caller knows the story is still
+    listed even though a different copy of it stayed.
     """
     groups: dict[str, list[Item]] = {}
     for item in items:
-        groups.setdefault(_title_key(item["title"]) or "id:" + item["id"], []).append(item)
+        key = _title_key(item["title"])
+        groups.setdefault(key if key else "id:" + item["id"], []).append(item)   # "id:..." is too short to be joined
+    _join_cut_short_headlines(groups)
     result: list[Item] = []
     for copies in groups.values():
         if len(copies) > 1:
             copies.sort(key=lambda item: item["id"])
-            copies.sort(key=lambda item: item["published"], reverse=True)
-            copies.sort(key=lambda item: (is_google_news(item["link"]), not item["date_known"]))
+            dated = sorted((item for item in copies if item["date_known"]),
+                           key=lambda item: item["published"], reverse=True)
+            undated = sorted((item for item in copies if not item["date_known"]),
+                             key=lambda item: item["first_seen"])
+            copies = sorted(dated + undated, key=lambda item: is_google_news(item["link"]))
         winner = dict(copies[0])
         for other in copies[1:]:
             if not winner["date_known"] and other["date_known"]:
                 winner["published"], winner["date_known"] = other["published"], True
             if not winner["summary"] and other["summary"]:
                 winner["summary"] = other["summary"]
+            if winner["category"] is None and other["category"] is not None:
+                winner["category"] = other["category"]
+        if listed is not None and any(copy["id"] in listed for copy in copies):
+            listed.add(winner["id"])
         result.append(winner)
     return result
 
 
+def _newest(items: list[Item], limit: int, protected: Callable[[Item], bool]) -> list[Item]:
+    """The first ``limit`` items of a newest-first list, plus any later ones that are protected."""
+    return [item for position, item in enumerate(items) if position < limit or protected(item)]
+
+
 def merge_items(old: list[Item], fresh: list[Item], now: datetime, retention_days: int,
-                max_items: int) -> list[Item]:
+                max_items: int, max_per_group: int | None = None,
+                failed_sources: Any = ()) -> list[Item]:
     """Combine the saved stories with the newly fetched ones.
 
     * The same story (same id) is kept once. It keeps the moment it was first seen.
       If the new copy has no real date (or a date in the future, which only means the
       publisher's clock runs ahead), the saved date stays, so such stories do not jump
       to the top on every run. Headline, summary and section are refreshed.
-    * Stories with the same headline are collapsed into one (direct link preferred).
-    * Stories older than ``retention_days`` are dropped, only the newest ``max_items``
-      are kept, and the list is sorted newest first (ties by id) so the file does not
+    * Stories with the same headline are collapsed into one (direct link preferred),
+      and so is a Google News copy whose headline was cut short.
+    * Stories older than ``retention_days`` are dropped; then each group keeps its
+      newest ``max_per_group`` stories (when that is set) and the whole list its newest
+      ``max_items``. The list is sorted newest first (ties by id) so the file does not
       change when nothing new arrived.
+    * Two kinds of story are protected from those cuts. A story that this run still
+      found WITHOUT a date is never cut: once dropped it would come straight back from
+      the same page as "new", with a fresh date, at the top. It keeps its first date
+      and simply sinks, and goes when the page stops listing it. And a story whose
+      source is in ``failed_sources`` (could not be read in this run) is kept for up to
+      three extra days, so one bad run cannot have the same effect.
     """
     now = _as_utc(now)
     now_iso = iso(now)
@@ -1218,18 +1667,39 @@ def merge_items(old: list[Item], fresh: list[Item], now: datetime, retention_day
         item = _stored_item(entry, now)
         if item is not None and item["id"] not in by_id:
             by_id[item["id"]] = item
+    listed: set[str] = set()                                  # found in this run, and without a date
     for entry in fresh or []:
         item = _stored_item(entry, now)
         if item is None:
             continue
+        if not item["date_known"]:
+            listed.add(item["id"])
         saved = by_id.get(item["id"])
         by_id[item["id"]] = _refresh(saved, item, now_iso) if saved else item
-    items = _collapse_same_titles(list(by_id.values()))
-    oldest_allowed = iso(now - timedelta(days=_positive_int(retention_days, DEFAULT_RETENTION_DAYS)))
-    items = [item for item in items if item["published"] >= oldest_allowed]
+    items = _collapse_same_titles(list(by_id.values()), listed)
+
+    days = _positive_int(retention_days, DEFAULT_RETENTION_DAYS)
+    oldest_allowed = iso(now - timedelta(days=days))
+    oldest_held = iso(now - timedelta(days=days + HOLD_DAYS))
+    held_sources = set(failed_sources or ())
+
+    def protected(item: Item) -> bool:
+        """True for a story the cuts must leave alone (see the two kinds above)."""
+        return item["id"] in listed or (item["source"] in held_sources and item["published"] >= oldest_held)
+
+    items = [item for item in items if item["published"] >= oldest_allowed or protected(item)]
     items.sort(key=lambda item: item["id"])
     items.sort(key=lambda item: item["published"], reverse=True)
-    return items[: _positive_int(max_items, DEFAULT_MAX_ITEMS)]
+    per_group = _positive_int(max_per_group, 0)
+    if per_group:
+        seen_in_group: dict[str, int] = {}
+        within: list[Item] = []
+        for item in items:
+            seen_in_group[item["group"]] = seen_in_group.get(item["group"], 0) + 1
+            if seen_in_group[item["group"]] <= per_group or protected(item):
+                within.append(item)
+        items = within
+    return _newest(items, _positive_int(max_items, DEFAULT_MAX_ITEMS), protected)
 
 
 # ----------------------------------------------------------------------------
@@ -1261,39 +1731,86 @@ def empty_dashboard(key: str, dash_cfg: dict[str, Any], cfg: dict[str, Any]) -> 
     return _dashboard_shell(key, dash_cfg, cfg)
 
 
+def _order_new_undated(fresh: list[Item], pattern: str, known_ids: set[Any], now: datetime) -> None:
+    """Put undated stories seen for the first time in article-number order.
+
+    They would all carry the same time (this run) and so be listed in a random order.
+    Instead each gets its own time, one second apart, the highest article number (the
+    newest story) last, so it leads the list. Stories already saved keep their time.
+    """
+    try:
+        numbers = _article_numbers(fresh, pattern)
+    except (re.error, TypeError):
+        return
+    new = {number for item, number in zip(fresh, numbers)
+           if number is not None and not item["date_known"] and item["id"] not in known_ids}
+    place = {number: position for position, number in enumerate(sorted(new, reverse=True))}
+    for item, number in zip(fresh, numbers):
+        if number in place and not item["date_known"] and item["id"] not in known_ids:
+            item["published"] = iso(now - timedelta(seconds=place[number]))
+
+
 def build_dashboard(key: str, dash_cfg: dict[str, Any], cfg: dict[str, Any],
                     old_data: dict[str, Any] | None, now: datetime,
-                    deadline: float | None = None) -> dict[str, Any]:
+                    deadline: float | None = None, run: RunNotes | None = None) -> dict[str, Any]:
     """Produce the complete data file for one dashboard.
 
     Fetches every source in turn, drops stale evergreen links when ``stale_id`` is set,
     merges with the stories saved in ``old_data``, then works out the topic tags and
     valuation scores again for EVERY story, so a keyword edited in sources.json also
-    applies to the stories already in the archive.
+    applies to the stories already in the archive. The stale-link rule and each
+    source's headline rules (``exclude_title_pattern``, ``min_title_words``) are applied
+    to the saved stories as well, so a rule added today also cleans the archive.
     """
     now = _as_utc(now)
+    run = run if run is not None else RunNotes()
     data = _dashboard_shell(key, dash_cfg, cfg)
+    sources = [source for source in dash_cfg.get("sources") or [] if isinstance(source, dict)]
     fresh: list[Item] = []
     statuses: list[dict[str, Any]] = []
-    for source in dash_cfg.get("sources") or []:
-        items, status = fetch_source(source, cfg, now, deadline=deadline)
+    for source in sources:
+        items, status = fetch_source(source, cfg, now, deadline=deadline, run=run)
         fresh.extend(items)
         statuses.append(status)
 
-    stale = dash_cfg.get("stale_id")
-    if isinstance(stale, dict) and stale.get("pattern"):
-        fresh = drop_stale_by_id(fresh, stale["pattern"], stale.get("window", 0))
-        for status in statuses:                               # report what really survived
-            if status["ok"]:
-                own = [item for item in fresh if item["source"] == status["name"]]
-                status["kept"] = len(own)
-                status["sample_date"] = _newest_known_date(own)
-
     old_items = old_data.get("items") if isinstance(old_data, dict) else None
-    items = merge_items(old_items if isinstance(old_items, list) else [], fresh, now,
-                        data["retention_days"], _positive_int(cfg.get("max_items"), DEFAULT_MAX_ITEMS))
+    old_items = old_items if isinstance(old_items, list) else []
+    stale = dash_cfg.get("stale_id")
+    pattern = stale.get("pattern") if isinstance(stale, dict) else None
+    window = stale.get("window", 0) if isinstance(stale, dict) else 0
+    highest = None
+    if pattern:
+        # The newest article number counts wherever it was seen, today or in an earlier
+        # run: a page that fails today must not make the old links elsewhere look new.
+        highest = highest_article_number(old_items + fresh, pattern)
+        fresh = drop_stale_by_id(fresh, pattern, window, highest)
+        saved_ids = {entry["id"] for entry in old_items if isinstance(entry, dict) and isinstance(entry.get("id"), str)}
+        _order_new_undated(fresh, pattern, saved_ids, now)
+    found: dict[str, list[Item]] = {status["name"]: [] for status in statuses}
+    for item in fresh:
+        found.setdefault(item["source"], []).append(item)
+
+    items = merge_items(old_items, fresh, now, data["retention_days"],
+                        _positive_int(cfg.get("max_items"), DEFAULT_MAX_ITEMS),
+                        max_per_group=dash_cfg.get("max_items_per_group"),
+                        failed_sources={status["name"] for status in statuses if not status["ok"]})
+    if pattern:
+        items = drop_stale_by_id(items, pattern, window, highest)
+    unwanted: dict[str, Callable[[str], bool]] = {}
+    for source in sources:
+        try:
+            unwanted[str(source.get("name") or "")] = title_filter(source)
+        except ValueError:                                    # a broken rule: already reported as that source's error
+            continue
+    items = [item for item in items if item["source"] not in unwanted or not unwanted[item["source"]](item["title"])]
     for item in items:
         _apply_tags(item, cfg)
+    in_file = {item["id"] for item in items}
+    for status in statuses:                                   # report what really is in the file
+        if status["ok"]:
+            own = found[status["name"]]
+            status["kept"] = len({item["id"] for item in own} & in_file)
+            status["sample_date"] = _newest_known_date(own)
     data["generated_at"] = iso(now)
     data["sources"] = statuses
     data["items"] = items
@@ -1356,6 +1873,8 @@ def validate_config(cfg: dict[str, Any]) -> list[str]:
             continue
         if not isinstance(dash.get("title"), str) or not dash["title"].strip():
             problems.append(f"{where}: needs a \"title\"")
+        if "max_items_per_group" in dash and _positive_int(dash["max_items_per_group"], 0) == 0:
+            problems.append(f"{where}: \"max_items_per_group\" must be a whole number above zero")
         stale = dash.get("stale_id")
         if stale is not None:
             try:
@@ -1394,6 +1913,16 @@ def validate_config(cfg: dict[str, Any]) -> list[str]:
                 problems.append(f"{label}: \"category_from_path\" must be true or false")
             if "max_items_per_fetch" in source and _positive_int(source["max_items_per_fetch"], 0) == 0:
                 problems.append(f"{label}: \"max_items_per_fetch\" must be a whole number above zero")
+            if "exclude_title_pattern" in source:
+                pattern = source["exclude_title_pattern"]
+                try:
+                    if not (isinstance(pattern, str) and pattern.strip()):
+                        raise TypeError
+                    re.compile(pattern, re.IGNORECASE)
+                except (re.error, TypeError):
+                    problems.append(f"{label}: \"exclude_title_pattern\" is not a valid pattern")
+            if "min_title_words" in source and _positive_int(source["min_title_words"], 0) == 0:
+                problems.append(f"{label}: \"min_title_words\" must be a whole number above zero")
     return problems
 
 
@@ -1402,10 +1931,18 @@ def write_json_atomic(path: Any, data: dict[str, Any]) -> None:
 
     The text is written to a temporary file next to the target and then swapped in
     with one rename. The website therefore always sees either the old or the new file.
+
+    A file that would be larger than 3 MB is refused with ``ValueError`` and the old
+    file stays as it is: real data files are a small fraction of that, so such a size
+    means something went badly wrong (and every phone would have to download it).
     """
     path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    size = len(text.encode("utf-8", "replace"))
+    if size > MAX_FILE_BYTES:
+        raise ValueError(f"refused: the file would be {size / 1_048_576:.1f} MB, "
+                         f"the limit is {MAX_FILE_BYTES // 1_048_576} MB")
+    path.parent.mkdir(parents=True, exist_ok=True)
     handle_number, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
     try:
         with os.fdopen(handle_number, "w", encoding="utf-8", errors="replace", newline="\n") as handle:
@@ -1518,6 +2055,7 @@ def main(argv: list[str] | None = None) -> int:
 
     now = utc_now()                                           # the one place the clock is read
     deadline = monotonic() + TIME_BUDGET_SECONDS
+    run = RunNotes()                                          # shared by all dashboards of this run
     any_ok = False
     write_failed = False
     for key in keys:
@@ -1525,7 +2063,7 @@ def main(argv: list[str] | None = None) -> int:
         path = data_dir / f"{key}.json"
         _say(f"{key}: fetching {len(dash_cfg['sources'])} sources")
         try:
-            data = build_dashboard(key, dash_cfg, cfg, _load_saved(path), now, deadline=deadline)
+            data = build_dashboard(key, dash_cfg, cfg, _load_saved(path), now, deadline=deadline, run=run)
         except Exception as exc:  # noqa: BLE001 - an unexpected fault must not stop the other dashboard
             _say(f"ERROR {key}: unexpected problem, {path} left untouched ({_one_line(exc)})")
             traceback.print_exc(file=sys.stderr)
@@ -1549,9 +2087,9 @@ def main(argv: list[str] | None = None) -> int:
             continue
         try:
             write_json_atomic(path, data)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:                  # ValueError: the file would be far too big
             write_failed = True
-            _say(f"ERROR {key}: could not write {path} ({_one_line(exc)})")
+            _say(f"ERROR {key}: could not write {path}, the old file stays ({_one_line(exc)})")
             continue
         _say(f"{summary}; wrote {path}")
     if not any_ok:
