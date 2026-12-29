@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Prime & Mint",
- "generated_at": "2026-12-29T13:24:02Z",
+ "generated_at": "2026-12-29T14:33:50Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -179,7 +179,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T11:32:54Z",
+   "sample_date": "2026-12-29T14:25:27Z",
    "error": null
   },
   {
@@ -189,7 +189,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T13:13:04Z",
+   "sample_date": "2026-12-29T14:22:25Z",
    "error": null
   },
   {
@@ -199,11 +199,145 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T12:55:04Z",
+   "sample_date": "2026-12-29T14:25:41Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "b0fa6e0a1708",
+   "title": "Missed disclosing foreign assets? Can FAST-DS help you come clean?",
+   "link": "https://www.livemint.com/money/personal-finance/missed-disclosing-foreign-assets-can-fast-ds-help-you-come-clean-11798524242448.html",
+   "summary": "FAST-DS 2026 offers a route to regularise certain past omissions in foreign asset disclosures. Two cases explain the eligibility conditions and valuation rules.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T14:25:41Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "3f4285930616",
+   "title": "Jio Allianz General Insurance gets IRDAI approval, prepares to enter India’s non-life insurance market",
+   "link": "https://www.livemint.com/companies/news/jio-allianz-general-insurance-gets-irdai-approval-prepares-to-enter-india-s-non-life-insurance-market-11798553373609.html",
+   "summary": "The General insurance covers non-life insurance products, including motor, property and travel insurance, offering financial protection to individuals and businesses against various risks.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-29T14:25:27Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "cd6465974a92",
+   "title": "Invested in BSE shares at the start of 2026? Here's how much your investment would be worth now as stock surges 60%",
+   "link": "https://www.livemint.com/market/invested-in-bse-shares-at-the-start-of-2026-heres-how-much-your-investment-would-be-worth-now-as-stock-surges-60-11798552137618.html",
+   "summary": "BSE was the Nifty 100’s top performer, gaining 60% year to date and extending a seven-year rise of about 7,500%. Strong derivatives market share, trading volumes, earnings and Nifty 50 inclusion supported the rally.&nbsp;",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-29T14:22:25Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "7a4bc6394ba3",
+   "title": "Bank KYC update without visiting branch? Centre shares good news for senior citizens and pensioners",
+   "link": "https://www.livemint.com/money/personal-finance/bank-kyc-update-without-visiting-branch-centre-shares-good-news-for-senior-citizens-and-pensioners-11798552670345.html",
+   "summary": "Banks must retrieve customers’ Central KYC records rather than request duplicate documents. Customers whose details remain unchanged or who have only changed their address can submit declarations through several channels.&nbsp;",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T14:09:43Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "78c1aaf07f23",
+   "title": "US markets: Xerox shares fly 245% in 8 days, Eastman Kodak rises 45%; what's behind big jump? Can it last? Experts speak",
+   "link": "https://www.livemint.com/market/stock-market-news/why-xerox-shares-rally-245-in-8-days-eastman-kodak-stock-rises-45-experts-weigh-in-11798550508382.html",
+   "summary": "US markets: Xerox shares have surged 245% in eight sessions, while Eastman Kodak has rallied 45% over past two weeks. What is driving the sharp rally in these traditional printing stocks, and can the gains sustain? Experts weigh in",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-29T13:58:06Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "9ae4796b6431",
+   "title": "Airline cancels couple's Rajkot-Delhi tickets days before departure; consumer court orders ₹45,000 compensation",
+   "link": "https://www.livemint.com/money/airline-cancels-couples-rajkot-delhi-tickets-days-before-departure-consumer-court-orders-45-000-compensation-11798551075350.html",
+   "summary": "The couple had booked their tickets through an online platform on October 13, 2022, for a journey from Rajkot to Delhi scheduled for October 21.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T13:56:11Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "97bade1007f4",
+   "title": "Gold rebounds after a sharp sell-off, but rate hike fears persist: What does this mean for investors heading into 2027?",
+   "link": "https://www.livemint.com/money/personal-finance/gold-rebounds-after-a-sharp-sell-off-but-rate-hike-fears-persist-what-does-this-mean-for-investors-heading-into-2027-11798547637061.html",
+   "summary": "Gold rose 0.7% as bargain hunting supported prices after a sharp fall. Investors await the Fed's December meeting minutes for clues on 2027 rate hikes, with an 82% probability of a January increase weighing on the precious metal.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T13:46:58Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [],
+   "val_score": 1,
+   "val_signals": [
+    "Rates & macro"
+   ]
+  },
+  {
+   "id": "c1ebc7319d62",
+   "title": "Livspace customer left without furniture work updates after paying ₹2.28 lakh; here’s what the Delhi Commission ordered",
+   "link": "https://www.livemint.com/money/livspace-customer-left-without-furniture-work-updates-after-paying-2-28-lakh-here-s-what-the-delhi-commission-ordered-11798547331591.html",
+   "summary": "The commission found that the company's failure to share photographs of work in progress was negligent and that the absence of updates raised doubts about the progress of the project.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T13:43:07Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "12ad08c73ef2",
    "title": "India-EU trade deal: Unexpected products that show where the real opportunity lies",
@@ -552,7 +686,7 @@
    "id": "7ecba58620b7",
    "title": "Vedanta Aluminium vs NALCO: Which stock could gain as experts see aluminium prices stabilising in 2027? Target price",
    "link": "https://www.livemint.com/market/stock-market-news/vedanta-aluminium-vs-nalco-which-stock-could-gain-as-experts-see-aluminium-prices-stabilising-in-2027-target-price-11798545042787.html",
-   "summary": "Aditya Birla Money initiated coverage on NALCO and Vedanta Aluminium, forecasting a recovery in aluminium prices through 2027. It set targets of ₹335 for NALCO and ₹390 for Vedanta Aluminium, while noting softer price assumptions pose earnings risks that may already be reflected in both stocks.",
+   "summary": "Aditya Birla Money initiated coverage on NALCO and Vedanta Aluminium, forecasting a recovery in aluminium prices through 2027. It set targets of ₹335 for NALCO and ₹390 for Vedanta Aluminium, while noting that softer price assumptions pose earnings risks that may already be reflected in both stocks.",
    "source": "Mint — Markets",
    "group": "Mint",
    "category": "Markets",

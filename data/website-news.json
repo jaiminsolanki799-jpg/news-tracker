@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-29T13:24:02Z",
+ "generated_at": "2026-12-29T14:33:50Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -62,7 +62,7 @@
    "ok": true,
    "fetched": 15,
    "kept": 15,
-   "sample_date": "2026-12-29T06:22:34Z",
+   "sample_date": "2026-12-29T14:26:13Z",
    "error": null
   },
   {
@@ -70,9 +70,9 @@
    "group": "Entrackr",
    "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
-   "fetched": 17,
-   "kept": 17,
-   "sample_date": "2026-12-29T10:10:47Z",
+   "fetched": 18,
+   "kept": 18,
+   "sample_date": "2026-12-29T14:27:01Z",
    "error": null
   },
   {
@@ -87,6 +87,44 @@
   }
  ],
  "items": [
+  {
+   "id": "8d4d8f9e87a5",
+   "title": "PhysicsWallah to acquire 65.85% stake in SmartSchool Education",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNXR2cTA3ellDQ1pqYWhBM1l4MThobXBES2ttQ1JjSFRnaV9XWGtVbTZuaXl0S1QyUVpZMzNTUVlBbUxFN2hJQmNxdnFvSkRFSmtOQnNFZXpEVjR6LTc1Mmw4bEVFN1psdnlIWFdHUVRGdmFWSVp6UkMzZlBfUjhEYzlrcnVTd2lsWFJVenZMT0hzbHFFQXJLVlhTMNIBmwFBVV95cUxPNXR2cTA3ellDQ1pqYWhBM1l4MThobXBES2ttQ1JjSFRnaV9XWGtVbTZuaXl0S1QyUVpZMzNTUVlBbUxFN2hJQmNxdnFvSkRFSmtOQnNFZXpEVjR6LTc1Mmw4bEVFN1psdnlIWFdHUVRGdmFWSVp6UkMzZlBfUjhEYzlrcnVTd2lsWFJVenZMT0hzbHFFQXJLVlhTMA?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-29T14:27:01Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 3,
+   "val_signals": [
+    "M&A"
+   ]
+  },
+  {
+   "id": "b5cbe0d5fde8",
+   "title": "Vedant Goel on Running Enlight Metals on 1% Steel Margins",
+   "link": "https://startuptalky.com/vedant-goel-enlight-metals-discuss-steel-margins/",
+   "summary": "Enlight Metals director Vedant Goel on running a steel business at about 1% margins, deciding which buyers get credit, and moving into solar structures and cable trays.",
+   "source": "StartupTalky",
+   "group": "StartupTalky",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-29T14:26:13Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T14:33:50Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
+  },
   {
    "id": "1a1cb56e6397",
    "title": "Self-driving startup Minus Zero to shut down",
