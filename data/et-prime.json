@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Prime & Mint",
- "generated_at": "2026-12-29T15:38:58Z",
+ "generated_at": "2026-12-29T16:09:49Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -199,11 +199,27 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T15:37:30Z",
+   "sample_date": "2026-12-29T15:44:55Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "d020308768fd",
+   "title": "PM-VBRY second instalment ₹7,500: 12-month job rule, mandatory course – Who is eligible? How to check the status?",
+   "link": "https://www.livemint.com/money/personal-finance/pmvbry-second-instalment-7-500-12-month-job-rule-mandatory-course-who-is-eligible-how-to-check-the-status-11798556655765.html",
+   "summary": "PM-VBRY offers eligible first-time EPFO contributors up to ₹15,000 in two instalments. The second, capped at ₹7,500, requires 12 months of continuous service, completion of EPFO’s online financial literacy course and employer compliance.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T15:44:55Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T16:09:49Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "02f6a3442af7",
    "title": "Have you taken a gold loan? A 29% fall in gold prices could trigger margin calls and put your jewellery at risk",
@@ -260,7 +276,7 @@
    "id": "ee3e00d73a16",
    "title": "Regulator eases Sir Ratan Tata Trust freeze partially; wants two of its three trustees to give up life tenure",
    "link": "https://www.livemint.com/companies/sir-ratan-tata-trust-freeze-lifted-charity-commissioner-section-30a-tata-sons-agm-11798554034073.html",
-   "summary": "The Charity Commissioner partly lifted a seven-month freeze on Sir Ratan Tata Trust, allowing it to meet and appoint three trustees by 15 January. The order also requires two of its three current lifetime trustees to relinquish permanent status.",
+   "summary": "Maharashtra Charity Commissioner allows Sir Ratan Tata Trust to meet and add three new trustees, but two existing trustees must give up lifetime seats.",
    "source": "Mint — Companies",
    "group": "Mint",
    "category": "Companies",

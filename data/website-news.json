@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-29T15:38:58Z",
+ "generated_at": "2026-12-29T16:09:49Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -82,11 +82,59 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2026-12-29T15:00:00Z",
+   "sample_date": "2026-12-29T16:05:00Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "7bb400675315",
+   "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+   "link": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+   "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-29T16:05:00Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T16:09:49Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "7a0259484ca0",
+   "title": "The 18 top logistics and industrial startups from Disrupt Startup Battlefield",
+   "link": "https://techcrunch.com/2026/12/29/the-18-top-logistics-and-industrial-startups-from-disrupt-startup-battlefield/",
+   "summary": "Every year, TechCrunch’s Startup Battlefield pitch contest draws thousands of applicants. Here is the full list of the 18 logistics and industrial Startup Battlefield 200 selectees, along with a note on what makes them special.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-29T16:00:00Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T16:09:49Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "bb7cf6f444d2",
+   "title": "AI will get cheaper to use, and pricier to build, in 2027",
+   "link": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+   "summary": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-29T15:45:00Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T16:09:49Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "fde804898d22",
    "title": "The 31 top enterprise, human resources, and recruiting startups from Disrupt Startup Battlefield",
