@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Synthetic Atom feed for the test suite. Nothing here is real news. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+ <title>Synthetic Atom feed</title>
+ <link rel="self" href="https://atom.example.net/feed.atom"/>
+ <link rel="alternate" href="https://atom.example.net/"/>
+ <updated>2026-12-29T05:00:00Z</updated>
+ <id>urn:uuid:00000000-0000-4000-8000-000000000001</id>
+ <entry>
+  <title type="html">Demo Fintech raises $120 million in Series D &amp;amp; turns unicorn</title>
+  <link rel="self" href="https://atom.example.net/api/entries/3001"/>
+  <link rel="enclosure" href="https://atom.example.net/audio/3001.mp3"/>
+  <link rel="alternate" type="text/html" href="https://atom.example.net/2026/12/demo-fintech-series-d"/>
+  <id>urn:uuid:00000000-0000-4000-8000-000000003001</id>
+  <published>2026-12-29T04:30:00.250Z</published>
+  <updated>2026-12-29T05:00:00Z</updated>
+  <summary type="html">&lt;p&gt;The round values the made-up company at $1.4 billion.&lt;/p&gt;</summary>
+  <source><title>Example Wire</title><id>urn:example-wire</id></source>
+ </entry>
+ <entry>
+  <title>Placeholder Labs ships a small sample update</title>
+  <link href="https://atom.example.net/2026/12/placeholder-labs-update"/>
+  <id>https://atom.example.net/2026/12/placeholder-labs-update</id>
+  <updated>2026-12-28T10:00:00+05:30</updated>
+  <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>First line of the <strong>made-up</strong> body.</p><p>Second line.</p></div></content>
+ </entry>
+ <entry>
+  <title>Sample Cloud entry that only has an id for a link</title>
+  <id>https://atom.example.net/2026/12/sample-cloud-id-only</id>
+  <updated>2026-12-27T10:00:00Z</updated>
+ </entry>
+</feed>

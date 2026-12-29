@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic feed with the usual real-world defects: wrong bytes, a bare ampersand,
+     an HTML-only entity and a stray control character. Nothing here is real news. -->
+<rss version="2.0">
+ <channel>
+  <title>Synthetic damaged feed</title>
+  <link>https://damaged.example.com/</link>
+  <item>
+   <title>Sample R&D unit of Example Corp wins a café contract</title>
+   <link>https://damaged.example.com/stories/sample-rd-unit-wins-contract</link>
+   <description>Bad byte here: “quoted”.&nbsp;A control character too:  done.</description>
+   <pubDate>Mon, 28 Dec 2026 09:30:00 GMT</pubDate>
+  </item>
+ </channel>
+</rss>

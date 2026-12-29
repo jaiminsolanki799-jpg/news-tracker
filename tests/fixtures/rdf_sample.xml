@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic RSS 1.0 (RDF) feed for the test suite. Nothing here is real news. -->
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns="http://purl.org/rss/1.0/"
+         xmlns:dc="http://purl.org/dc/elements/1.1/">
+ <channel rdf:about="https://rdf.example.org/">
+  <title>Synthetic RDF feed</title>
+  <link>https://rdf.example.org/</link>
+  <description>Made-up stories for automated tests</description>
+  <items>
+   <rdf:Seq>
+    <rdf:li rdf:resource="https://rdf.example.org/stories/example-steel-buyback-2001"/>
+    <rdf:li rdf:resource="https://rdf.example.org/stories/sample-realty-downgrade-2002"/>
+   </rdf:Seq>
+  </items>
+ </channel>
+ <item rdf:about="https://rdf.example.org/stories/example-steel-buyback-2001">
+  <title>Example Steel board approves a Rs 1,500 crore buyback</title>
+  <link>https://rdf.example.org/stories/example-steel-buyback-2001</link>
+  <description>The tender offer opens next month, the made-up company said.</description>
+  <dc:date>2026-12-28T14:30:00+05:30</dc:date>
+ </item>
+ <item rdf:about="https://rdf.example.org/stories/sample-realty-downgrade-2002">
+  <title>Sample Realty hit by a rating downgrade on delayed repayments</title>
+  <description>This entry has no link tag; the address is in rdf:about.</description>
+  <dc:date>2026-12-27</dc:date>
+ </item>
+</rdf:RDF>

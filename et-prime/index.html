@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f3d9c6">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Business edition of a personal reading list: headlines from ET Prime and Mint.">
+<title>Prime &amp; Mint · The News Desk</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/prime.css">
+<script src="../assets/theme.js"></script>
+<script src="../assets/app.js" defer></script>
+</head>
+<body data-dashboard="et-prime" class="prime">
+<a class="skip-link" href="#list">Skip to the stories</a>
+
+<header class="masthead">
+  <div class="masthead-bar">
+    <a class="home-link" href="../">The News Desk</a>
+    <div class="masthead-tools">
+      <button type="button" class="icon-btn" id="refresh" aria-label="Refresh stories" title="Refresh stories">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="theme" aria-label="Night edition" aria-pressed="false">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      </button>
+    </div>
+  </div>
+  <h1 class="masthead-title">Prime &amp; Mint</h1>
+  <p class="tagline">Business edition <span class="sep">·</span> headlines from ET Prime and Mint</p>
+  <div class="masthead-meta">
+    <p class="dateline" id="dateline"></p>
+    <p class="updated" id="updated" aria-live="polite"></p>
+  </div>
+</header>
+
+<nav class="sections" aria-label="Sections">
+  <div class="chips chips-scroll" id="chips-group"></div>
+</nav>
+
+<main class="page">
+  <div class="toolbar">
+    <div class="search">
+      <label class="visually-hidden" for="q">Search stories</label>
+      <input type="search" id="q" placeholder="Search stories" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+    </div>
+    <details class="filters" id="filters">
+      <summary class="filters-toggle">
+        <span>Filters</span>
+        <span class="filter-count" id="filter-count"></span>
+        <svg class="icon icon-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="filters-body">
+        <div class="filter-row">
+          <span class="filter-label" id="range-label">When</span>
+          <div class="segmented" id="range" role="group" aria-labelledby="range-label">
+            <button type="button" data-range="1" aria-pressed="false">Today</button>
+            <button type="button" data-range="3" aria-pressed="true">3 days</button>
+            <button type="button" data-range="7" aria-pressed="false">7 days</button>
+            <button type="button" data-range="all" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <div class="filter-row filter-actions">
+          <label class="check"><input type="checkbox" id="unread"><span>Unread only</span></label>
+          <button type="button" class="btn" id="mark-all">Mark all read</button>
+          <button type="button" class="btn" id="clear-filters">Clear</button>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label" id="category-label">Section</span>
+          <div class="chips" id="chips-category" role="group" aria-labelledby="category-label"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label" id="topic-label">Topic</span>
+          <div class="chips" id="chips-topic" role="group" aria-labelledby="topic-label"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label" id="source-label">Source</span>
+          <div class="chips" id="chips-source" role="group" aria-labelledby="source-label"></div>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <div class="list" id="list" tabindex="-1">
+    <div class="notice">
+      <p class="notice-title">Loading the stories</p>
+      <noscript><p class="notice-text">This page needs JavaScript to show the stories.</p></noscript>
+    </div>
+  </div>
+  <button type="button" class="btn more" id="more" hidden>Show more</button>
+
+  <div class="panels">
+    <section class="panel" aria-labelledby="bars-title">
+      <h2 class="panel-title" id="bars-title">At a glance</h2>
+      <div id="bars"></div>
+    </section>
+    <section class="panel" aria-labelledby="status-title">
+      <h2 class="panel-title" id="status-title">Feed status</h2>
+      <div id="status"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Personal reading list. Not affiliated with any publisher. Headlines link to the original articles.</p>
+  <p class="footer-links"><a href="../">Front page</a><a href="../et-prime/" aria-current="page">Prime &amp; Mint</a><a href="../website-news/">Startups &amp; Tech</a></p>
+</footer>
+
+<button type="button" class="top" id="top" aria-label="Back to top" hidden>
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="backdrop" id="ai-backdrop" hidden></div>
+<section class="sheet" id="ai-sheet" role="dialog" aria-modal="true" aria-labelledby="ai-title" tabindex="-1" hidden>
+  <div class="sheet-head">
+    <h2 class="sheet-title" id="ai-title">Ask AI about this story</h2>
+    <button type="button" class="icon-btn" id="ai-close" aria-label="Close">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <p class="sheet-story" id="ai-story"></p>
+
+  <div class="segmented" id="ai-tasks" role="group" aria-label="What to ask">
+    <button type="button" data-task="summary" aria-pressed="true">Summary</button>
+    <button type="button" data-task="valuation" aria-pressed="false">Valuation angle</button>
+    <button type="button" data-task="research" aria-pressed="false">Deeper research</button>
+  </div>
+
+  <p class="sheet-label" id="ai-grid-label">Open in an app with the question filled in</p>
+  <div class="ai-grid" id="ai-grid" role="group" aria-labelledby="ai-grid-label">
+    <a class="btn" data-app="claude" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Claude</a>
+    <a class="btn" data-app="chatgpt" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+    <a class="btn" data-app="perplexity" href="https://www.perplexity.ai/" target="_blank" rel="noopener noreferrer">Perplexity</a>
+    <a class="btn" data-app="gemini" href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer">Gemini</a>
+  </div>
+
+  <div class="sheet-row">
+    <label class="sheet-pick" for="ai-app"><span>My app</span>
+      <select id="ai-app">
+        <option value="claude">Claude</option>
+        <option value="chatgpt">ChatGPT</option>
+        <option value="perplexity">Perplexity</option>
+        <option value="gemini">Gemini</option>
+      </select>
+    </label>
+    <button type="button" class="btn" id="ai-share">Share</button>
+    <button type="button" class="btn" id="ai-copy">Copy</button>
+  </div>
+  <p class="hint">“My app” is what the Summarise button on each story opens. Share and Copy use the question text.</p>
+
+  <details class="ai-prompt">
+    <summary>See the question that will be sent</summary>
+    <pre class="ai-prompt-text" id="ai-prompt"></pre>
+  </details>
+
+  <div class="ai-inpage">
+    <p class="sheet-label">Or get the answer on this page</p>
+    <div class="ai-key" id="ai-key-wrap">
+      <div class="ai-key-form">
+        <label for="ai-key">Your Gemini API key</label>
+        <div class="ai-key-row">
+          <input type="password" id="ai-key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste the key here">
+          <button type="button" class="btn" id="ai-key-save">Save key</button>
+        </div>
+        <p class="hint">Optional. The key stays in this browser only and is sent only to Google when you ask here.</p>
+      </div>
+      <p class="ai-key-saved">A Gemini key is saved in this browser. <button type="button" class="link-btn" id="ai-key-clear">Remove key</button></p>
+    </div>
+    <button type="button" class="btn btn-primary" id="ai-run">Answer here with Gemini</button>
+    <div class="ai-answer" id="ai-answer" aria-live="polite"></div>
+  </div>
+</section>
+</body>
+</html>

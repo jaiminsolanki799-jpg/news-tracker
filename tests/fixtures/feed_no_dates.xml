@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic feed whose entries carry no dates. Nothing here is real news. -->
+<rss version="2.0">
+ <channel>
+  <title>Synthetic undated feed</title>
+  <link>https://undated.example.com/</link>
+  <item>
+   <title>Example Corp publishes an undated sample note</title>
+   <link>https://undated.example.com/notes/example-corp-undated-note</link>
+  </item>
+  <item>
+   <title>Sample Bank publishes a note with an unreadable date</title>
+   <link>https://undated.example.com/notes/sample-bank-bad-date</link>
+   <pubDate>sometime last week</pubDate>
+  </item>
+ </channel>
+</rss>

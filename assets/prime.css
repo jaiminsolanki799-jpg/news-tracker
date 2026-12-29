@@ -1,0 +1,383 @@
+/* ==========================================================================
+   The News Desk · "Prime & Mint" business edition
+   Loaded only by et-prime/, after style.css. It restyles the same markup as
+   a printed salmon business broadsheet: pink paper, a condensed sans for
+   every label, an uppercase masthead between double rules, a section index
+   with thin separators, a drop cap on the lead story and three ruled
+   columns from 720px up. The night edition is warm near-black paper with
+   salmon-tinted ink.
+
+   RULES FOR THIS FILE
+   - Every selector is scoped under body.prime, so nothing here can reach
+     website-news/ or the front page.
+   - It only re-colours and re-sets type and rules. It never changes which
+     boxes are shown or hidden (no display on .summary, .detail and so on),
+     because style.css and app.js own that.
+   - The colour tokens are set on <body>. The four composite rule tokens are
+     declared again here because a custom property that contains var() is
+     resolved on the element that declares it: the ones on :root in
+     style.css keep the cream colours for good.
+   - The two night-edition blocks must stay identical.
+   ========================================================================== */
+
+/* ---------- Tokens: salmon paper ---------- */
+
+body.prime {
+  --paper: #f3d9c6;
+  --paper-raised: #fbeee3;
+  --paper-sunk: #e9c9b3;
+  --ink: #1a1411;
+  --ink-soft: #42342b;
+  --ink-faint: #5f4d41;
+  --ink-read: #6b584b;
+  --rule: #d3b19a;
+  --rule-strong: #1a1411;
+  --control-border: #866b5a;
+  --accent: #a3201c;
+  --on-accent: #fbeee3;
+  --focus: #1a1411;
+  --ok: #1f5c36;
+  --bad: #a3201c;
+  --warn-paper: #fae7ad;
+  --warn-ink: #4a3300;
+  --warn-rule: #946708;
+  --bar-track: #e3c0a8;
+  --bar-fill: #42342b;
+  --backdrop: rgba(26, 20, 17, 0.55);
+  --shadow: 0 -10px 40px rgba(26, 20, 17, 0.3);
+  --shadow-float: 0 2px 10px rgba(26, 20, 17, 0.2);
+
+  --font-ui: "Oswald", "Avenir Next Condensed", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", "Liberation Sans Narrow", "Helvetica Neue", Arial, sans-serif;
+  --fw-masthead: 800;
+
+  --rule-thin: 1px solid var(--rule);
+  --rule-heavy: 1px solid var(--rule-strong);
+  --rule-double: 3px double var(--rule-strong);
+  --rule-dotted: 1px dotted var(--control-border);
+
+  --radius-pill: 2px;
+  --radius-sheet: 10px;
+}
+
+/* ---------- Tokens: night edition ---------- */
+
+:root[data-theme="dark"] body.prime {
+  --paper: #1b1512;
+  --paper-raised: #261e19;
+  --paper-sunk: #30261f;
+  --ink: #f3d9c6;
+  --ink-soft: #dcbfab;
+  --ink-faint: #b89c8a;
+  --ink-read: #a58b7b;
+  --rule: #44362d;
+  --rule-strong: #f3d9c6;
+  --control-border: #8f7767;
+  --accent: #f0907f;
+  --on-accent: #1b1512;
+  --focus: #f3d9c6;
+  --ok: #86c998;
+  --bad: #f39a8a;
+  --warn-paper: #3b2d10;
+  --warn-ink: #f3dfa6;
+  --warn-rule: #c9982a;
+  --bar-track: #35291f;
+  --bar-fill: #dcbfab;
+  --backdrop: rgba(0, 0, 0, 0.64);
+  --shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+  --shadow-float: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.prime {
+    --paper: #1b1512;
+    --paper-raised: #261e19;
+    --paper-sunk: #30261f;
+    --ink: #f3d9c6;
+    --ink-soft: #dcbfab;
+    --ink-faint: #b89c8a;
+    --ink-read: #a58b7b;
+    --rule: #44362d;
+    --rule-strong: #f3d9c6;
+    --control-border: #8f7767;
+    --accent: #f0907f;
+    --on-accent: #1b1512;
+    --focus: #f3d9c6;
+    --ok: #86c998;
+    --bad: #f39a8a;
+    --warn-paper: #3b2d10;
+    --warn-ink: #f3dfa6;
+    --warn-rule: #c9982a;
+    --bar-track: #35291f;
+    --bar-fill: #dcbfab;
+    --backdrop: rgba(0, 0, 0, 0.64);
+    --shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+    --shadow-float: 0 2px 10px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ---------- Three columns ---------- */
+
+@media (min-width: 720px) {
+  body.prime {
+    --list-cols: 3;
+    --gutter: 22px;
+    --col-gap: 28px;
+    --fs-headline: 1.125rem;
+  }
+}
+
+@media (min-width: 960px) {
+  body.prime {
+    --gutter: 28px;
+    --col-gap: 36px;
+    --fs-headline: 1.25rem;
+  }
+}
+
+body.prime ::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Masthead: uppercase serif between double rules ---------- */
+
+body.prime .masthead-bar {
+  border-bottom: var(--rule-double);
+}
+
+body.prime .home-link {
+  font-weight: 500;
+}
+
+/* The left padding balances the tracking after the last letter, so the title stays centred. */
+body.prime .masthead-title {
+  margin: 15px 0 5px;
+  padding-left: 0.04em;
+  font-size: clamp(1.8rem, 0.75rem + 5.6vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+body.prime .tagline {
+  margin-bottom: 14px;
+}
+
+body.prime .dateline {
+  font-weight: 500;
+}
+
+/* ---------- Section index: condensed sans, thin separators ---------- */
+
+body.prime .sections {
+  border-top: var(--rule-heavy);
+}
+
+body.prime .sections .chips-scroll {
+  gap: 0;
+}
+
+body.prime .sections .chip {
+  padding: 0 14px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: var(--ls-caps);
+}
+
+body.prime .sections .chip:first-child {
+  margin-left: 0;
+}
+
+/* style.css switches the pill off in this bar; here the same box draws the separator. */
+body.prime .sections .chip + .chip::before {
+  content: "";
+  inset: 14px auto 13px 0;
+  border: 0;
+  border-left: 1px solid var(--control-border);
+  border-radius: 0;
+  background: none;
+}
+
+body.prime .sections .chip[aria-pressed="true"] {
+  border-bottom-color: transparent;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+body.prime .sections .chip[aria-pressed="true"]::before,
+body.prime .sections .chip[aria-pressed="true"] + .chip::before {
+  content: none;
+}
+
+body.prime .sections .chip[aria-pressed="true"] .chip-count {
+  color: inherit;
+}
+
+body.prime .sections .chip[aria-pressed="true"]:focus-visible {
+  outline-color: var(--paper);
+}
+
+/* ---------- Labels and controls ----------
+   The condensed sans is heavier than the serif it replaces, so every label drops one
+   weight: medium where style.css uses semibold, semibold where it uses bold. */
+
+body.prime .btn,
+body.prime .filters-toggle,
+body.prime .filter-label,
+body.prime .count,
+body.prime .action,
+body.prime .sheet-label,
+body.prime .bar-heading {
+  font-weight: 500;
+}
+
+body.prime .kicker-section,
+body.prime .action-read,
+body.prime .status-state {
+  font-weight: 600;
+}
+
+body.prime .chip {
+  letter-spacing: 0.02em;
+}
+
+/* A long source name may break onto a second line inside its chip instead of pushing the
+   page sideways on a narrow phone. A chip that fits is not affected. */
+body.prime .filters-body .chip {
+  padding-top: 9px;
+  padding-bottom: 9px;
+  line-height: 1.25;
+  text-align: left;
+  white-space: normal;
+}
+
+/* style.css colours only the search box's placeholder; the key field in the Ask AI sheet
+   would otherwise show the browser's grey, which is too faint on this paper. */
+body.prime .ai-key-row input::placeholder {
+  color: var(--ink-faint);
+  opacity: 1;
+}
+
+/* ---------- Stories ---------- */
+
+body.prime .headline {
+  font-variant-numeric: lining-nums;
+}
+
+@media (hover: hover) {
+  body.prime .sections .chip:not([aria-pressed="true"]):hover,
+  body.prime .action:hover {
+    color: var(--ink);
+  }
+
+  body.prime .action-read:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* Drop cap on the lead story, two lines deep. The clearing ::after keeps the cap inside
+   the paragraph when the summary is a single line. */
+body.prime .story.lead .summary::first-letter,
+body.prime .story.lead .detail-summary::first-letter {
+  float: left;
+  margin: 0 0.09em 0 0;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 3.2em;
+  font-weight: 700;
+  line-height: 0.8;
+  text-transform: uppercase;
+}
+
+body.prime .story.lead .summary::after,
+body.prime .story.lead .detail-summary::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+@media (min-width: 720px) {
+  body.prime .summary {
+    font-size: 0.9375rem;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  /* The lead story sits on the same three columns as the list: the headline runs over
+     two of them and the summary stands in the third, behind its own column rule. With no
+     summary, or with the story open, the third column is simply left empty. */
+  body.prime .story.lead {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: var(--col-gap);
+  }
+
+  body.prime .story.lead > .kicker {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  body.prime .story.lead > .headline {
+    grid-column: 1 / span 2;
+    grid-row: 2;
+  }
+
+  body.prime .story.lead > .actions {
+    grid-column: 1 / span 2;
+    grid-row: 3;
+    align-self: start;
+  }
+
+  body.prime .story.lead > .summary {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+    max-width: none;
+    margin-left: calc(var(--col-gap) / -2);
+    padding: 6px 0 10px calc(var(--col-gap) / 2);
+    border-left: var(--rule-thin);
+    font-size: 1rem;
+  }
+
+  body.prime .story.lead > .detail {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+}
+
+@media (min-width: 960px) {
+  body.prime .story.lead > .summary {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Between 720px and 959px the columns are about 210px wide, so the action row is set
+   tighter; it may still wrap to a second row with a wide fallback face. */
+@media (min-width: 720px) and (max-width: 959px) {
+  body.prime .actions {
+    gap: 0;
+    margin-left: -7px;
+  }
+
+  body.prime .action {
+    padding: 0 7px;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ---------- Panels ---------- */
+
+body.prime .panel-title {
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: var(--rule-heavy);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}

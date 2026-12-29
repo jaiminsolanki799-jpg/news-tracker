@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A valid feed with no stories in it. -->
+<rss version="2.0">
+ <channel>
+  <title>Synthetic empty feed</title>
+  <link>https://empty.example.com/</link>
+  <description>No entries today</description>
+ </channel>
+</rss>

@@ -1,0 +1,371 @@
+{
+ "retention_days": 10,
+ "max_items": 600,
+ "user_agent": "Mozilla/5.0 (compatible; news-tracker; +https://github.com/jaiminsolanki799-jpg/news-tracker)",
+ "topics": {
+  "Insolvency / IBC": [
+   "insolvency", "insolvent", "bankruptcy", "bankrupt", "IBC", "Insolvency and Bankruptcy Code",
+   "NCLT", "NCLAT", "IBBI", "CIRP", "resolution plan", "resolution professional",
+   "resolution applicant", "resolution process", "committee of creditors", "CoC", "liquidation",
+   "liquidator", "haircut", "haircuts", "moratorium", "Section 7", "Section 29A", "pre-pack",
+   "pre-packaged insolvency", "corporate debtor", "financial creditor", "financial creditors",
+   "operational creditor", "operational creditors", "personal guarantor", "personal guarantors",
+   "avoidance transaction", "avoidance transactions", "stressed asset", "stressed assets",
+   "distressed asset", "distressed assets", "asset reconstruction", "NARCL", "bad bank",
+   "wilful defaulter", "wilful defaulters", "one-time settlement", "debt resolution",
+   "debt recovery tribunal", "DRT", "SARFAESI", "winding up", "wound up",
+   "cross-border insolvency", "group insolvency", "Chapter 11", "swiss challenge"
+  ],
+  "GST": [
+   "GST", "GSTN", "GSTIN", "GSTR", "GSTAT", "goods and services tax", "input tax credit",
+   "fake ITC", "ITC claim", "ITC claims", "e-way bill", "e-way bills", "eway bill", "e-invoice",
+   "e-invoicing", "reverse charge", "compensation cess", "CBIC", "IGST", "CGST", "SGST", "UTGST",
+   "composition scheme", "HSN code", "anti-profiteering", "indirect tax", "indirect taxes",
+   "DGGI", "place of supply"
+  ],
+  "Income tax": [
+   "income tax", "income-tax", "I-T department", "I-T dept", "I-T notice", "I-T notices",
+   "I-T raid", "I-T raids", "ITR", "ITRs", "CBDT", "TDS", "tax deducted at source",
+   "tax collected at source", "advance tax", "capital gains tax", "LTCG", "STCG", "tax audit",
+   "assessment year", "tax return", "tax returns", "tax refund", "tax refunds",
+   "faceless assessment", "reassessment", "ITAT", "transfer pricing", "80C", "Section 87A",
+   "Section 148", "tax regime", "direct tax", "direct taxes", "Income Tax Act", "Income Tax Bill",
+   "angel tax", "minimum alternate tax", "tax slab", "tax slabs", "tax exemption",
+   "tax exemptions", "tax deduction", "tax deductions", "taxpayer", "taxpayers", "Form 16",
+   "Form 26AS", "DTAA", "tax treaty", "GAAR", "withholding tax", "equalisation levy",
+   "Vivad se Vishwas", "tax holiday", "corporate tax", "tax saving", "tax-saving", "tax rebate",
+   "ESOP tax", "ESOP taxation", "perquisite tax"
+  ],
+  "MCA / ROC": [
+   "MCA", "Ministry of Corporate Affairs", "corporate affairs ministry", "Registrar of Companies",
+   "RoC", "Companies Act", "company law", "MCA21", "MCA-21", "LLP Act",
+   "limited liability partnership", "director identification number", "DIR-3 KYC", "AOC-4",
+   "MGT-7", "struck off", "strike off", "shell company", "shell companies",
+   "significant beneficial owner", "beneficial ownership", "CSR",
+   "corporate social responsibility", "SFIO", "Serious Fraud Investigation Office",
+   "independent director", "independent directors", "related party transaction",
+   "related party transactions", "related-party transactions", "corporate governance",
+   "oppression and mismanagement", "one person company", "nidhi company", "nidhi companies",
+   "annual general meeting", "extraordinary general meeting", "EGM", "postal ballot",
+   "director disqualification", "disqualified directors", "compounding of offences",
+   "Section 8 company", "company secretary", "company secretaries", "ICSI", "secretarial audit"
+  ],
+  "SEBI / capital markets": [
+   "SEBI", "Securities and Exchange Board", "market regulator", "markets regulator",
+   "stock exchange", "stock exchanges", "NSE", "BSE", "Sensex", "Nifty", "Dalal Street",
+   "stock market", "stock markets", "equity market", "equity markets", "capital market",
+   "capital markets", "IPO", "IPOs", "DRHP", "FPO", "QIP", "rights issue", "open offer",
+   "delisting", "delist", "insider trading", "front-running", "front running", "mutual fund",
+   "mutual funds", "AMFI", "alternative investment fund", "AIF", "AIFs", "FPI", "FPIs",
+   "foreign portfolio investor", "foreign portfolio investors", "LODR", "takeover code",
+   "preferential allotment", "preferential issue", "anchor investor", "anchor investors", "F&O",
+   "futures and options", "Securities Appellate Tribunal", "demat", "NSDL", "CDSL", "InvIT",
+   "InvITs", "REIT", "REITs", "bonus issue", "stock split", "buyback", "block deal", "bulk deal",
+   "offer for sale", "OFS", "minimum public shareholding", "pledged shares", "promoter pledge",
+   "short selling", "short-seller", "short seller", "algo trading", "finfluencer", "finfluencers",
+   "listed company", "listed companies", "primary market", "secondary market",
+   "grey market premium", "GMP", "settlement order", "market manipulation",
+   "portfolio management services"
+  ],
+  "RBI / banking": [
+   "RBI", "Reserve Bank", "repo rate", "reverse repo", "monetary policy", "MPC", "CRR", "SLR",
+   "cash reserve ratio", "NBFC", "NBFCs", "non-banking financial", "NPA", "NPAs",
+   "non-performing asset", "non-performing assets", "bad loan", "bad loans", "credit growth",
+   "deposit growth", "loan growth", "banking regulator", "banking licence", "banking license",
+   "small finance bank", "small finance banks", "payments bank", "payments banks",
+   "public sector bank", "public sector banks", "PSU bank", "PSU banks", "private sector bank",
+   "private sector banks", "co-operative bank", "co-operative banks", "cooperative bank",
+   "cooperative banks", "prompt corrective action", "PCA framework", "KYC norms", "lending rate",
+   "lending rates", "MCLR", "priority sector lending", "microfinance", "FEMA",
+   "foreign exchange management", "external commercial borrowing",
+   "external commercial borrowings", "ECB", "ECBs", "forex reserves", "capital adequacy",
+   "Basel III", "expected credit loss", "provisioning norms", "loan provisioning", "bank fraud",
+   "banking sector", "banking system", "bank credit", "deposit insurance", "DICGC", "AT1 bond",
+   "AT1 bonds", "digital lending", "co-lending", "loan write-off", "loan write-offs",
+   "Banking Regulation Act", "payment aggregator", "payment aggregators", "NPCI", "credit bureau",
+   "liquidity coverage ratio", "net interest margin", "NIM", "gold loan", "gold loans",
+   "unsecured loans", "unsecured lending"
+  ],
+  "Audit / accounting": [
+   "audit", "audits", "audited", "auditor", "auditors", "auditing", "NFRA",
+   "National Financial Reporting Authority", "ICAI", "chartered accountant",
+   "chartered accountants", "Ind AS", "IFRS", "accounting standard", "accounting standards",
+   "accounting fraud", "accounting irregularities", "accounting lapses", "accounting policy",
+   "accounting policies", "accounting norms", "qualified opinion", "adverse opinion",
+   "going concern", "restated financials", "restatement", "CARO", "CAG",
+   "Comptroller and Auditor General", "Big Four", "Big 4", "Deloitte", "PwC", "EY", "KPMG",
+   "Grant Thornton", "Price Waterhouse", "financial statements", "financial reporting",
+   "books of accounts", "books of account", "revenue recognition", "impairment", "write-down",
+   "internal financial controls", "UDIN", "IASB", "ISSB", "IAASB", "BRSR",
+   "sustainability reporting", "fund diversion", "round-tripping", "round tripping",
+   "window dressing"
+  ],
+  "Valuation / M&A": [
+   "valuation", "valuations", "valued at", "valuer", "valuers", "fair value", "fair market value",
+   "enterprise value", "EV/EBITDA", "discounted cash flow", "DCF", "merger", "mergers",
+   "merge with", "merges with", "merged with", "to merge", "acquisition", "acquisitions",
+   "acquire", "acquires", "acquired", "acquiring", "takeover", "buyout", "buyouts", "M&A",
+   "stake sale", "stake purchase", "sells stake", "buys stake", "majority stake",
+   "minority stake", "controlling stake", "% stake", "per cent stake", "demerger", "demerge",
+   "spin-off", "spin off", "slump sale", "amalgamation", "scheme of arrangement", "swap ratio",
+   "share swap", "open offer", "fairness opinion", "unicorn", "unicorns", "down round",
+   "divestment", "disinvestment", "strategic sale", "carve-out", "due diligence", "term sheet",
+   "deal value", "all-cash deal", "all-stock deal", "purchase price allocation",
+   "control premium", "earn-out", "overvalued", "undervalued", "market capitalisation",
+   "market capitalization", "market cap", "m-cap", "mcap"
+  ],
+  "Budget / policy": [
+   "Union Budget", "Budget 2026", "Budget 2027", "Budget 2028", "budget session", "budget speech",
+   "budget proposal", "budget proposals", "budget allocation", "budget expectations",
+   "budget wishlist", "pre-budget", "post-budget", "interim budget", "Finance Bill",
+   "Finance Act", "finance minister", "Finance Ministry", "Ministry of Finance", "FinMin",
+   "fiscal deficit", "fiscal policy", "fiscal consolidation", "PLI",
+   "production-linked incentive", "production linked incentive", "customs duty", "import duty",
+   "export duty", "anti-dumping duty", "safeguard duty", "import tariff", "import tariffs",
+   "reciprocal tariff", "reciprocal tariffs", "FDI", "foreign direct investment", "Union Cabinet",
+   "Cabinet approves", "Cabinet clears", "Cabinet nod", "NITI Aayog", "Economic Survey",
+   "GDP growth", "labour code", "labour codes", "DPIIT", "free trade agreement", "FTA",
+   "trade pact", "Parliament", "Lok Sabha", "Rajya Sabha", "ordinance", "Pay Commission",
+   "subsidy", "subsidies", "Startup India", "Make in India", "DPDP Act",
+   "Digital Personal Data Protection", "windfall tax", "government borrowing", "disinvestment",
+   "privatisation", "privatization", "public capex", "draft policy", "industrial policy",
+   "EV policy", "India Semiconductor Mission", "GIFT City", "special economic zone", "SEZ"
+  ]
+ },
+ "valuation_signals": {
+  "M&A": {
+   "weight": 3,
+   "keywords": [
+    "M&A", "merger", "mergers", "merge", "merges", "merged", "merging", "demerger", "demerge",
+    "demerges", "acquire", "acquires", "acquired", "acquiring", "acquisition", "acquisitions",
+    "acqui-hire", "acquihire", "takeover", "takes over", "buyout", "buyouts", "buys out",
+    "% stake", "per cent stake", "percent stake", "stake sale", "stake buy", "stake purchase",
+    "stake acquisition", "sells stake", "buys stake", "picks up stake", "raises stake",
+    "hikes stake", "increases stake", "cuts stake", "trims stake", "pares stake",
+    "offloads stake", "majority stake", "minority stake", "controlling stake", "strategic stake",
+    "entire stake", "open offer", "slump sale", "amalgamation", "scheme of arrangement",
+    "share swap", "swap ratio", "spin-off", "spin off", "carve-out", "divestment", "divest",
+    "divests", "strategic sale", "all-cash deal", "all-stock deal"
+   ]
+  },
+  "Valuation": {
+   "weight": 3,
+   "keywords": [
+    "valuation", "valuations", "valued at", "valuing", "fair value", "fair market value",
+    "enterprise value", "EV/EBITDA", "DCF", "discounted cash flow", "unicorn", "unicorns",
+    "decacorn", "soonicorn", "down round", "flat round", "marks down", "marked down",
+    "marking down", "marks up", "marked up", "overvalued", "undervalued", "target price",
+    "price target", "re-rating", "rerating", "de-rating", "market cap", "market capitalisation",
+    "market capitalization", "m-cap", "mcap", "sum-of-the-parts", "SOTP", "price-to-earnings",
+    "P/E", "PE ratio", "price-to-book", "registered valuer", "valuer", "swap ratio",
+    "fairness opinion", "impairment", "write-down", "writedown", "control premium"
+   ]
+  },
+  "Funding": {
+   "weight": 2,
+   "keywords": [
+    "funding", "fundraise", "fundraising", "fund raise", "fund-raise", "raises $", "raises Rs",
+    "raises ₹", "raises INR", "raises USD", "raised $", "raised Rs", "raised ₹", "raised INR",
+    "raised USD", "raise $", "raise Rs", "raise ₹", "secures $", "secures Rs", "secures ₹",
+    "bags $", "bags Rs", "bags ₹", "raises funds", "raises capital", "raises debt",
+    "raises money", "raise funds", "raise capital", "raising funds", "raising capital",
+    "fresh capital", "fresh funds", "capital infusion", "fund infusion", "infuses", "seed round",
+    "pre-seed", "Series A", "Series B", "Series C", "Series D", "Series E", "Series F",
+    "Series G", "bridge round", "venture debt", "angel round", "growth capital", "QIP",
+    "rights issue", "preferential issue", "preferential allotment", "NCDs", "bond issue",
+    "bond sale"
+   ]
+  },
+  "IPO": {
+   "weight": 2,
+   "keywords": [
+    "IPO", "IPOs", "DRHP", "RHP", "UDRHP", "initial public offering", "public issue",
+    "public listing", "public offer", "listing", "listing gains", "lists on", "to list on",
+    "market debut", "bourse debut", "D-Street debut", "go public", "goes public", "going public",
+    "anchor book", "anchor investors", "price band", "grey market premium", "GMP",
+    "oversubscribed", "times subscribed", "fully subscribed", "issue subscribed", "FPO",
+    "offer for sale", "OFS", "draft papers", "confidential filing"
+   ]
+  },
+  "Buyback & payout": {
+   "weight": 2,
+   "keywords": [
+    "buyback", "buybacks", "buy-back", "share repurchase", "repurchase", "repurchases",
+    "dividend", "dividends", "bonus issue", "bonus shares", "stock split", "share split",
+    "record date", "ex-dividend", "ex-date", "payout ratio", "shareholder payout",
+    "shareholder payouts", "payout to shareholders", "capital reduction", "tender offer"
+   ]
+  },
+  "Results": {
+   "weight": 2,
+   "keywords": [
+    "Q1", "Q2", "Q3", "Q4", "quarterly results", "quarterly earnings", "annual results",
+    "earnings", "net profit", "net loss", "profit after tax", "EBITDA", "operating profit",
+    "operating margin", "operating margins", "margins", "revenue", "revenues", "topline",
+    "bottomline", "guidance", "FY25", "FY26", "FY27", "FY28", "profit rises", "profit jumps",
+    "profit surges", "profit soars", "profit falls", "profit drops", "profit slips",
+    "profit declines", "profit dips", "profit plunges", "profit doubles", "profit grows",
+    "profit up", "profit down", "loss widens", "loss narrows", "losses widen", "losses narrow",
+    "turns profitable", "turned profitable", "posts profit", "posts loss", "reports profit",
+    "reports loss", "YoY", "QoQ", "year-on-year"
+   ]
+  },
+  "Rates & macro": {
+   "weight": 1,
+   "keywords": [
+    "repo rate", "reverse repo", "rate cut", "rate cuts", "rate hike", "rate hikes",
+    "interest rate", "interest rates", "policy rate", "bond yield", "bond yields", "G-sec",
+    "G-secs", "10-year yield", "treasury yield", "treasury yields", "yield curve", "inflation",
+    "deflation", "stagflation", "recession", "WPI", "GDP", "IIP", "PMI", "fiscal deficit",
+    "current account deficit", "trade deficit", "rupee", "forex reserves", "Federal Reserve",
+    "US Fed", "Fed rate", "Fed cuts", "Fed hikes", "Fed meeting", "Fed chair", "FOMC", "MPC",
+    "monetary policy", "crude oil", "crude prices", "oil prices", "Brent crude",
+    "system liquidity", "liquidity infusion", "risk-free rate", "equity risk premium",
+    "cost of capital", "WACC", "discount rate", "dollar index", "basis points", "bps"
+   ]
+  },
+  "Distress": {
+   "weight": 2,
+   "keywords": [
+    "insolvency", "insolvent", "bankruptcy", "bankrupt", "NCLT", "NCLAT", "CIRP", "IBC",
+    "liquidation", "liquidator", "haircut", "haircuts", "loan default", "debt default",
+    "bond default", "payment default", "defaults on", "defaulted on", "default risk", "defaulter",
+    "defaulters", "write-off", "write-offs", "write off", "writes off", "written off",
+    "write-down", "writedown", "writes down", "NPA", "NPAs", "bad loan", "bad loans",
+    "stressed asset", "stressed assets", "distress", "distressed", "debt restructuring",
+    "debt recast", "loan recast", "going concern", "cash crunch", "liquidity crunch",
+    "funding crunch", "cash-strapped", "debt-laden", "debt-ridden", "shuts down", "shut down",
+    "shutdown", "shuts shop", "shutters", "winds up", "winding up", "wind down", "winds down",
+    "fire sale", "distress sale", "layoffs", "lays off", "lay off", "laid off", "salary delays",
+    "delays salaries", "unpaid salaries", "missed payment", "missed payments", "auditor resigns",
+    "resolution plan", "moratorium", "bailout", "pledged shares", "margin call",
+    "negative net worth"
+   ]
+  },
+  "Ratings": {
+   "weight": 2,
+   "keywords": [
+    "credit rating", "credit ratings", "rating upgrade", "rating downgrade", "ratings upgrade",
+    "ratings downgrade", "upgrades rating", "downgrade", "downgrades", "downgraded",
+    "rating outlook", "outlook revised", "revises outlook", "negative outlook", "stable outlook",
+    "positive outlook", "outlook to negative", "outlook to stable", "outlook to positive",
+    "rating watch", "rating action", "CRISIL", "ICRA", "CARE Ratings", "CareEdge",
+    "India Ratings", "Ind-Ra", "Moody's", "Fitch", "S&P Global Ratings", "S&P Ratings",
+    "S&P upgrades", "S&P downgrades", "S&P affirms", "S&P revises", "S&P raises", "S&P cuts",
+    "Acuite", "Brickwork Ratings", "rating agency", "rating agencies", "ratings agency",
+    "investment grade", "junk status", "junk rating", "junk bond", "junk bonds",
+    "sovereign rating", "affirms rating", "reaffirms rating", "AAA rating", "AAA-rated",
+    "buy rating", "sell rating", "upgrades to buy", "upgrades stock"
+   ]
+  },
+  "Rules": {
+   "weight": 2,
+   "keywords": [
+    "norms", "new rules", "draft rules", "revised rules", "rule change", "rule changes",
+    "tightens rules", "eases rules", "relaxes rules", "notifies", "gazette notification",
+    "regulation", "regulations", "regulatory framework", "regulatory changes",
+    "regulatory overhaul", "SEBI circular", "RBI circular", "CBDT circular", "CBIC circular",
+    "MCA circular", "IBBI circular", "issues circular", "new circular", "amendment", "amendments",
+    "amends", "amended", "guidelines", "master direction", "master directions",
+    "consultation paper", "discussion paper", "draft regulations", "draft circular", "draft bill",
+    "ordinance", "SEBI proposes", "SEBI mulls", "RBI proposes", "RBI mulls", "IBBI proposes",
+    "MCA proposes", "valuation rules", "valuation standards", "Rule 11UA", "angel tax",
+    "safe harbour", "LODR", "takeover code", "Companies Act", "Income Tax Bill", "Finance Bill",
+    "GST Council", "Insolvency and Bankruptcy Code", "Ind AS", "accounting standard",
+    "accounting standards", "compliance deadline"
+   ]
+  },
+  "PE / VC": {
+   "weight": 2,
+   "keywords": [
+    "private equity", "PE firm", "PE firms", "PE fund", "PE funds", "PE investor", "PE investors",
+    "PE major", "PE giant", "PE player", "PE-backed", "PE/VC", "PE-VC", "venture capital",
+    "venture capitalist", "venture capitalists", "VC", "VCs", "venture fund", "venture funds",
+    "growth equity", "buyout fund", "limited partners", "LPs", "general partner", "dry powder",
+    "portfolio company", "portfolio companies", "secondary sale", "secondary transaction",
+    "secondaries", "partial exit", "first close", "final close", "maiden fund", "closes fund",
+    "family office", "family offices", "sovereign wealth fund", "angel investor",
+    "angel investors", "angel network", "angel fund", "carried interest", "Blackstone", "KKR",
+    "Carlyle", "Warburg Pincus", "TPG", "Bain Capital", "General Atlantic",
+    "Advent International", "ChrysCapital", "Kedaara", "Everstone", "Brookfield", "EQT", "Apax",
+    "CVC Capital", "Temasek", "Peak XV", "Sequoia", "Accel", "Lightspeed", "Elevation Capital",
+    "Nexus Venture Partners", "Blume Ventures", "Tiger Global", "SoftBank", "Prosus",
+    "Andreessen Horowitz", "a16z", "Y Combinator", "Kalaari", "Chiratae", "Stellaris",
+    "3one4 Capital", "Matrix Partners", "Z47"
+   ]
+  }
+ },
+ "dashboards": {
+  "et-prime": {
+   "title": "Prime & Mint",
+   "stale_id": {"pattern": "articleshow/(\\d+)", "window": 1500000},
+   "sources": [
+    {"name": "ET Prime — Home", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Technology & startups", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/technology-and-startups",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Money & markets", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/money-and-markets",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Consumer", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/consumer",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Corporate governance", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/corporate-governance",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Economy & policy", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/economy-and-policy",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Energy", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/energy",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Environment", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/environment",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Fintech & BFSI", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/fintech-and-bfsi",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Infrastructure", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/infrastructure",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Media & communications", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/media-and-communications",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Pharma & healthcare", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/pharma-and-healthcare",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Transportation", "type": "html", "group": "ET Prime",
+     "url": "https://economictimes.indiatimes.com/prime/transportation",
+     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
+    {"name": "ET Prime — Google News", "type": "rss", "group": "ET Prime",
+     "url": "https://news.google.com/rss/search?q=site:economictimes.indiatimes.com/prime+when:7d&hl=en-IN&gl=IN&ceid=IN:en"},
+    {"name": "Mint — Companies", "type": "rss", "group": "Mint",
+     "url": "https://www.livemint.com/rss/companies",
+     "category": "Companies"},
+    {"name": "Mint — Markets", "type": "rss", "group": "Mint",
+     "url": "https://www.livemint.com/rss/markets",
+     "category": "Markets"},
+    {"name": "Mint — Money", "type": "rss", "group": "Mint",
+     "url": "https://www.livemint.com/rss/money",
+     "category": "Money"}
+   ]
+  },
+  "website-news": {
+   "title": "Startups & Tech",
+   "sources": [
+    {"name": "The CapTable", "type": "rss", "group": "The CapTable",
+     "url": "https://news.google.com/rss/search?q=site:the-captable.com+when:7d&hl=en-IN&gl=IN&ceid=IN:en"},
+    {"name": "YourStory", "type": "rss", "group": "YourStory",
+     "url": "https://yourstory.com/feed"},
+    {"name": "StartupTalky", "type": "rss", "group": "StartupTalky",
+     "url": "https://startuptalky.com/rss/"},
+    {"name": "Entrackr", "type": "rss", "group": "Entrackr",
+     "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en"},
+    {"name": "TechCrunch", "type": "rss", "group": "TechCrunch",
+     "url": "https://techcrunch.com/feed/"}
+   ]
+  }
+ }
+}

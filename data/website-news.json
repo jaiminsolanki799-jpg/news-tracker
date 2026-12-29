@@ -1,0 +1,39 @@
+{
+ "key": "website-news",
+ "title": "Startups & Tech",
+ "generated_at": null,
+ "retention_days": 10,
+ "groups": [
+  "The CapTable",
+  "YourStory",
+  "StartupTalky",
+  "Entrackr",
+  "TechCrunch"
+ ],
+ "topics": [
+  "Insolvency / IBC",
+  "GST",
+  "Income tax",
+  "MCA / ROC",
+  "SEBI / capital markets",
+  "RBI / banking",
+  "Audit / accounting",
+  "Valuation / M&A",
+  "Budget / policy"
+ ],
+ "signals": [
+  "M&A",
+  "Valuation",
+  "Funding",
+  "IPO",
+  "Buyback & payout",
+  "Results",
+  "Rates & macro",
+  "Distress",
+  "Ratings",
+  "Rules",
+  "PE / VC"
+ ],
+ "sources": [],
+ "items": []
+}

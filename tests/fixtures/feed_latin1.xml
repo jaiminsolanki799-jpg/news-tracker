@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!-- Synthetic feed saved in the ISO-8859-1 (Latin-1) encoding. Nothing here is real news. -->
+<rss version="2.0">
+ <channel>
+  <title>Synthetic Latin-1 feed</title>
+  <link>https://latin1.example.com/</link>
+  <item>
+   <title>Example Café chain raises £5 million for its sample expansion</title>
+   <link>https://latin1.example.com/stories/example-cafe-raises-funds</link>
+   <description>The made-up café group plans 40 new outlets.</description>
+   <pubDate>Mon, 28 Dec 2026 09:00:00 GMT</pubDate>
+  </item>
+ </channel>
+</rss>

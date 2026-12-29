@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic test feed. Every headline in this file is made up for the test suite. -->
+<rss version="2.0"
+     xmlns:content="http://purl.org/rss/1.0/modules/content/"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:atom="http://www.w3.org/2005/Atom"
+     xmlns:media="http://search.yahoo.com/mrss/">
+ <channel>
+  <title>Synthetic test feed</title>
+  <link>https://news.example.com/</link>
+  <atom:link href="https://news.example.com/rss" rel="self" type="application/rss+xml"/>
+  <description>Made-up stories for automated tests</description>
+  <item>
+   <media:title>Media title that must be ignored</media:title>
+   <title>Example Corp to acquire Sample Foods &amp; Beverages for Rs 2,300 crore</title>
+   <link>https://News.Example.com/companies/example-corp-acquires-sample-foods-1001.html?utm_source=rss&amp;utm_medium=feed&amp;page=2#comments</link>
+   <description><![CDATA[<p>The deal puts the <b>valuation</b> of Sample Foods at 18 times EBITDA &amp; awaits SEBI approval.</p>
+<p>The post <a href="https://news.example.com/x">Example Corp to acquire Sample Foods</a> appeared first on <a href="https://news.example.com">Example News</a>.</p>]]></description>
+   <pubDate>Tue, 29 Dec 2026 09:10:00 +0530</pubDate>
+   <dc:creator>Test Writer</dc:creator>
+   <guid isPermaLink="false">example-1001</guid>
+  </item>
+  <item>
+   <title><![CDATA[Sample Bank's Q3 net profit rises 18% <em>despite</em> higher NPAs]]></title>
+   <link>https://news.example.com/companies/sample-bank-q3-results-1002.html</link>
+   <description>&lt;p&gt;Net interest margin held at 3.4%.&lt;/p&gt;&lt;script&gt;alert("x")&lt;/script&gt; Asset quality slipped a little.</description>
+   <pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+  </item>
+  <item>
+   <title>Demo Motors recalls test vehicles over a software glitch</title>
+   <guid isPermaLink="true">https://news.example.com/companies/demo-motors-recall-1003.html</guid>
+   <description>The link of this entry is only given in the guid tag.</description>
+   <pubDate>2026-12-27T08:00:00Z</pubDate>
+  </item>
+  <item>
+   <title>Placeholder story whose link is a script, not a web address</title>
+   <link>javascript:alert(1)</link>
+   <description>This entry must be dropped.</description>
+   <pubDate>Mon, 28 Dec 2026 10:00:00 +0530</pubDate>
+  </item>
+  <item>
+   <title>Placeholder story that has no link at all</title>
+   <description>This entry must be dropped too.</description>
+   <pubDate>Mon, 28 Dec 2026 10:05:00 +0530</pubDate>
+  </item>
+  <item>
+   <title>   </title>
+   <link>https://news.example.com/companies/story-without-a-headline-1004.html</link>
+   <pubDate>Mon, 28 Dec 2026 10:10:00 +0530</pubDate>
+  </item>
+  <item>
+   <title>Example Corp to acquire Sample Foods &amp; Beverages for Rs 2,300 crore</title>
+   <link>https://news.example.com/companies/example-corp-acquires-sample-foods-1001.html?page=2&amp;utm_campaign=evening</link>
+   <description>Second copy of the first story, reached through another campaign link.</description>
+   <pubDate>Tue, 29 Dec 2026 09:10:00 +0530</pubDate>
+  </item>
+  <item>
+   <title>All the Example Corp stories in one place</title>
+   <link>https://news.example.com/tag/example-corp</link>
+   <description>A listing page, not a story.</description>
+   <pubDate>Mon, 28 Dec 2026 11:00:00 +0530</pubDate>
+  </item>
+  <item>
+   <title>Sample Airlines schedules a test announcement for next week</title>
+   <link>https://news.example.com/companies/sample-airlines-future-1005.html</link>
+   <description>The date on this entry is in the future.</description>
+   <pubDate>Thu, 31 Dec 2026 10:00:00 +0530</pubDate>
+  </item>
+  <item>
+   <title>Demo Retail opens a sample store with no date on the story</title>
+   <link>https://news.example.com/companies/demo-retail-undated-1006.html</link>
+   <description></description>
+  </item>
+ </channel>
+</rss>

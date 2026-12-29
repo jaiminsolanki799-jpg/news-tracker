@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f1e5">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A personal reading list in two editions: business headlines, and startups and technology.">
+<title>The News Desk</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+<script src="assets/home.js" defer></script>
+</head>
+<body class="front">
+<a class="skip-link" href="#editions">Skip to the editions</a>
+
+<header class="masthead">
+  <div class="masthead-bar">
+    <span class="home-link">Personal reading list</span>
+    <div class="masthead-tools">
+      <button type="button" class="icon-btn" id="theme" aria-label="Night edition" aria-pressed="false">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>
+      </button>
+    </div>
+  </div>
+  <h1 class="masthead-title">The News Desk</h1>
+  <p class="tagline">Two editions, refreshed through the day</p>
+  <div class="masthead-meta">
+    <p class="dateline" id="dateline"></p>
+  </div>
+</header>
+
+<main class="page">
+  <div class="editions" id="editions">
+    <article class="edition" data-edition="et-prime">
+      <p class="edition-kicker">Business edition</p>
+      <h2 class="edition-title"><a href="et-prime/">Prime &amp; Mint</a></h2>
+      <p class="edition-desc">Headlines from ET Prime and Mint, with a valuation desk for deals, funding, results and rule changes.</p>
+      <p class="edition-meta" aria-live="polite">Checking for stories</p>
+      <ol class="edition-latest"></ol>
+      <p class="edition-cta" aria-hidden="true">Open the edition</p>
+    </article>
+    <article class="edition" data-edition="website-news">
+      <p class="edition-kicker">Startup edition</p>
+      <h2 class="edition-title"><a href="website-news/">Startups &amp; Tech</a></h2>
+      <p class="edition-desc">The CapTable, YourStory, StartupTalky, Entrackr and TechCrunch in one place.</p>
+      <p class="edition-meta" aria-live="polite">Checking for stories</p>
+      <ol class="edition-latest"></ol>
+      <p class="edition-cta" aria-hidden="true">Open the edition</p>
+    </article>
+  </div>
+</main>
+
+<footer class="footer">
+  <p>Personal reading list. Not affiliated with any publisher. Headlines link to the original articles.</p>
+  <p class="footer-links"><a href="./" aria-current="page">Front page</a><a href="et-prime/">Prime &amp; Mint</a><a href="website-news/">Startups &amp; Tech</a></p>
+</footer>
+</body>
+</html>

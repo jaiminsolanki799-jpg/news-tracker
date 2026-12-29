@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rss [
+ <!ENTITY boom "Example Corp Example Corp Example Corp">
+ <!ENTITY secret SYSTEM "file:///etc/hostname">
+]>
+<rss version="2.0">
+ <channel>
+  <title>Synthetic feed that declares its own entities</title>
+  <item>
+   <title>&boom; &secret;</title>
+   <link>https://entity.example.com/stories/should-never-be-read</link>
+  </item>
+ </channel>
+</rss>

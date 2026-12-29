@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Python tests
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --quiet pytest
+          .venv/bin/python -m pytest -q
+
+      - name: JavaScript syntax
+        run: |
+          for f in assets/*.js; do
+            node --check "$f"
+          done
+
+      - name: JSON files are valid
+        run: |
+          python3 - <<'PY'
+          import glob, json
+          for path in ["sources.json", *sorted(glob.glob("data/*.json"))]:
+              with open(path, encoding="utf-8") as fh:
+                  json.load(fh)
+              print("ok", path)
+          PY
+
+      - name: Refresh workflow stays a plain scheduled job
+        run: |
+          # The refresh must not restart itself, wait inside the runner, or use a token.
+          f=.github/workflows/refresh.yml
+          bad=0
+          for pattern in '/dispatches' 'repository_dispatch' 'workflow_run' 'gh workflow run' 'sleep ' 'secrets\.'; do
+            if grep -nE -- "$pattern" "$f" | grep -vE '^[0-9]+:\s*#'; then
+              echo "::error file=$f::Found '$pattern'. Keep the refresh a plain scheduled job."
+              bad=1
+            fi
+          done
+          exit $bad

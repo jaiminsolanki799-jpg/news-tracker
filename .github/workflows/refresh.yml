@@ -1,0 +1,60 @@
+name: Refresh news
+
+# Fetches the feeds listed in sources.json and commits the updated data files.
+# GitHub Pages then serves those files to the dashboards.
+#
+# Keep this a plain scheduled job. One short run does the work and ends.
+# It must never start another run of itself, never wait inside the runner,
+# and never need a personal access token. CI checks these three rules.
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # every 30 minutes, away from the busy top of the hour
+  workflow_dispatch:          # the "Run workflow" button on the Actions page
+  push:
+    branches: [main]
+    paths:
+      - "sources.json"
+      - "scripts/**"
+      - ".github/workflows/refresh.yml"
+
+permissions:
+  contents: write             # needed to commit data/*.json; nothing else is granted
+
+concurrency:
+  group: refresh-news         # one refresh at a time; a second one waits its turn
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Fetch feeds and commit data
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v5
+
+      - name: Fetch feeds
+        run: python3 scripts/fetch_news.py
+
+      - name: Commit updated data
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit --quiet -m "Refresh news data $(date -u '+%Y-%m-%d %H:%M UTC')"
+          for attempt in 1 2 3; do
+            if git push --quiet origin HEAD:main; then
+              echo "Data committed."
+              exit 0
+            fi
+            echo "Push was rejected (attempt $attempt); rebasing on the latest main."
+            git pull --quiet --rebase origin main
+          done
+          echo "::error::Could not push the data commit after 3 attempts."
+          exit 1
