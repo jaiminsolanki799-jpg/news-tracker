@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-29T16:09:49Z",
+ "generated_at": "2026-12-29T17:36:53Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -52,7 +52,7 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2026-12-29T12:04:35Z",
+   "sample_date": "2026-12-29T17:13:31Z",
    "error": null
   },
   {
@@ -82,11 +82,63 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2026-12-29T16:05:00Z",
+   "sample_date": "2026-12-29T16:17:00Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "2e31d8c0d496",
+   "title": "PhysicsWallah to acquire digital learning platform SmartSchool",
+   "link": "https://yourstory.com/2026/12/physicswallah-to-acquire-digital-learning-platform-smartschool",
+   "summary": "The acquisition of SmartSchool gives PhysicsWallah a strong foothold in the K-12 school education segment.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-29T17:13:31Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T17:36:53Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 3,
+   "val_signals": [
+    "M&A"
+   ]
+  },
+  {
+   "id": "7d55afacc216",
+   "title": "Rigetti's largest operational quantum computer goes live at C-DAC’s Bengaluru facility",
+   "link": "https://yourstory.com/2026/12/rigettis-quantum-computing-platform-goes-live-atc-dacs-bengaluru-facility",
+   "summary": "The 108-qubit Cepheus-class system is at the Centre for Development of Advanced Computing (C-DAC) facility in Bengaluru.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-29T16:19:48Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T17:36:53Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "7499833cc40e",
+   "title": "Why nuclear startups are supersizing their small modular reactors",
+   "link": "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors/",
+   "summary": "Nuclear startups are hoping that small modular reactors will bring costs down, but it is still unclear whether the approach will offer a significant cost advantage over conventional nuclear power plants.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-29T16:17:00Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T17:36:53Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "7bb400675315",
    "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",

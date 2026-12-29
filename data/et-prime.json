@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Prime & Mint",
- "generated_at": "2026-12-29T16:09:49Z",
+ "generated_at": "2026-12-29T17:36:53Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -179,7 +179,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T15:35:36Z",
+   "sample_date": "2026-12-29T16:47:05Z",
    "error": null
   },
   {
@@ -189,7 +189,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T14:22:25Z",
+   "sample_date": "2026-12-29T16:19:27Z",
    "error": null
   },
   {
@@ -199,11 +199,78 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T15:44:55Z",
+   "sample_date": "2026-12-29T17:22:01Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "750c4d8cdec3",
+   "title": "Man shocked by ₹1.75 lakh mobile bill after 6-day Nepal trip; NCDRC orders telecom firm to pay ₹25,000",
+   "link": "https://www.livemint.com/money/man-shocked-by-1-75-lakh-mobile-bill-after-6-day-nepal-trip-ncdrc-orders-telecom-firm-to-pay-25000-11798563876058.html",
+   "summary": "The complainant, Shrish Khare, had visited Nepal for six days between January 12 and 18, 2018, and received a postpaid mobile bill of ₹1,75,427 for the period.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T17:22:01Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T17:36:53Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "a5a88cc5e148",
+   "title": "RBI penalizes 4 Karnataka cooperative banks ₹65 lakh: Why were they fined? Should customers be concerned?",
+   "link": "https://www.livemint.com/money/personal-finance/rbi-fines-4-cooperative-banks-65-lakh-for-regulatory-lapses-should-customers-be-concerned-about-their-bank-11798562060873.html",
+   "summary": "RBI has fined four Karnataka cooperative banks ₹65 lakh for regulatory violations, including loans to directors, lending to a commercial real estate project and delays in submitting mandatory financial statements.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T16:49:26Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T17:36:53Z",
+   "topics": [
+    "RBI / banking",
+    "Audit / accounting"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "a0eecc071741",
+   "title": "Reliance's new strategy leader has 21 years of Army experience: Who is Colonel Ashutosh Sharma?",
+   "link": "https://www.livemint.com/companies/people/reliances-new-strategy-leader-has-21-years-of-army-experience-who-is-colonel-ashutosh-sharma-11798554896853.html",
+   "summary": "Colonel Ashutosh Sharma's move to Reliance marks a transition from military leadership and defence technology to corporate strategy, bringing together his experience in operations, project management, business development and strategic execution.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-29T16:47:05Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T17:36:53Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "b3c3e5bf62b2",
+   "title": "US Markets Today: Nvidia shares struggle to stage year-end rebound, down 24% in 2026; what's weighing on the chip stock?",
+   "link": "https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-shares-struggle-to-stage-year-end-rebound-down-24-in-2026-whats-weighing-on-the-chip-stock-11798556064935.html",
+   "summary": "Nvidia shares were flat on December 29 and are down about 24% in 2026, putting their three-year winning streak at risk. Higher Treasury yields, uncertainty over US-China chip restrictions and doubts about AI spending returns have weighed on the stock.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-29T16:19:27Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T17:36:53Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "d020308768fd",
    "title": "PM-VBRY second instalment ₹7,500: 12-month job rule, mandatory course – Who is eligible? How to check the status?",
