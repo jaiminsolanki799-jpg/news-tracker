@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Prime & Mint",
- "generated_at": "2026-12-29T14:33:50Z",
+ "generated_at": "2026-12-29T15:07:11Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -179,7 +179,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T14:25:27Z",
+   "sample_date": "2026-12-29T14:47:28Z",
    "error": null
   },
   {
@@ -199,11 +199,46 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-29T14:25:41Z",
+   "sample_date": "2026-12-29T14:40:52Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "f01b56bc2ebb",
+   "title": "HDFC Bank lawsuit: US court picks Dutch fund as lead plaintiff over alleged MSRDC payments- What is the case?",
+   "link": "https://www.livemint.com/companies/news/hdfc-banks-alleged-msrdc-deal-under-us-scrutiny-dutch-fund-to-lead-investor-class-action-11798554173580.html",
+   "summary": "HDFC Bank and CEO Sashidhar Jagdishan face a US investor lawsuit over alleged ₹45 crore payments to MSRDC. Here's what the court has decided.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-29T14:47:28Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T15:07:11Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "e0f5fbd59373",
+   "title": "Year-end tax review 2026: Key income tax, GST and compliance changes that taxpayers and salaried employees should know",
+   "link": "https://www.livemint.com/money/personal-finance/yearend-tax-review-2026-key-income-tax-gst-and-compliance-changes-that-taxpayers-and-salaried-employees-should-know-11798554925369.html",
+   "summary": "India introduced a new Income-tax Act, GST compliance reforms and FAST-DS 2026 in a year of major tax changes. Here's what taxpayers, salaried employees and businesses should know before entering 2027.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-29T14:40:52Z",
+   "date_known": true,
+   "first_seen": "2026-12-29T15:07:11Z",
+   "topics": [
+    "GST",
+    "Income tax"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "b0fa6e0a1708",
    "title": "Missed disclosing foreign assets? Can FAST-DS help you come clean?",
