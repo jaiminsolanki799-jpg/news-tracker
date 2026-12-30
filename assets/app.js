@@ -32,7 +32,7 @@
   const MIN_TITLE_IN_URL = 80;
 
   const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/models/';
-  const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash'];
+  const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
   const GEMINI_TIMEOUT_MS = 60 * 1000;
   const GEMINI_APP = 'https://gemini.google.com/app';
   // Apps that accept a prefilled question in the address. Gemini does not.
@@ -169,7 +169,7 @@
     saved: new Map(),
     // Id of the story whose card the reader last tapped: the one to hold still in a redraw.
     lastTouched: '',
-    aiApp: 'claude',
+    aiApp: 'gemini',
     geminiKey: '',
     sheet: { item: null, task: 'summary', opener: null, request: null, openedAt: 0 }
   };
@@ -1253,7 +1253,7 @@
 
   async function copyForGemini(task, item) {
     const copied = await copyText(fullPrompt(task, item));
-    toast(copied ? 'Prompt copied. Paste it in Gemini.' : 'Could not copy the prompt. Open Ask AI and use Copy.');
+    toast(copied ? 'Prompt copied — paste in Gemini' : 'Could not copy the prompt. Open Ask AI and use Copy.');
   }
 
   function openAssistant(app, task, item) {
@@ -1492,7 +1492,7 @@
     const body = { contents: [{ parts: [{ text: prompt }] }] };
     if (grounded) body.tools = [{ google_search: {} }];
     try {
-      for (const model of GEMINI_MODELS) {
+      let lastStatus = 0; for (const model of GEMINI_MODELS) { for (let attempt = 0; attempt < 2; attempt += 1) {
         const response = await fetch(`${GEMINI_API}${model}:generateContent`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-goog-api-key': state.geminiKey },
@@ -1500,11 +1500,11 @@
           signal: request.controller.signal
         });
         // 404 means this model name has been retired: try the next one.
-        if (response.status === 404) continue;
+        if ((response.status === 503 || response.status === 429) && attempt === 0) { await new Promise((resolve) => setTimeout(resolve, 1500)); continue; } lastStatus = response.status; if (response.status === 404 || response.status === 503) break;
         if (!response.ok) return { error: geminiError(response.status) };
-        return parseGemini(await response.json());
+        return parseGemini(await response.json()); } if (lastStatus === 404 || lastStatus === 503) continue; if (lastStatus) return { error: geminiError(lastStatus) };
       }
-      return { error: 'Google no longer offers the Gemini models this page knows. Use one of the apps above instead.' };
+      if (lastStatus === 503) return { error: geminiError(503) }; return { error: 'Google no longer offers the Gemini models this page knows. Use one of the apps above instead.' };
     } catch (error) {
       if (request.timedOut) return { error: 'Gemini took longer than a minute, so the request was stopped. Try again.' };
       if (error instanceof SyntaxError) return { error: 'Gemini sent back something this page could not read. Try again.' };
