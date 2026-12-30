@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-30T20:02:59Z",
+ "generated_at": "2026-12-30T22:56:04Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -70,7 +70,7 @@
    "group": "Entrackr",
    "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
-   "fetched": 22,
+   "fetched": 21,
    "kept": 13,
    "sample_date": "2026-12-30T10:25:13Z",
    "error": null
