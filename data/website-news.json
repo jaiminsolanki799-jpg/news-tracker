@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-30T07:56:56Z",
+ "generated_at": "2026-12-30T09:15:09Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -61,8 +61,8 @@
    "url": "https://startuptalky.com/rss/",
    "ok": true,
    "fetched": 15,
-   "kept": 11,
-   "sample_date": "2026-12-29T14:46:36Z",
+   "kept": 12,
+   "sample_date": "2026-12-30T08:53:08Z",
    "error": null
   },
   {
@@ -70,8 +70,8 @@
    "group": "Entrackr",
    "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
-   "fetched": 21,
-   "kept": 13,
+   "fetched": 20,
+   "kept": 12,
    "sample_date": "2026-12-30T07:36:01Z",
    "error": null
   },
@@ -87,6 +87,22 @@
   }
  ],
  "items": [
+  {
+   "id": "073105d26f10",
+   "title": "Karmendra Kohli on Cybersecurity, AI Threats and India's Growing Security Landscape",
+   "link": "https://startuptalky.com/karmendra-kohli-on-cybersecurity-ai-threats-and-indias-growing-security-landscape/",
+   "summary": "Karmendra Kohli, Co-founder and CEO of SecurEyes, shares insights on India's cybersecurity challenges, AI-driven threats, digital fraud, talent development and the future of cybersecurity.",
+   "source": "StartupTalky",
+   "group": "StartupTalky",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-30T08:53:08Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "d2706c4561a0",
    "title": "Spinny posts 25% growth for second straight year, revenue nears Rs 6,000 Cr in FY26",
@@ -202,7 +218,7 @@
   },
   {
    "id": "096a4b81b075",
-   "title": "Exclusive: Dvar AI set to raise maiden $5 Mn round led by General Catalyst",
+   "title": "Update: Dvar AI set to raise maiden $6 Mn round co-led by General Catalyst and Picus Capital",
    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTXpOMXBzRUpsSlJENDlrOHhhQVpsQW5zVFZRRElNNGRFVGREM2ZmZ3FhMzRkVFA2OGIwMHc2QW1nYmVVRnhSTkJ6a2Z4NjVCSldNZ1B1YmpxMDl5bWVENVhzMm1SUkE3bndlMmNDSmUwSDI0b01NQktlbjg4cE4zZXhBX1JQdmFDc0Zuc1dLd3dfS0pvZ2Z2cjB4WVJBMEhxZDF5TzgzZzZoNWhIRHRGQU130gGyAUFVX3lxTE9Nek4xcHNFSmxKUkQ0OWs4eGFBWmxBbnNUVlFESU00ZEVUZEQzZmZncWEzNGRUUDY4YjAwdzZBbWdiZVVGeFJOQnprZng2NUJKV01nUHVianEwOXltZUQ1WHMybVJSQTdud2UyY0NKZTBIMjRvTU1CS2VuODhwTjNleEFfUlB2YUNzRm5zV0t3d19LSm9nZnZyMHhZUkEwSHFkMXlPODNnNmg1aEhEdEZBTXc?oc=5",
    "summary": "",
    "source": "Entrackr",

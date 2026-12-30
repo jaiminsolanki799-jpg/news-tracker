@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Business Desk",
- "generated_at": "2026-12-30T07:56:56Z",
+ "generated_at": "2026-12-30T09:15:09Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -59,7 +59,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-30T06:48:15Z",
+   "sample_date": "2026-12-30T08:51:05Z",
    "error": null
   },
   {
@@ -69,7 +69,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-30T07:52:49Z",
+   "sample_date": "2026-12-30T08:50:06Z",
    "error": null
   },
   {
@@ -79,11 +79,277 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-30T07:52:31Z",
+   "sample_date": "2026-12-30T09:04:31Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "380c5a5fab38",
+   "title": "Bank locker theft and ₹70,00,000 compensation: National consumer panel upholds Maharashtra commission order | Details",
+   "link": "https://www.livemint.com/money/bank-locker-theft-and-rs-70-00-000-compensation-national-consumer-panel-upholds-maharashtra-commission-order-details-11798620459548.html",
+   "summary": "After thieves tunnelled into a Navi Mumbai bank and stole valuables from more than 30 lockers, the NCDRC upheld an order directing the bank to pay ₹70 lakh in compensation and ₹3.5 lakh in litigation costs to seven affected customers. Here's what happened.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-30T09:04:31Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "5c3b1bf6a40e",
+   "title": "Year-ender 2026: 6 key investment lessons and financial resolutions investors should follow to build wealth in 2027",
+   "link": "https://www.livemint.com/money/personal-finance/yearender-2026-6-key-investment-lessons-and-financial-resolutions-investors-should-follow-to-build-wealth-in-2027-11798618867561.html",
+   "summary": "Explore six investment lessons from 2026 and financial resolutions for 2027. Experts explain why investors should diversify portfolios, continue SIPs, build emergency funds, strengthen insurance protection and review asset allocation to achieve long-term financial goals.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-30T08:54:14Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "e94747468d40",
+   "title": "Robert Ravi gets another six months at BSNL, MTNL amid leadership transition: What we know",
+   "link": "https://www.livemint.com/companies/people/a-robert-j-ravi-gets-another-six-months-at-bsnl-mtnl-amid-leadership-transition-what-we-know-11798619092781.html",
+   "summary": "The Centre has extended A Robert J Ravi's tenure as BSNL and MTNL CMD by six months, effective October 15, 2026, ahead of former Nokia executive Tarun Chhabra taking charge as BSNL's full-time chief.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-30T08:51:05Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "1939b0097d4e",
+   "title": "HAL vs BEL vs Bharat Dynamics vs GRSE vs Mazagon Dock Shipbuilders: Best defence stock to buy? Experts views, target, SL",
+   "link": "https://www.livemint.com/market/stock-market-news/hal-vs-bel-vs-bharat-dynamics-vs-grse-vs-mazagon-dock-shipbuilders-best-defence-stock-to-buy-experts-views-target-sl-11798616805848.html",
+   "summary": "HAL vs BEL vs Bharat Dynamics vs GRSE vs Mazagon Dock Shipbuilders: According to experts, GRSE shares are available at the cheapest valuations followed by Mazagon Dock, HAL, and BEL",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:50:06Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "11965f62438e",
+   "title": "IPO Listings Today: Sagar Defence vs Krishna Buildspace vs Supreet Chemicals - Check gains, discount vs share price band",
+   "link": "https://www.livemint.com/market/stock-market-news/ipo-listings-today-sagar-defence-vs-krishna-buildspace-vs-supreet-chemicals-check-gains-discount-vs-share-price-band-11798616761734.html",
+   "summary": "Sagar Defence Engineering, Supreet Chemicals and Krishna Buildspace all debuted above their IPO prices on Wednesday. Supreet Chemicals led with a 9.15% BSE gain, followed by Sagar Defence at about 7% and Krishna Buildspace at nearly 3%. Analysts urged investors to focus on fundamentals.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:50:04Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 2,
+   "val_signals": [
+    "IPO"
+   ]
+  },
+  {
+   "id": "8664ff238917",
+   "title": "EPFO 3.0 delayed: UPI and ATM-based PF withdrawals miss December 2026 target; when will new facilities launch in 2027?",
+   "link": "https://www.livemint.com/money/personal-finance/epfo-3-0-delayed-upi-and-atm-based-pf-withdrawals-miss-december-2026-target-when-will-new-facilities-launch-in-2027-11798616127756.html",
+   "summary": "EPFO 3.0’s proposed UPI and ATM-based PF withdrawal facilities missed the reported December 2026 target. However, the broader EPFO 3.0 rollout is expected to take place in February 2027, according to reports.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-30T08:49:28Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "80a4bd24490d",
+   "title": "Yes Bank in middle of a genuine core-operating turnaround as Q2 FY27 PAT ₹1,080 cr, zooms 65% Y-o-Y",
+   "link": "https://www.livemint.com/market/yes-bank-in-middle-of-a-genuine-core-operating-turnaround-as-q2-fy27-pat-1-080-cr-zooms-65-yoy-11798618850093.html",
+   "summary": "Yes Bank’s operating turnaround is gaining strength, with rising profits, above-industry growth and improving asset quality. But a Supreme Court ruling reversing an ₹8,415 crore AT-1 bond write-down has cut pro forma CET-1 to 11.4%.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:47:37Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [
+    "Audit / accounting"
+   ],
+   "val_score": 4,
+   "val_signals": [
+    "Valuation",
+    "Results",
+    "Distress"
+   ]
+  },
+  {
+   "id": "82e41a91e47f",
+   "title": "Newly listed stock Ujin Pharma hits new record high amid market rally | Is it time to book profits? Expert views",
+   "link": "https://www.livemint.com/market/stock-market-news/newly-listed-stock-ujin-pharma-hits-new-record-high-amid-market-rally-is-it-time-to-book-profits-expert-views-11798618820746.html",
+   "summary": "The pharma stock, which made its stock market debut on December 24, opened at ₹176.75 apiece on NSE today, as compared to previous close of ₹170.68 on Tuesday and touched an intraday high of ₹202.99.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:44:35Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "0477835fba8c",
+   "title": "Patanjali Foods shares: What's behind mega 27% stock crash? At 52-week low ahead of board meeting for buyback",
+   "link": "https://www.livemint.com/market/stock-market-news/patanjali-foods-shares-whats-behind-mega-27-stock-crash-at-52-week-low-ahead-of-board-meeting-for-buyback-11798619562335.html",
+   "summary": "Why Patanjali share is falling today: Patanjali Foods share price crashed 27% in intraday to hit a new 52-week low of ₹219.70 on the NSE ahead January 4 board meeting to reconsider a buyback proposal.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:39:10Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 2,
+   "val_signals": [
+    "Buyback & payout"
+   ]
+  },
+  {
+   "id": "baa7e7928d54",
+   "title": "Turkey Tweaks Free-Float Rules to Appease MSCI, Protect Status",
+   "link": "https://www.livemint.com/market/turkey-tweaks-free-float-rules-to-appease-msci-protect-status-11798619890450.html",
+   "summary": "Turkey’s market regulator introduced additional disclosure requirements for listed companies in a bid to address global index provider MSCI Inc.’s concerns over ownership transparency.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:38:10Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "ac628b1f0c3f",
+   "title": "Solar Industries wins ₹3,400 crore defence export orders: What investors need to know",
+   "link": "https://www.livemint.com/companies/news/solar-industries-wins-3-400-crore-defence-export-orders-what-investors-need-to-know-11798617894062.html",
+   "summary": "Solar Industries India and its subsidiary secured ₹3,400 crore in defence export orders from international clients. The contracts cover product supply over five years.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-30T08:29:13Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "5d7e6d0add50",
+   "title": "Quick Heal shares hit 5% lower circuit after 131% rally: What's triggering the latest sell-off in cybersecurity stock?",
+   "link": "https://www.livemint.com/market/stock-market-news/quick-heal-shares-hit-5-lower-circuit-after-131-rally-whats-triggering-the-latest-sell-off-in-cybersecurity-stock-11798616646597.html",
+   "summary": "Quick Heal Technologies shares fell 5% on Wednesday after renewed profit booking following a recent rally that lifted them nearly 130% from recent lows to a one-year high of ₹330.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:24:34Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "bf7805836363",
+   "title": "Smallcap realty stock tanks 24% in 6 days despite 55-60% revenue, PAT growth outlook in FY27, ₹20K cr project pipeline",
+   "link": "https://www.livemint.com/market/stock-market-news/smallcap-realty-stock-down-24-in-6-days-despite-55-60-revenue-pat-growth-outlook-in-fy27-rs-20000-crore-project-pipeline-11798613969496.html",
+   "summary": "A smallcap realty stock has plunged 24% in six sessions, hitting its 10% lower circuit despite an upbeat FY27 growth outlook. With key support levels under pressure, should investors buy the dip or wait for the stock to stabilise?",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:16:32Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
+  },
+  {
+   "id": "41dbd1c272af",
+   "title": "Don’t buy the rally, buy the goal",
+   "link": "https://www.livemint.com/money/personal-finance/ai-investing-long-term-financial-goals-11798609762486.html",
+   "summary": "Have your goals changed because a new technology has captured the market's imagination? Before asking whether your money should be in AI, it is worth asking what is this money for?",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2026-12-30T08:06:39Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "6eb25afab82f",
+   "title": "Jio Platforms shares up 22.6% from IPO price - HDFC Sec sees 18% upside in Reliance Industries arm | Should you buy?",
+   "link": "https://www.livemint.com/market/stock-market-news/jio-platforms-shares-up-22-6-from-ipo-price-hdfc-sec-sees-18-upside-in-reliance-industries-arm-should-you-buy-11798614815879.html",
+   "summary": "Jio Platforms shares fell 0.83% to ₹1,360 on Wednesday and are down 3.26% over the past month, though they remain 22.6% above their ₹1,119 issue price.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-30T08:06:26Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T09:15:09Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 2,
+   "val_signals": [
+    "IPO"
+   ]
+  },
   {
    "id": "aca4d9fc7d99",
    "title": "Indian Condom Maker Erases $1.4 Billion on Derivatives Debut",
@@ -276,7 +542,7 @@
   },
   {
    "id": "408a0d0c1647",
-   "title": "DMart…the nation's largest supermarket chain is facing stiff competition from the emerging e-commerce players…",
+   "title": "DMart stock analysis: What lies ahead for Radhakishan Damani-led Avenue Supermarts and why it's facing stiff competition",
    "link": "https://www.livemint.com/market/stock-market-news/dmartthe-nations-largest-supermarket-chain-is-facing-stiff-competition-from-the-emerging-e-commerce-players-11798609406875.html",
    "summary": "DMart’s business remains financially strong, but weaker profit growth, declining returns and rising borrowing are challenging its premium valuation. Management expects same-store growth to remain subdued and acknowledges quick-commerce competition.",
    "source": "Mint — Markets",
