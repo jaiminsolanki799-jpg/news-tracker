@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-30T01:50:50Z",
+ "generated_at": "2026-12-30T07:56:56Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -40,9 +40,9 @@
    "group": "The CapTable",
    "url": "https://news.google.com/rss/search?q=site:the-captable.com+when:7d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
-   "fetched": 1,
-   "kept": 1,
-   "sample_date": "2026-12-23T06:21:47Z",
+   "fetched": 0,
+   "kept": 0,
+   "sample_date": null,
    "error": null
   },
   {
@@ -52,7 +52,7 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2026-12-29T17:13:31Z",
+   "sample_date": "2026-12-30T05:45:26Z",
    "error": null
   },
   {
@@ -61,7 +61,7 @@
    "url": "https://startuptalky.com/rss/",
    "ok": true,
    "fetched": 15,
-   "kept": 15,
+   "kept": 11,
    "sample_date": "2026-12-29T14:46:36Z",
    "error": null
   },
@@ -70,9 +70,9 @@
    "group": "Entrackr",
    "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
-   "fetched": 18,
-   "kept": 18,
-   "sample_date": "2026-12-29T14:27:01Z",
+   "fetched": 21,
+   "kept": 13,
+   "sample_date": "2026-12-30T07:36:01Z",
    "error": null
   },
   {
@@ -87,6 +87,155 @@
   }
  ],
  "items": [
+  {
+   "id": "d2706c4561a0",
+   "title": "Spinny posts 25% growth for second straight year, revenue nears Rs 6,000 Cr in FY26",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVksyRVJYZTV2NGJJdVlfMllPM0t6OG1YejNIWU9WY0VySzZaTHdYcUhIODVjY3NFR0lvS3M1UG0wdXZfbUFHMnBCY2ZnVlFWbWtJcldsbWZ5bW9tM3Y0V1BIckMtQUpkV3RDM001T0FUTVNJZ0pYc2NwQkt1a0gwbkJocW5PYmtNVzZ3RG50WmhiZHBFd2Z1eUY0UmJydVlZNWtpWmlSMUIwelVSbDFMREVfaG9hd9IBtgFBVV95cUxQVksyRVJYZTV2NGJJdVlfMllPM0t6OG1YejNIWU9WY0VySzZaTHdYcUhIODVjY3NFR0lvS3M1UG0wdXZfbUFHMnBCY2ZnVlFWbWtJcldsbWZ5bW9tM3Y0V1BIckMtQUpkV3RDM001T0FUTVNJZ0pYc2NwQkt1a0gwbkJocW5PYmtNVzZ3RG50WmhiZHBFd2Z1eUY0UmJydVlZNWtpWmlSMUIwelVSbDFMREVfaG9hdw?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-30T07:36:01Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T07:56:56Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
+  },
+  {
+   "id": "cd7a86b6bc60",
+   "title": "MoveInSync files DRHP for Rs 320 Cr IPO; Nexus, Inventus, BVP and others to sell shares",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcS1ZLTFyNlZjMjE2V056Vl9yTGFtSG51RkdIblBBdWwwZjVzVGpiVy1BYmxKSVhqRHhURHNmQnhBazF2NFppcUJ5ekRnS2cyajNweUhPS0drSDFSSWZXeG5rckdYQV9KZUJrQTF3OUdwOVFxaTViSGZibC1tYmJ2N1RScGVmTzVLSkpfVV9CMFVxdjh0VjhTT2NCSFBVUDlsTjV1RlhuZmhnYW5aZ3R5dVhnZUI3OWhreUdr0gG7AUFVX3lxTE9xLVktMXI2VmMyMTZXTnpWX3JMYW1IbnVGR0huUEF1bDBmNXNUamJXLUFibEpJWGpEeFREc2ZCeEFrMXY0WmlxQnl6RGdLZzJqM3B5SE9LR2tIMVJJZld4bmtyR1hBX0plQmtBMXc5R3A5UXFpNWJIZmJsLW1iYnY3VFJwZWZPNUtKSl9VX0IwVXF2OHRWOFNPY0JIUFVQOWxONXVGWG5maGdhblpndHl1WGdlQjc5aGt5R2s?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-30T06:41:48Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T07:56:56Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 2,
+   "val_signals": [
+    "IPO"
+   ]
+  },
+  {
+   "id": "95c6dd826b03",
+   "title": "Honasa to acquire additional 26% stake in Fang Oral parent, take majority control",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbEUtdTk3bGdCRnZCY3B0RXhFcEE1d1BWV0wtUVlHNndHcGV5cDZJX0xjaEtYQUhrUEhnc1VZX1RLcE9TTV96ZERsTVJMRlNDMWNETl9Fd05WLXpoVWhuX3RqYk9talhxdDFVV1MyZW8xd0tldGllb0RnMHlNNnR6NWIyeUpmNjlXZG5wSjV4Z1RrNHJiWm4tZlg3bkQwRTlzTU9XT3pOZ2NFY2hmOTc5QmZuWTRORFNTNnfSAboBQVVfeXFMTWxFLXU5N2xnQkZ2QmNwdEV4RXBBNXdQVldMLVFZRzZ3R3BleXA2SV9MY2hLWEFIa1BIZ3NVWV9US3BPU01femREbE1STEZTQzFjRE5fRXdOVi16aFVobl90amJPbWpYcXQxVVdTMmVvMXdLZXRpZW9EZzB5TTZ0ejViMnlKZjY5V2RucEo1eGdUazRyYlpuLWZYN25EMEU5c01PV096TmdjRWNoZjk3OUJmblk0TkRTUzZ3?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-30T06:33:51Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T07:56:56Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 3,
+   "val_signals": [
+    "M&A"
+   ]
+  },
+  {
+   "id": "c12513beeff1",
+   "title": "Indian startup funding remains flat at $12.9 Bn in 2026 as AI overtakes fintech, IPOs hit record 21",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNWE1vODN5YnZrbmZtMW5yNElrY2ZYOWxzWXV0dlNPdzhkSmVwVS1CR2NBUDEyTFJtd0JNVzJaNU1lVld5Nm5JWjg5VU1QZ1ZCdmZlU1RrTGIwcXZvcWwyUm9jR050MkhWb25jOURFVGpEdllQZHlFbmhRRkI4ZFBpYWhTRWt3WWJvd0VySjhQX0ZtNVhrRF9IRnRjdjdicllsYjNPWWxLYzhoVUE2Wk9IbjRBZlZYMENNNmNRTkQ0OXd2Zno2elB4VUE3dDVYMkN1UmlsOGtkamRxQllZQldoTkhqSC1YUzBYUHo40gHrAUFVX3lxTE1YTW84M3lidmtuZm0xbnI0SWtjZlg5bHNZdXR2U093OGRKZXBVLUJHY0FQMTJMUm13Qk1XMlo1TWVWV3k2bklaODlVTVBnVkJ2ZmVTVGtMYjBxdm9xbDJSb2NHTnQySFZvbmM5REVUakR2WVBkeUVuaFFGQjhkUGlhaFNFa3dZYm93RXJKOFBfRm01WGtEX0hGdGN2N2JyWWxiM09ZbEtjOGhVQTZaT0huNEFmVlgwQ002Y1FORDQ5d3ZmejZ6UHhVQTd0NVgyQ3VSaWw4a2RqZHFCWVlCV2hOSGpILVhTMFhQejg?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-30T05:48:15Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T07:56:56Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 4,
+   "val_signals": [
+    "Funding",
+    "IPO"
+   ]
+  },
+  {
+   "id": "3509d588cfe8",
+   "title": "The five shifts that will define the future of learning in 2027",
+   "link": "https://yourstory.com/2026/12/the-five-shifts-that-will-define-the-future-of-learning-in-2027",
+   "summary": "As AI reshapes how children learn, schools must look beyond technology and rote memorisation. Five shifts in teaching, learning, AI use and assessment could shape classrooms in 2027, with reasoning and problem-solving at their core. Is this conversation helpful so far?",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-30T05:45:26Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T07:56:56Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "c0d09e88451d",
+   "title": "Hangyo posts Rs 329 Cr revenue in FY26, profit nosedives 87%",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQzgxRW5UZXdKY1d1SjU3S3QtTjJ0N0NWQWtQZTh1cC1zZ0pwbDczQzlWVFhlQkl6bUdtejVLMUFTT0I0X0RlcmFUX09FNE5LNXhEb051NS05QkUzemp5aWQ2emlITTJDUy11QWlCXzQwWlA3M0E4SlNQZno3Uk0wUTBQNk9EaEdlZDJRUmVOTEJ0YkRUaTBzcF9Nc3ZOQ0HSAZ8BQVVfeXFMTUM4MUVuVGV3SmNXdUo1N0t0LU4ydDdDVkFrUGU4dXAtc2dKcGw3M0M5VlRYZUJJem1HbXo1SzFBU09CNF9EZXJhVF9PRTROSzV4RG9OdTUtOUJFM3pqeWlkNnppSE0yQ1MtdUFpQl80MFpQNzNBOEpTUGZ6N1JNMFEwUDZPRGhHZWQyUVJlTkxCdGJEVGkwc3BfTXN2TkNB?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-30T04:52:41Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T07:56:56Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
+  },
+  {
+   "id": "096a4b81b075",
+   "title": "Exclusive: Dvar AI set to raise maiden $5 Mn round led by General Catalyst",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTXpOMXBzRUpsSlJENDlrOHhhQVpsQW5zVFZRRElNNGRFVGREM2ZmZ3FhMzRkVFA2OGIwMHc2QW1nYmVVRnhSTkJ6a2Z4NjVCSldNZ1B1YmpxMDl5bWVENVhzMm1SUkE3bndlMmNDSmUwSDI0b01NQktlbjg4cE4zZXhBX1JQdmFDc0Zuc1dLd3dfS0pvZ2Z2cjB4WVJBMEhxZDF5TzgzZzZoNWhIRHRGQU130gGyAUFVX3lxTE9Nek4xcHNFSmxKUkQ0OWs4eGFBWmxBbnNUVlFESU00ZEVUZEQzZmZncWEzNGRUUDY4YjAwdzZBbWdiZVVGeFJOQnprZng2NUJKV01nUHVianEwOXltZUQ1WHMybVJSQTdud2UyY0NKZTBIMjRvTU1CS2VuODhwTjNleEFfUlB2YUNzRm5zV0t3d19LSm9nZnZyMHhZUkEwSHFkMXlPODNnNmg1aEhEdEZBTXc?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-30T04:50:19Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T07:56:56Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "1d7fa62474a9",
+   "title": "Even Healthcare ends OPD plan renewals, cites RBI guidelines",
+   "link": "https://yourstory.com/2026/12/even-healthcare-ends-opd-plan-renewals",
+   "summary": "Khosla Ventures-backed Even Healthcare has stopped renewing OPD insurance and Even Care plans, citing changes in RBI guidelines.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-30T04:35:41Z",
+   "date_known": true,
+   "first_seen": "2026-12-30T07:56:56Z",
+   "topics": [
+    "RBI / banking"
+   ],
+   "val_score": 2,
+   "val_signals": [
+    "Rules"
+   ]
+  },
   {
    "id": "fe00794231f4",
    "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
@@ -377,22 +526,6 @@
    ]
   },
   {
-   "id": "0b7940eeb398",
-   "title": "MTAP Technologies",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5BdmlFUHJFdDZ6RG16OFh6U2xiMEhwZlB3VzJiZ19pVEpsM2IxMnF6WU1NUmF5WXFTNE5LM2JlbXRxLV9nQVZHVThsWVIybFk5ZGVqVkFB?oc=5",
-   "summary": "",
-   "source": "Entrackr",
-   "group": "Entrackr",
-   "category": null,
-   "publisher": "Entrackr",
-   "published": "2026-12-29T09:33:01Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
    "id": "ef2acb9917eb",
    "title": "FarEye Technologies files IPO papers",
    "link": "https://yourstory.com/2026/12/elevation-capital-microsoft-backed-fareye-technologies-files-ipo-papers",
@@ -564,7 +697,7 @@
    "id": "f4fdd8e0cc93",
    "title": "This 17-year-old from Mumbai has developed AI glasses that read, describe, and identify for the visually impaired",
    "link": "https://yourstory.com/2026/10/this-17-year-old-from-mumbai-has-developed-ai-glasses-that-read-describe-and-identify-for-the-visually-impaired",
-   "summary": "This 17-year-old from Mumbai has developed AI glasses that read, describe, and identify for the visually impaired Seventeen-year-old Mumbai-based innovator Ali Khorakiwala has developed AI-powered smart glasses designed to help visually impaired individuals perform everyday activities with gr",
+   "summary": "Seventeen-year-old Mumbai-based innovator Ali Khorakiwala has developed AI-powered smart glasses designed to help visually impaired individuals perform everyday activities with gr…",
    "source": "YourStory",
    "group": "YourStory",
    "category": null,
@@ -837,22 +970,6 @@
    "val_signals": []
   },
   {
-   "id": "f7765487acfe",
-   "title": "KleeNest",
-   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9EMkJkd1JjZnMtSTJUdWNyNUx3dVFpb1Q3N0IzYVZzSkN1b2U1bTVsZHNUMU5NM1lOR1lqOXFSU1I1NU5oZEhGbG5R?oc=5",
-   "summary": "",
-   "source": "Entrackr",
-   "group": "Entrackr",
-   "category": null,
-   "publisher": "Entrackr",
-   "published": "2026-12-28T10:23:52Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
    "id": "5ca16c98c866",
    "title": "From Reward Points to Customer Relationships: Deepak Tomar on Novus Loyalty's Vision",
    "link": "https://startuptalky.com/from-reward-points-to-customer-relationships-deepak-tomar-on-novus-loyaltys-vision/",
@@ -986,8 +1103,10 @@
    "date_known": true,
    "first_seen": "2026-12-29T13:24:02Z",
    "topics": [],
-   "val_score": 0,
-   "val_signals": []
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
   },
   {
    "id": "feaee1d990b0",
@@ -1074,60 +1193,6 @@
    "topics": [],
    "val_score": 0,
    "val_signals": []
-  },
-  {
-   "id": "2b90d8e571ba",
-   "title": "10 Best AI Tools for Technical SEO in 2026",
-   "link": "https://startuptalky.com/best-ai-tools-for-technical-seo/",
-   "summary": "Discover the best AI tools for technical SEO in 2026 to simplify website audits, fix crawling and indexing issues, improve site performance, and stay ahead in the evolving world of AI-powered search.",
-   "source": "StartupTalky",
-   "group": "StartupTalky",
-   "category": null,
-   "publisher": null,
-   "published": "2026-12-28T06:28:56Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [
-    "Audit / accounting"
-   ],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "0f18a5706066",
-   "title": "Indian Startups Funding and Investors Data for 2026 (Updated Weekly)",
-   "link": "https://startuptalky.com/indian-startups-funding-investors-data-2026/",
-   "summary": "Explore Indian startup funding updates 2026 with weekly tables covering funding amounts, sectors, and key investors. Track the latest funding news in India.",
-   "source": "StartupTalky",
-   "group": "StartupTalky",
-   "category": null,
-   "publisher": null,
-   "published": "2026-12-28T05:41:00Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 2,
-   "val_signals": [
-    "Funding"
-   ]
-  },
-  {
-   "id": "3ff0514578f6",
-   "title": "US Funding and Investors Data for 2026 (Updated Weekly)",
-   "link": "https://startuptalky.com/us-funding-investors-data-2026/",
-   "summary": "Explore US funding updates for 2026 with StartupTalky’s weekly tables covering funding amounts, sectors, and key investors. Track the latest funding news in the USA.",
-   "source": "StartupTalky",
-   "group": "StartupTalky",
-   "category": null,
-   "publisher": null,
-   "published": "2026-12-28T05:41:00Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 2,
-   "val_signals": [
-    "Funding"
-   ]
   },
   {
    "id": "cee4d16df465",
@@ -1393,22 +1458,6 @@
    "val_signals": []
   },
   {
-   "id": "3bb0ec273624",
-   "title": "Top 10 URL Shorteners | Benefits of Using URL Shortener",
-   "link": "https://startuptalky.com/best-url-shorteners/",
-   "summary": "Explore the 10 best URL shortener tools, including Bitly, TinyURL, Rebrandly and Short.io. Compare their key features, pricing, pros, cons and analytics to find the right tool for your business.",
-   "source": "StartupTalky",
-   "group": "StartupTalky",
-   "category": null,
-   "publisher": null,
-   "published": "2026-12-24T05:05:00Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
    "id": "bf73dfe468b1",
    "title": "HOCCO secures ₹460 crore investment from Sofina to expand its national footprint and strengthen manufacturing infrastructure",
    "link": "https://startuptalky.com/news/hocco-sofina-rs-460-crore-investment-ice-cream-expansion/",
@@ -1425,22 +1474,6 @@
    "val_signals": [
     "Funding"
    ]
-  },
-  {
-   "id": "5fd805b8883e",
-   "title": "How to Start a Profitable Tea Stall Business in India: Step-by-Step Guide to Earn ₹1,000/Day",
-   "link": "https://startuptalky.com/how-to-start-tea-stall-business-india/",
-   "summary": "Learn how to start a tea stall business in India in 2027, including investment costs, licences, menu ideas, profit margins, marketing strategies and tips to build a successful tea business.",
-   "source": "StartupTalky",
-   "group": "StartupTalky",
-   "category": null,
-   "publisher": null,
-   "published": "2026-12-23T07:50:00Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
   },
   {
    "id": "b37b38a3cda0",
