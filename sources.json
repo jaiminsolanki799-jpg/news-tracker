@@ -34,7 +34,8 @@
    "tax exemptions", "tax deduction", "tax deductions", "taxpayer", "taxpayers", "Form 16",
    "Form 26AS", "DTAA", "tax treaty", "GAAR", "withholding tax", "equalisation levy",
    "Vivad se Vishwas", "tax holiday", "corporate tax", "tax saving", "tax-saving", "tax rebate",
-   "ESOP tax", "ESOP taxation", "perquisite tax"
+   "ESOP tax", "ESOP taxation", "perquisite tax", "tax notice", "tax notices", "tax demand",
+   "tax demands"
   ],
   "MCA / ROC": [
    "MCA", "Ministry of Corporate Affairs", "corporate affairs ministry", "Registrar of Companies",
@@ -48,7 +49,9 @@
    "oppression and mismanagement", "one person company", "nidhi company", "nidhi companies",
    "annual general meeting", "extraordinary general meeting", "EGM", "postal ballot",
    "director disqualification", "disqualified directors", "compounding of offences",
-   "Section 8 company", "company secretary", "company secretaries", "ICSI", "secretarial audit"
+   "Section 8 company", "company secretary", "company secretaries", "ICSI", "secretarial audit",
+   "AGM", "AGMs", "proxy adviser", "proxy advisers", "proxy advisor", "proxy advisors",
+   "proxy advisory"
   ],
   "SEBI / capital markets": [
    "SEBI", "Securities and Exchange Board", "market regulator", "markets regulator",
@@ -87,7 +90,13 @@
    "unsecured loans", "unsecured lending"
   ],
   "Audit / accounting": [
-   "audit", "audits", "audited", "auditor", "auditors", "auditing", "NFRA",
+   "audited", "auditor", "auditors", "auditing", "statutory audit", "forensic audit",
+   "special audit", "internal audit", "external audit", "independent audit", "joint audit",
+   "tax audit", "audit report", "audit reports", "audit firm", "audit firms", "audit committee",
+   "audit quality", "audit regulator", "audit lapses", "audit opinion", "audit qualification",
+   "audit qualifications", "audit observations", "audit trail", "audit fees", "audit finds",
+   "audit flags", "audit into", "orders audit", "audit of accounts", "audit of books",
+   "limited review", "NFRA",
    "National Financial Reporting Authority", "ICAI", "chartered accountant",
    "chartered accountants", "Ind AS", "IFRS", "accounting standard", "accounting standards",
    "accounting fraud", "accounting irregularities", "accounting lapses", "accounting policy",
@@ -104,12 +113,16 @@
    "valuation", "valuations", "valued at", "valuer", "valuers", "fair value", "fair market value",
    "enterprise value", "EV/EBITDA", "discounted cash flow", "DCF", "merger", "mergers",
    "merge with", "merges with", "merged with", "to merge", "acquisition", "acquisitions",
-   "acquire", "acquires", "acquired", "acquiring", "takeover", "buyout", "buyouts", "M&A",
-   "stake sale", "stake purchase", "sells stake", "buys stake", "majority stake",
+   "acquire", "acquires", "acquired", "acquiring", "takeover", "buyout", "leveraged buyouts",
+   "management buyouts", "PE buyouts", "private equity buyouts", "M&A",
+   "stake sale", "stake purchase", "sells stake", "sells stakes", "buys stake", "raise stake",
+   "raises stake", "raise its stake", "raises its stake", "trims stake", "trims stakes",
+   "stake above", "stake to", "stake from", "majority stake",
    "minority stake", "controlling stake", "% stake", "per cent stake", "demerger", "demerge",
    "spin-off", "spin off", "slump sale", "amalgamation", "scheme of arrangement", "swap ratio",
    "share swap", "open offer", "fairness opinion", "unicorn", "unicorns", "down round",
-   "divestment", "disinvestment", "strategic sale", "carve-out", "due diligence", "term sheet",
+   "divestment", "divestments", "disinvestment", "strategic sale", "carve-out", "due diligence",
+   "term sheet",
    "deal value", "all-cash deal", "all-stock deal", "purchase price allocation",
    "control premium", "earn-out", "overvalued", "undervalued", "market capitalisation",
    "market capitalization", "market cap", "m-cap", "mcap"
@@ -125,7 +138,8 @@
    "reciprocal tariff", "reciprocal tariffs", "FDI", "foreign direct investment", "Union Cabinet",
    "Cabinet approves", "Cabinet clears", "Cabinet nod", "NITI Aayog", "Economic Survey",
    "GDP growth", "labour code", "labour codes", "DPIIT", "free trade agreement", "FTA",
-   "trade pact", "Parliament", "Lok Sabha", "Rajya Sabha", "ordinance", "Pay Commission",
+   "trade pact", "trade deal", "trade agreement", "Parliament", "Lok Sabha", "Rajya Sabha",
+   "ordinance", "Pay Commission",
    "subsidy", "subsidies", "Startup India", "Make in India", "DPDP Act",
    "Digital Personal Data Protection", "windfall tax", "government borrowing", "disinvestment",
    "privatisation", "privatization", "public capex", "draft policy", "industrial policy",
@@ -138,14 +152,17 @@
    "keywords": [
     "M&A", "merger", "mergers", "merge", "merges", "merged", "merging", "demerger", "demerge",
     "demerges", "acquire", "acquires", "acquired", "acquiring", "acquisition", "acquisitions",
-    "acqui-hire", "acquihire", "takeover", "takes over", "buyout", "buyouts", "buys out",
+    "acqui-hire", "acquihire", "takeover", "takes over", "buyout", "leveraged buyouts",
+    "management buyouts", "PE buyouts", "private equity buyouts", "buys out",
     "% stake", "per cent stake", "percent stake", "stake sale", "stake buy", "stake purchase",
-    "stake acquisition", "sells stake", "buys stake", "picks up stake", "raises stake",
-    "hikes stake", "increases stake", "cuts stake", "trims stake", "pares stake",
-    "offloads stake", "majority stake", "minority stake", "controlling stake", "strategic stake",
+    "stake acquisition", "sells stake", "sells stakes", "buys stake", "buys stakes",
+    "picks up stake", "raises stake", "raise stake", "raises its stake", "raise its stake",
+    "hikes stake", "increases stake", "cuts stake", "cuts stakes", "trims stake", "trims stakes",
+    "pares stake", "pares stakes", "offloads stake", "offloads stakes", "stake above", "stake to",
+    "stake from", "majority stake", "minority stake", "controlling stake", "strategic stake",
     "entire stake", "open offer", "slump sale", "amalgamation", "scheme of arrangement",
-    "share swap", "swap ratio", "spin-off", "spin off", "carve-out", "divestment", "divest",
-    "divests", "strategic sale", "all-cash deal", "all-stock deal"
+    "share swap", "swap ratio", "spin-off", "spin off", "carve-out", "divestment", "divestments",
+    "divest", "divests", "strategic sale", "all-cash deal", "all-stock deal"
    ]
   },
   "Valuation": {
@@ -154,8 +171,8 @@
     "valuation", "valuations", "valued at", "valuing", "fair value", "fair market value",
     "enterprise value", "EV/EBITDA", "DCF", "discounted cash flow", "unicorn", "unicorns",
     "decacorn", "soonicorn", "down round", "flat round", "marks down", "marked down",
-    "marking down", "marks up", "marked up", "overvalued", "undervalued", "target price",
-    "price target", "re-rating", "rerating", "de-rating", "market cap", "market capitalisation",
+    "marking down", "marks up", "marked up", "overvalued", "undervalued",
+    "re-rating", "rerating", "de-rating", "market cap", "market capitalisation",
     "market capitalization", "m-cap", "mcap", "sum-of-the-parts", "SOTP", "price-to-earnings",
     "P/E", "PE ratio", "price-to-book", "registered valuer", "valuer", "swap ratio",
     "fairness opinion", "impairment", "write-down", "writedown", "control premium"
@@ -207,7 +224,8 @@
     "profit declines", "profit dips", "profit plunges", "profit doubles", "profit grows",
     "profit up", "profit down", "loss widens", "loss narrows", "losses widen", "losses narrow",
     "turns profitable", "turned profitable", "posts profit", "posts loss", "reports profit",
-    "reports loss", "YoY", "QoQ", "year-on-year"
+    "reports loss", "YoY", "QoQ", "year-on-year", "total income", "Cr income", "crore income",
+    "first profit", "maiden profit"
    ]
   },
   "Rates & macro": {
@@ -254,8 +272,7 @@
     "S&P upgrades", "S&P downgrades", "S&P affirms", "S&P revises", "S&P raises", "S&P cuts",
     "Acuite", "Brickwork Ratings", "rating agency", "rating agencies", "ratings agency",
     "investment grade", "junk status", "junk rating", "junk bond", "junk bonds",
-    "sovereign rating", "affirms rating", "reaffirms rating", "AAA rating", "AAA-rated",
-    "buy rating", "sell rating", "upgrades to buy", "upgrades stock"
+    "sovereign rating", "affirms rating", "reaffirms rating", "AAA rating", "AAA-rated"
    ]
   },
   "Rules": {
@@ -268,8 +285,9 @@
     "MCA circular", "IBBI circular", "issues circular", "new circular", "amendment", "amendments",
     "amends", "amended", "guidelines", "master direction", "master directions",
     "consultation paper", "discussion paper", "draft regulations", "draft circular", "draft bill",
-    "ordinance", "SEBI proposes", "SEBI mulls", "RBI proposes", "RBI mulls", "IBBI proposes",
-    "MCA proposes", "valuation rules", "valuation standards", "Rule 11UA", "angel tax",
+    "ordinance", "SEBI proposes", "SEBI mulls", "SEBI plans", "RBI proposes", "RBI mulls",
+    "RBI plans", "IBBI proposes", "IBBI plans", "MCA proposes", "MCA plans", "valuation rules",
+    "valuation standards", "Rule 11UA", "angel tax",
     "safe harbour", "LODR", "takeover code", "Companies Act", "Income Tax Bill", "Finance Bill",
     "GST Council", "Insolvency and Bankruptcy Code", "Ind AS", "accounting standard",
     "accounting standards", "compliance deadline"
@@ -297,50 +315,17 @@
  },
  "dashboards": {
   "et-prime": {
-   "title": "Prime & Mint",
-   "stale_id": {"pattern": "articleshow/(\\d+)", "window": 1500000},
+   "title": "Business Desk",
+   "max_items_per_group": 420,
+   "stale_id": {"pattern": "articleshow/(\\d+)", "window": 300000},
    "sources": [
     {"name": "ET Prime — Home", "type": "html", "group": "ET Prime",
      "url": "https://economictimes.indiatimes.com/prime",
      "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Technology & startups", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/technology-and-startups",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Money & markets", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/money-and-markets",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Consumer", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/consumer",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Corporate governance", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/corporate-governance",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Economy & policy", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/economy-and-policy",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Energy", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/energy",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Environment", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/environment",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Fintech & BFSI", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/fintech-and-bfsi",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Infrastructure", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/infrastructure",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Media & communications", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/media-and-communications",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Pharma & healthcare", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/pharma-and-healthcare",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
-    {"name": "ET Prime — Transportation", "type": "html", "group": "ET Prime",
-     "url": "https://economictimes.indiatimes.com/prime/transportation",
-     "link_pattern": "/prime/.*articleshow", "category_from_path": true},
     {"name": "ET Prime — Google News", "type": "rss", "group": "ET Prime",
-     "url": "https://news.google.com/rss/search?q=site:economictimes.indiatimes.com/prime+when:7d&hl=en-IN&gl=IN&ceid=IN:en"},
+     "url": "https://news.google.com/rss/search?q=site:economictimes.indiatimes.com/prime+when:7d&hl=en-IN&gl=IN&ceid=IN:en",
+     "min_title_words": 3,
+     "exclude_title_pattern": "share price today|stock price live|announcements?, latest news on|latest news (?:&|and) videos"},
     {"name": "Mint — Companies", "type": "rss", "group": "Mint",
      "url": "https://www.livemint.com/rss/companies",
      "category": "Companies"},
@@ -354,15 +339,19 @@
   },
   "website-news": {
    "title": "Startups & Tech",
+   "max_items_per_group": 200,
    "sources": [
     {"name": "The CapTable", "type": "rss", "group": "The CapTable",
-     "url": "https://news.google.com/rss/search?q=site:the-captable.com+when:7d&hl=en-IN&gl=IN&ceid=IN:en"},
+     "url": "https://news.google.com/rss/search?q=site:the-captable.com+when:7d&hl=en-IN&gl=IN&ceid=IN:en",
+     "min_title_words": 3},
     {"name": "YourStory", "type": "rss", "group": "YourStory",
      "url": "https://yourstory.com/feed"},
     {"name": "StartupTalky", "type": "rss", "group": "StartupTalky",
-     "url": "https://startuptalky.com/rss/"},
+     "url": "https://startuptalky.com/rss/",
+     "exclude_title_pattern": "\\(updated (?:daily|weekly|monthly)\\)|^(?:top|best) \\d+\\b|^\\d+ (?:best|top)\\b|^how to\\b|step-by-step guide"},
     {"name": "Entrackr", "type": "rss", "group": "Entrackr",
-     "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en"},
+     "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
+     "min_title_words": 3},
     {"name": "TechCrunch", "type": "rss", "group": "TechCrunch",
      "url": "https://techcrunch.com/feed/"}
    ]

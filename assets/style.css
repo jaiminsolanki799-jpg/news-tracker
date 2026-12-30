@@ -28,13 +28,13 @@
 
    CLASS NAMES (structure)
    .masthead > .masthead-bar (.home-link, .masthead-tools > .icon-btn)
-             > .masthead-title, .tagline (.sep)
+             > .masthead-title, .tagline (.sep), .masthead-note (.sep)
              > .masthead-meta (.dateline, .updated[.is-stale])
    .sections > .chips.chips-scroll > .chip[aria-pressed] (.chip-count)
    .page > .toolbar (.search, details.filters > .filters-toggle
                      (.filter-count) + .filters-body > .filter-row
                      (.filter-label, .segmented, .filter-actions > .check
-                      + .btn, .chips > .chip))
+                      + .btn, .chips > .chip) + .filters-done > .btn)
          > .count
          > .list > .story[.lead][.is-read][.is-open]
                      > .kicker (.kicker-text > .kicker-section, .kicker-source,
@@ -45,7 +45,7 @@
                      > .badges > .badge       valuation desk only
                      > .actions > .action (.action-read)
                      > .detail (.detail-summary, .detail-date,
-                                .tags > .tag, .badges > .badge)
+                                .tags > .tag, .badges > .badge, .detail-read)
                  > .notice (.notice-title, .notice-text, .notice-actions)
          > .more
          > .panels > .panel (.panel-title, .panel-note,
@@ -56,10 +56,11 @@
    .footer (.footer-links)   .top   .toast[.is-on]
    .backdrop   .sheet (.sheet-head, .sheet-title, .sheet-story, .sheet-label,
                .segmented, .ai-grid, .sheet-row, .sheet-pick, .hint,
-               .ai-prompt > .ai-prompt-text, .ai-inpage,
+               .ai-prompt > .ai-prompt-text, details.ai-inpage >
                .ai-key[.has-key] > .ai-key-form (.ai-key-row) + .ai-key-saved,
                .ai-answer > .answer-note[.is-error] | .md, .answer-sources,
                .answer-caution)
+   .framed-link   the one link theme.js leaves when another site frames the page
    Front page: body.front .editions > .edition (.edition-kicker,
                .edition-title, .edition-desc, .edition-meta[.is-stale],
                .edition-latest, .edition-cta)
@@ -218,7 +219,10 @@
   display: none !important;
 }
 
+/* The sections bar sticks to the top of the screen, so anything the browser scrolls to
+   (the skip link's target, a control reached with Shift+Tab) must stop below it. */
 html {
+  scroll-padding-top: 60px;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -409,9 +413,14 @@ a {
 }
 
 /* The three questions in the Ask AI sheet differ in length, so each gets the room its
-   label needs instead of an equal third (which broke "Deeper research" over two lines). */
+   label needs instead of an equal third (which broke "Deeper research" over two lines).
+   When even that does not fit (a phone at 200% zoom) the labels wrap inside the sheet. */
 .sheet .segmented {
-  grid-auto-columns: auto;
+  grid-auto-columns: minmax(0, auto);
+}
+
+.sheet .segmented button {
+  overflow-wrap: anywhere;
 }
 
 .segmented button[aria-pressed="true"]:focus-visible {
@@ -530,6 +539,17 @@ a {
 /* Some italic fallback faces draw the middle dot off-centre, so it is set upright. */
 .tagline .sep {
   font-style: normal;
+}
+
+/* Whose page this is, said where it is seen without scrolling (the footer says it in
+   full). It always follows the tagline and tucks up under it. */
+.masthead-note {
+  margin: -10px 0 14px;
+  color: var(--ink-faint);
+  font-family: var(--font-ui);
+  font-size: var(--fs-caps);
+  letter-spacing: 0.03em;
+  line-height: 1.4;
 }
 
 .masthead-meta {
@@ -724,6 +744,20 @@ a {
   transform: rotate(180deg);
 }
 
+/* Very narrow (a phone at 200% zoom): beside the toggle the search box would shrink to a
+   few letters, so the toggle takes a row of its own under it. */
+@media (max-width: 300px) {
+  .search {
+    margin-right: 0;
+  }
+
+  .filters-toggle {
+    position: static;
+    width: auto;
+    margin-top: 8px;
+  }
+}
+
 .filter-count {
   min-width: 20px;
   padding: 0 6px;
@@ -806,6 +840,39 @@ a {
   accent-color: var(--ink);
 }
 
+/* Last row of the drawer. On a phone the open drawer pushes the count line and the list off
+   the screen, so this row stays at the bottom of the screen while the drawer is taller than
+   it, says how many stories the filters leave, and closes the drawer. */
+.filters-done {
+  z-index: 1;
+  margin: 0 -14px -8px;
+  padding: 10px 14px;
+  border-top: var(--rule-heavy);
+  background: var(--paper-raised);
+  text-align: right;
+}
+
+/* Not on a very short screen (a phone held sideways): there the drawer starts so near the
+   bottom edge that the row would lie over the drawer's first controls. */
+@media (min-height: 560px) {
+  .filters-done {
+    position: sticky;
+    bottom: 0;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+.filters-done .btn {
+  width: 100%;
+}
+
+@media (min-width: 720px) {
+  .filters-done .btn {
+    width: auto;
+    min-width: 14rem;
+  }
+}
+
 /* ---------- Count line ---------- */
 
 .count {
@@ -825,13 +892,15 @@ a {
 
 /* Column rules are drawn by .story::before in the middle of the gutter to the left of
    each story. The list clips the one before the first column. The extra 12px on the
-   right keeps the save button's tap area, which overhangs the column, from being clipped. */
+   right keeps the save button's tap area, which overhangs the column, from being clipped,
+   and the same on the left does it for the focus ring of the first column's Read link
+   (the action row starts 10px to the left of the text). */
 .list {
   display: grid;
   grid-template-columns: repeat(var(--list-cols), minmax(0, 1fr));
   column-gap: var(--col-gap);
-  margin-right: -12px;
-  padding-right: 12px;
+  margin: 0 -12px;
+  padding: 0 12px;
   overflow: hidden;
 }
 
@@ -894,9 +963,11 @@ a {
   font-weight: 700;
 }
 
-/* When space runs out the origin gives way first, then the section; never the time. */
+/* When space runs out the origin gives way first, all of it, and only then the section;
+   never the time. The huge ratio is what makes it "all of it": at 20 to 1 the two boxes
+   shared the shortfall, so the section lost a pixel and got an ellipsis of its own. */
 .kicker-source {
-  flex-shrink: 20;
+  flex-shrink: 1000000;
 }
 
 .kicker-time {
@@ -1086,6 +1157,12 @@ a {
   font-size: var(--fs-small);
 }
 
+.detail-read {
+  display: flex;
+  max-width: 24rem;
+  margin-top: 12px;
+}
+
 /* ---------- Messages in the list area ---------- */
 
 .notice {
@@ -1171,7 +1248,7 @@ a {
 
 .bar-row {
   display: grid;
-  grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr) 2.5ch;
+  grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr) 4ch;
   align-items: center;
   gap: 10px;
   padding: 3px 0;
@@ -1196,9 +1273,11 @@ a {
   background: var(--bar-fill);
 }
 
+/* Room for three digits (the archive holds at most 600 stories), and never broken in two. */
 .bar-value {
   font-variant-numeric: tabular-nums;
   text-align: right;
+  white-space: nowrap;
 }
 
 .status-list {
@@ -1431,6 +1510,11 @@ a {
   background: var(--paper);
 }
 
+/* The app chosen under "My app": app.js gives its button the filled style. */
+.ai-grid .btn-primary {
+  background: var(--ink);
+}
+
 .sheet-row {
   display: flex;
   flex-wrap: wrap;
@@ -1467,7 +1551,8 @@ a {
   margin-top: 6px;
 }
 
-.ai-prompt summary {
+.ai-prompt summary,
+.ai-inpage summary {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
@@ -1491,8 +1576,10 @@ a {
   overflow-wrap: anywhere;
 }
 
+/* Answering on the page needs the reader's own Gemini key, so it is folded away until one
+   is saved (app.js opens it then). */
 .ai-inpage {
-  margin-top: 10px;
+  margin-top: 6px;
   border-top: var(--rule-thin);
 }
 
@@ -1534,6 +1621,7 @@ a {
   width: 100%;
   min-height: 48px;
   margin-top: 12px;
+  background: var(--paper);
 }
 
 .ai-answer:empty {
@@ -1764,6 +1852,16 @@ a {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1.25em;
   line-height: 1;
+}
+
+/* ---------- Framed by another site ---------- */
+
+/* theme.js empties the page and leaves this one link (see isFramed there). */
+.framed-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  margin: 12px var(--gutter);
 }
 
 /* ---------- Motion ---------- */

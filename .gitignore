@@ -13,3 +13,8 @@ __pycache__/
 .env
 .env.*
 *.pem
+
+# Private notes and settings for Claude Code on one computer.
+# Guidance that every session needs belongs in CLAUDE.md, which is tracked.
+CLAUDE.local.md
+.claude/settings.local.json

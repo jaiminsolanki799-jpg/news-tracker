@@ -1,5 +1,5 @@
 /* ==========================================================================
-   The News Desk · "Prime & Mint" business edition
+   The News Desk · "Business Desk", the business edition
    Loaded only by et-prime/, after style.css. It restyles the same markup as
    a printed salmon business broadsheet: pink paper, a condensed sans for
    every label, an uppercase masthead between double rules, a section index
@@ -164,6 +164,10 @@ body.prime .tagline {
   margin-bottom: 14px;
 }
 
+body.prime .masthead-note {
+  margin: -9px 0 12px;
+}
+
 body.prime .dateline {
   font-weight: 500;
 }
@@ -243,8 +247,9 @@ body.prime .chip {
   letter-spacing: 0.02em;
 }
 
-/* A long source name may break onto a second line inside its chip instead of pushing the
-   page sideways on a narrow phone. A chip that fits is not affected. */
+/* A long section or topic name may break onto a second line inside its chip instead of
+   pushing the page sideways on a very narrow screen (a phone at 200% zoom). A chip that
+   fits is not affected. */
 body.prime .filters-body .chip {
   padding-top: 9px;
   padding-bottom: 9px;
@@ -308,8 +313,8 @@ body.prime .story.lead .detail-summary::after {
   }
 
   /* The lead story sits on the same three columns as the list: the headline runs over
-     two of them and the summary stands in the third, behind its own column rule. With no
-     summary, or with the story open, the third column is simply left empty. */
+     two of them and the summary stands in the third, behind its own column rule. With
+     the story open the third column is simply left empty. */
   body.prime .story.lead {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -325,6 +330,12 @@ body.prime .story.lead .detail-summary::after {
   body.prime .story.lead > .headline {
     grid-column: 1 / span 2;
     grid-row: 2;
+  }
+
+  /* Many lead stories arrive with no summary: then the headline runs the full width
+     instead of leaving the third column blank. (A browser without :has() skips this.) */
+  body.prime .story.lead:not(:has(> .summary)) > .headline {
+    grid-column: 1 / -1;
   }
 
   body.prime .story.lead > .actions {
