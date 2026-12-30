@@ -37,11 +37,10 @@
   const GEMINI_APP = 'https://gemini.google.com/app';
   // Apps that accept a prefilled question in the address. Gemini does not.
   const PREFILL_URLS = {
-    claude: 'https://claude.ai/new?q=',
     chatgpt: 'https://chatgpt.com/?q=',
     perplexity: 'https://www.perplexity.ai/search?q='
   };
-  const APPS = ['claude', 'chatgpt', 'perplexity', 'gemini'];
+  const APPS = ['chatgpt', 'perplexity', 'gemini'];
 
   const CAVEAT = 'If you cannot open the link, say so and work only from the headline and summary above. '
     + 'Flag anything uncertain instead of guessing, and do not invent numbers.';
