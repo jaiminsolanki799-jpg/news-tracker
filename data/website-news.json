@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-31T03:39:03Z",
+ "generated_at": "2026-12-31T12:10:29Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -52,7 +52,7 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2026-12-30T17:55:16Z",
+   "sample_date": "2026-12-31T10:50:12Z",
    "error": null
   },
   {
@@ -70,9 +70,9 @@
    "group": "Entrackr",
    "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
-   "fetched": 21,
+   "fetched": 20,
    "kept": 13,
-   "sample_date": "2026-12-30T10:25:13Z",
+   "sample_date": "2026-12-31T10:03:33Z",
    "error": null
   },
   {
@@ -87,6 +87,160 @@
   }
  ],
  "items": [
+  {
+   "id": "1e58fd763818",
+   "title": "Flipkart retains Sriram Venkataraman as group CFO",
+   "link": "https://yourstory.com/2026/12/flipkart-retains-sriram-venkataraman-group-cfo",
+   "summary": "Walmart-owned Flipkart has reversed its earlier decision to part ways with Sriram Venkataraman, with the executive set to continue as the group's chief financial officer (CFO), according to a Moneycontrol report. The development was communicated to employees through an internal email by interim chi",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T10:50:12Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "fdaad5293fc7",
+   "title": "Sahi reports Rs 60 Cr revenue in FY26, spends Rs 61 Cr on advertising",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOT2tIRVdtLW8xNnczZnBkQlRzNFJQWlZhNnZQU19ub25FREc0djhMdnVzUTlkUERJLVlOSm5TLWxXaWdIOXNBcFd5dk12djVDOWtpZmJZaXdxSmpIVTZ2blJSM2xkNDZjMWZmOGMwRTYwNlFKNG9VX0ZIRmpRR0lmZ3pod20tbHA2a2tyanZnN3VVb01sMXJmR0VGRTU1TW9XU0R1LVctTkxBRG800gGsAUFVX3lxTE5Pa0hFV20tbzE2dzNmcGRCVHM0UlBaVmE2dlBTX25vbkVERzR2OEx2dXNROWRQREktWU5KblMtbFdpZ0g5c0FwV3l2TXZ2NUM5a2lmYllpd3FKakhVNnZuUlIzbGQ0NmMxZmY4YzBFNjA2UUo0b1VfRkhGalFHSWZnemh3bS1scDZra3Jqdmc3dVVvTWwxcmZHRUZFNTVNb1dTRHUtVy1OTEFEbzQ?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-31T10:03:33Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
+  },
+  {
+   "id": "5bc28ce0870c",
+   "title": "Small investments, big goals: How to make SIPs work for your financial future",
+   "link": "https://yourstory.com/2026/12/small-investments-big-goals-how-to-make-sips-work-for-your-financial-future",
+   "summary": "From understanding compounding and rupee cost averaging to using SIP calculators and choosing mutual funds, here's how to turn regular investments into a long-term wealth-building strategy. Although large goals can often be reached without having to make large initial investments, a Systemati",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T09:50:37Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "3b3ef79eda3c",
+   "title": "Connection, community: How multi-city art exhibitions strengthen the creative economy",
+   "link": "https://yourstory.com/2026/12/connection-community-art-exhibitions-creative-economy-photography",
+   "summary": "In this photo essay series, we feature highlights from IAF 2026 in Bengaluru, and artist insights.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T07:05:23Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "de54c29ffae5",
+   "title": "The Souled Store crosses Rs 700 Cr revenue in FY26; profit jumps 2.6X",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNWWliTUgydWV6TjVWS2dZblFad0pCUlRqZHNIMWhhcDR4Yjk2SGJHdzVSX0Rpanh0cTY5dmNtRkoybWlQelBMa2NJR3hYcUpqTExseXRyaDVMLV9SeDYtbkVFRFEtUk11TlcwWGU5eWNyMHVPSUtZRHRnajFUcFJ5VnJvMS1JUzN3UkptczNTZk90R2FjZ3h6dTMxSjdNUzF2OHJyaTNJWUVFTUHSAasBQVVfeXFMTVlpYk1IMnVlek41VktnWW5RWndKQlJUamRzSDFoYXA0eGI5NkhiR3c1Ul9EaWp4dHE2OXZjbUZKMm1pUHpQTGtjSUd4WHFKakxMbHl0cmg1TC1fUng2LW5FRURRLVJNdU5XMFhlOXljcjB1T0lLWUR0Z2oxVHBSeVZybzEtSVMzd1JKbXMzU2ZPdEdhY2d4enUzMUo3TVMxdjhycmkzSVlFRU1B?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-31T06:01:37Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
+  },
+  {
+   "id": "ee27a1482bfc",
+   "title": "Snap to pay up to $500M in US child safety settlement",
+   "link": "https://yourstory.com/2026/12/snapchat-agrees-pay-up-to-500-million-us-child-safety-settlement",
+   "summary": "Snap Inc, the parent company of Snapchat, has agreed to pay up to $500 million to settle claims brought by US state authorities over allegations concerning the platform's impact on children and teenagers. Under the agreement announced on December 30, the company will initially pay approximately $3",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T05:50:05Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "635a1dbd1960",
+   "title": "Exclusive: ProcMart raises Rs 50 Cr from Fundamentum and Alteria Capital",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSUVBUVNJTkpFMjg3ZVBIWU5CekdQdGxmbDhhWEJBc3B1Q0VkeW9yRUp2RzR2eTRJNllLYTdoMVhaaC13aGQzdWFUeGdjV2tkdDFQSmRpWGxzeG1ZR3ROQ0NaZFdia2puTVYyZ0NhbkNrS3pjdVh5TGFSM3l5bGxFelJ4emJxdEhueE5lTEw5QkVZdDNFbkNVZ0JBZmNZeG5qNThuSjZlZ2dEaE5tVGJRX9IBsAFBVV95cUxPSUVBUVNJTkpFMjg3ZVBIWU5CekdQdGxmbDhhWEJBc3B1Q0VkeW9yRUp2RzR2eTRJNllLYTdoMVhaaC13aGQzdWFUeGdjV2tkdDFQSmRpWGxzeG1ZR3ROQ0NaZFdia2puTVYyZ0NhbkNrS3pjdVh5TGFSM3l5bGxFelJ4emJxdEhueE5lTEw5QkVZdDNFbkNVZ0JBZmNZeG5qNThuSjZlZ2dEaE5tVGJRXw?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-31T05:39:26Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Funding"
+   ]
+  },
+  {
+   "id": "c6267373f4f5",
+   "title": "Unacademy’s revenue drops 23% in FY26, losses stands at Rs 420 Cr",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3dVRE9FcnBzQ1JiWXBaS256X1ZiT00yTXpCbG5peUhXTm4wN1pJd3pGMHBiaUdOSE5DRXRfYTczWFpablN0dnpKTjdtLU9sRXZhYnpQUE5wcmRjOUc2cEIwMi11WmxmLWxaeVVDQndudmxKYkh4VmNZb2k1V09LUzdaLVNESWtIdzJHN3c0QlBpbjJ3RUFMdDFDZ21YRHBrUXBrM9IBpAFBVV95cUxNQ3dVRE9FcnBzQ1JiWXBaS256X1ZiT00yTXpCbG5peUhXTm4wN1pJd3pGMHBiaUdOSE5DRXRfYTczWFpablN0dnpKTjdtLU9sRXZhYnpQUE5wcmRjOUc2cEIwMi11WmxmLWxaeVVDQndudmxKYkh4VmNZb2k1V09LUzdaLVNESWtIdzJHN3c0QlBpbjJ3RUFMdDFDZ21YRHBrUXBrMw?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2026-12-31T05:27:03Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
+  },
+  {
+   "id": "37b9a1a7d049",
+   "title": "Zoho hit by data breach, customer logins unaffected",
+   "link": "https://yourstory.com/2026/12/zoho-customer-data-breach",
+   "summary": "Zoho has disclosed a customer data breach after two employee accounts were compromised. Customer login credentials and application data remain unaffected.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T04:00:18Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T12:10:29Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "e4d62fd22638",
    "title": "Is Kalshi stacked against the little guy?",
