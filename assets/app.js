@@ -32,7 +32,7 @@
   const MIN_TITLE_IN_URL = 80;
 
   const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/models/';
-  const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+  const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-helium', 'gemini-2.5-flash-lite'];
   const GEMINI_TIMEOUT_MS = 60 * 1000;
   const GEMINI_APP = 'https://gemini.google.com/app';
   // Apps that accept a prefilled question in the address. Gemini does not.
