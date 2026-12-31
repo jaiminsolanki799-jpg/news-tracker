@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-31T12:10:29Z",
+ "generated_at": "2026-12-31T20:11:08Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -70,8 +70,8 @@
    "group": "Entrackr",
    "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
-   "fetched": 20,
-   "kept": 13,
+   "fetched": 19,
+   "kept": 12,
    "sample_date": "2026-12-31T10:03:33Z",
    "error": null
   },
@@ -82,11 +82,95 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2026-12-30T18:49:46Z",
+   "sample_date": "2026-12-31T19:27:58Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "a1e8725328a2",
+   "title": "AI is coming up with math that even experts find strange",
+   "link": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+   "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T19:27:58Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T20:11:08Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "787488f77b6e",
+   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+   "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T18:30:00Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T20:11:08Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "5f9823284ac3",
+   "title": "Elizabeth Holmes heads into 2027 still fighting her conviction",
+   "link": "https://techcrunch.com/2026/12/31/elizabeth-holmes-heads-into-2027-still-fighting-her-conviction/",
+   "summary": "Elizabeth Holmes wants a do-over, but she'll have to wait until the new year to find out if she gets one.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T18:13:23Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T20:11:08Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "6afc0a07b990",
+   "title": "The next wave of fusion power startups promise to do it cheaper and faster",
+   "link": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/",
+   "summary": "AI promises to enable a new wave of fusion startups to make rapid progress on their plans to make commercial power plants.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T16:10:00Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T20:11:08Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "2e54891968f1",
+   "title": "Nearly 190 new unicorns were minted in 2026 — here they are",
+   "link": "https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/",
+   "summary": "In 2026, AI ignited an investor frenzy, with more startups achieving unicorn status every month. Here's the full list of startups that were minted as unicorns this year.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2026-12-31T16:00:00Z",
+   "date_known": true,
+   "first_seen": "2026-12-31T20:11:08Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 3,
+   "val_signals": [
+    "Valuation"
+   ]
+  },
   {
    "id": "1e58fd763818",
    "title": "Flipkart retains Sriram Venkataraman as group CFO",
