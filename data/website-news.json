@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2027-01-01T09:39:20Z",
+ "generated_at": "2027-01-01T18:07:33Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -52,7 +52,7 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2027-01-01T09:27:22Z",
+   "sample_date": "2027-01-01T11:13:44Z",
    "error": null
   },
   {
@@ -71,7 +71,7 @@
    "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
    "fetched": 13,
-   "kept": 8,
+   "kept": 7,
    "sample_date": "2027-01-01T08:39:05Z",
    "error": null
   },
@@ -82,11 +82,82 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2027-01-01T00:27:13Z",
+   "sample_date": "2027-01-01T18:00:00Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "141e9de57286",
+   "title": "How to regain control of your feed if you’re sticking with social media",
+   "link": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+   "summary": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T18:00:00Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T18:07:33Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "5090f6b18d17",
+   "title": "SPACs are back, and robot makers are lining up to use them",
+   "link": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
+   "summary": "Mergers with special purpose acquisition companies were a favored route to the public markets in 2026.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T17:00:00Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T18:07:33Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "c222a058915d",
+   "title": "Quick commerce, food delivery platforms clock record orders as India rings in 2027",
+   "link": "https://yourstory.com/2027/01/quick-commerce-food-delivery-platforms-clock-record-orders-as-india-rings-in-2027",
+   "summary": "Consumers across the country ordered food, groceries and other essentials to celebrate the arrival of 2027.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T11:13:44Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T18:07:33Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "59ada633e91b",
+   "title": "Zepto raises Rs 444 Cr in pre-IPO placement, to trim fresh issue",
+   "link": "https://yourstory.com/2027/01/zepto-raises-rs-444-cr-in-pre-ipo-placement-led-by-glade-brook",
+   "summary": "The company allotted 145 million compulsorily convertible preference shares of face value Rs 10 each at Rs 30.63 apiece on December 31, 2026.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T09:45:21Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T18:07:33Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 4,
+   "val_signals": [
+    "Funding",
+    "IPO"
+   ]
+  },
   {
    "id": "1ae23bd9dd23",
    "title": "Adani bets Rs 2.5 lakh cr on nuclear power, commits $100B to AI data centres",
