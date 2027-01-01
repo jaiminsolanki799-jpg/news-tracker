@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2027-01-01T01:37:38Z",
+ "generated_at": "2027-01-01T09:39:20Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -52,7 +52,7 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2026-12-31T10:50:12Z",
+   "sample_date": "2027-01-01T09:27:22Z",
    "error": null
   },
   {
@@ -70,9 +70,9 @@
    "group": "Entrackr",
    "url": "https://news.google.com/rss/search?q=site:entrackr.com+when:2d&hl=en-IN&gl=IN&ceid=IN:en",
    "ok": true,
-   "fetched": 19,
-   "kept": 12,
-   "sample_date": "2026-12-31T10:03:33Z",
+   "fetched": 13,
+   "kept": 8,
+   "sample_date": "2027-01-01T08:39:05Z",
    "error": null
   },
   {
@@ -87,6 +87,145 @@
   }
  ],
  "items": [
+  {
+   "id": "1ae23bd9dd23",
+   "title": "Adani bets Rs 2.5 lakh cr on nuclear power, commits $100B to AI data centres",
+   "link": "https://yourstory.com/2027/01/adani-bets-rs-25-lakh-cr-on--nuclear-power-commits-100b-to-ai-data-centres",
+   "summary": "The group plans to make five 'generational bets' to strengthen India's strategic capabilities, identifying energy, infrastructure and artificial intelligence as the new currency of national power.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T09:27:22Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T09:39:20Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "39854f2a1a9d",
+   "title": "AI could upend cybersecurity; online world will never be the same again, says Ashwini Vaishnaw",
+   "link": "https://yourstory.com/2027/01/ai-could-upend-cybersecurity-ashwini-vaishnaw",
+   "summary": "Electronics and Information Technology Minister Vaishnaw said increasingly powerful AI models were creating a new category of cyber threats that could expose weaknesses in existing security mechanisms, making it necessary to rethink the architecture of digital systems.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T08:53:46Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T09:39:20Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "89fac44e1d6d",
+   "title": "Zepto raises Rs 444 Cr in pre-IPO placement, allots shares to 10 investors",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbmRPS2xvdUdfc0dhVURLQkFtaWx6eWp2YS1vanNtbFZDbWI0TktOYVhsY0FweXFXZHQtcVk1V2t6aU5CN0ZxUjROX3ZuWnVXWUJzOG5ZWW5RQ3RWU2xDS1lYazF5WWNhM3BzWXVuNHYwWjl2U2tnT1M1ZUphRkdjWFpKMTFRQnVMMzEwTlZyQXM5bmVpcExkZ25Qa2pGcGF4NGdCV1ZOVFR3cFV10gGsAUFVX3lxTE9uZE9LbG91R19zR2FVREtCQW1pbHp5anZhLW9qc21sVkNtYjROS05hWGxjQXB5cVdkdC1xWTVXa3ppTkI3RnFSNE5fdm5adVdZQnM4bllZblFDdFZTbENLWVhrMXlZY2EzcHNZdW40djBaOXZTa2dPUzVlSmFGR2NYWkoxMVFCdUwzMTBOVnJBczluZWlwTGRnblBrakZwYXg0Z0JXVk5UVHdwVXU?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2027-01-01T08:39:05Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T09:39:20Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 4,
+   "val_signals": [
+    "Funding",
+    "IPO"
+   ]
+  },
+  {
+   "id": "05121e454aa6",
+   "title": "Gross GST collections up 24% to over Rs 2.16 lakh cr in Dec",
+   "link": "https://yourstory.com/2027/01/gross-gst-collections-up-24-to-over-rs-216-lakh-cr-in-dec",
+   "summary": "Gross GST collection grew on buoyant domestic transactions and imports.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T07:39:26Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T09:39:20Z",
+   "topics": [
+    "GST"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "cbc169323733",
+   "title": "Ola Electric slips to eighth spot as EV two-wheeler sales fall 18% in December",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNajAwc0puSm1mUGYzWGNrc0h4UldveFJfaWNCMFg2WU1sOEhsa2FHemsyNmxFeXM4Y1NPVGxTY0hnTmFESXZ5VlE3MTlyRmNBZEJrTW5Odi1HamNmcnYtek9FOU9ybVZzTm5RenJTZ3FsYlFGX1VRTzFDalRUVktWUFVKNWlRb25RN08zUXE4S3NDWHBvVFk1aGhIQWlOUXY3MzJlVmZTd1BVY19tZFo0b0Z30gGyAUFVX3lxTE1qMDBzSm5KbWZQZjNYY2tzSHhSV294Ul9pY0IwWDZZTWw4SGxrYUd6azI2bEV5czhjU09UbFNjSGdOYURJdnlWUTcxOXJGY0FkQmtNbk52LUdqY2Zydi16T0U5T3JtVnNOblF6clNncWxiUUZfVVFPMUNqVFRWS1ZQVUo1aVFvblE3TzNRcThLc0NYcG9UWTVoaEhBaU5RdjczMmVWZlN3UFVjX21kWjRvRnc?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2027-01-01T07:03:32Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T09:39:20Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "fa6183380229",
+   "title": "UPI transactions hit record high of Rs 32.4 lakh crore in December 2026",
+   "link": "https://yourstory.com/2027/01/upi-transactions-hit-record-high-of-rs-324-lakh-cr-in-december-2026",
+   "summary": "On a year-on-year basis, UPI transaction volume grew 20% in December, while transaction value increased 16%,",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T06:40:37Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T09:39:20Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "9a5925b2d246",
+   "title": "Stock markets begin first trading session of 2027 on bearish note amid sharp rally in oil prices",
+   "link": "https://yourstory.com/2027/01/stock-markets-begin-first-trading-session-of-2027-on-bearish-note",
+   "summary": "The 30-share BSE Sensex declined 281.76 points to 81,967.43 during early trade. The 50-share NSE Nifty dropped 108.70 points to 25,201.20.",
+   "source": "YourStory",
+   "group": "YourStory",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T06:13:08Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T09:39:20Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 1,
+   "val_signals": [
+    "Rates & macro"
+   ]
+  },
+  {
+   "id": "9e341a06e279",
+   "title": "UPI hits record 25.85 Bn transactions in December, monthly volume rises 4.5%",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbjk3YVZRWmMxaXdKZTFIM29RYkFFcktMcS1xSm5uVlVMWnM2X2JDSTJfSE52bFRPdnliSDlzczJnRU9SMWtZa2ZKbFMyNkRoVEhaRUJYZlFmUGJKWERwSlJZSzhFLU5wUUFwZzV4QXA2V3RCWFJrVmgwSm9tSExDNktxWmFaYmtmZHpfbGQwYkVSZzBTaHhWaUd2MUg5V081Ny00RUZMelI3eFXSAasBQVVfeXFMT245N2FWUVpjMWl3SmUxSDNvUWJBRXJLTHEtcUpublZVTFpzNl9iQ0kyX0hOdmxUT3Z5Ykg5c3MyZ0VPUjFrWWtmSmxTMjZEaFRIWkVCWGZRZlBiSlhEcEpSWUs4RS1OcFFBcGc1eEFwNld0QlhSa1ZoMEpvbUhMQzZLcVphWmJrZmR6X2xkMGJFUmcwU2h4VmlHdjFIOVdPNTctNEVGTHpSN3hV?oc=5",
+   "summary": "",
+   "source": "Entrackr",
+   "group": "Entrackr",
+   "category": null,
+   "publisher": "Entrackr",
+   "published": "2027-01-01T05:59:13Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T09:39:20Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "212a22a69440",
    "title": "The government squeezes in one more startup stake before 2027",
