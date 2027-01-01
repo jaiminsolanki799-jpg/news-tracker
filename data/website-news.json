@@ -1,7 +1,7 @@
 {
  "key": "website-news",
  "title": "Startups & Tech",
- "generated_at": "2026-12-31T20:11:08Z",
+ "generated_at": "2027-01-01T01:37:38Z",
  "retention_days": 10,
  "groups": [
   "The CapTable",
@@ -82,11 +82,27 @@
    "ok": true,
    "fetched": 20,
    "kept": 20,
-   "sample_date": "2026-12-31T19:27:58Z",
+   "sample_date": "2027-01-01T00:27:13Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "212a22a69440",
+   "title": "The government squeezes in one more startup stake before 2027",
+   "link": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+   "summary": "The FAA is already paying this AI startup to help untangle air traffic, and now it has a shot at owning up to 10% of it, too.",
+   "source": "TechCrunch",
+   "group": "TechCrunch",
+   "category": null,
+   "publisher": null,
+   "published": "2027-01-01T00:27:13Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
   {
    "id": "a1e8725328a2",
    "title": "AI is coming up with math that even experts find strange",
@@ -137,7 +153,7 @@
   },
   {
    "id": "6afc0a07b990",
-   "title": "The next wave of fusion power startups promise to do it cheaper and faster",
+   "title": "The next wave of fusion power startups promises to do it cheaper and faster",
    "link": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/",
    "summary": "AI promises to enable a new wave of fusion startups to make rapid progress on their plans to make commercial power plants.",
    "source": "TechCrunch",

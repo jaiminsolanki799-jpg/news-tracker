@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Business Desk",
- "generated_at": "2026-12-31T20:11:08Z",
+ "generated_at": "2027-01-01T01:37:38Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -59,7 +59,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-31T18:48:46Z",
+   "sample_date": "2027-01-01T01:30:18Z",
    "error": null
   },
   {
@@ -69,7 +69,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-31T19:53:47Z",
+   "sample_date": "2027-01-01T01:20:17Z",
    "error": null
   },
   {
@@ -79,11 +79,213 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2026-12-31T18:27:55Z",
+   "sample_date": "2027-01-01T01:36:41Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "1c34c1f9d9f4",
+   "title": "KVP interest rate January-March 2027: Government keeps 7.5% unchanged; know when your money will double",
+   "link": "https://www.livemint.com/money/personal-finance/kvp-interest-rate-january-march-2027-government-keeps-7-5-unchanged-know-when-your-money-will-double-11798766460505.html",
+   "summary": "The government has retained the Kisan Vikas Patra interest rate at 7.5% for January-March 2027. Find out when your investment doubles, the maturity period, tax implications and key features of the government-backed savings scheme.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-01T01:36:41Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 1,
+   "val_signals": [
+    "Rates & macro"
+   ]
+  },
+  {
+   "id": "10ed2b91c378",
+   "title": "Cocoa prices fall, but craft chocolate stays premium",
+   "link": "https://www.livemint.com/companies/news/cocoa-prices-fall-but-craft-chocolate-stays-premium-11798710228179.html",
+   "summary": "Rather than pass on cost savings to consumers, brands are betting on gifting, distinctive flavours and quick-commerce sales to drive growth",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-01T01:30:18Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "e18b5ecfbaa0",
+   "title": "Stock market outlook today, Jan 1: Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty cues",
+   "link": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-jan-1-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-cues-11798764324078.html",
+   "summary": "Stock market prediction for Friday, 1 January, 2027: The Indian stock market benchmark indices, Sensex and Nifty 50, are expected to open on a positive note on Friday.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-01T01:20:17Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "fe1c63971661",
+   "title": "Are SBI, HDFC, ICICI and PNB branches closed across India on New Year's Day, 1 January 2027? Check RBI bank holiday list",
+   "link": "https://www.livemint.com/money/personal-finance/are-sbi-hdfc-icici-and-pnb-branches-closed-across-india-on-new-years-day-1-january-2027-check-rbi-bank-holiday-list-11798763768977.html",
+   "summary": "Bank holiday on 1 January 2027: All public and private sector bank branches, including those of SBI, HDFC Bank, ICICI Bank, Axis Bank and PNB, will remain closed in Aizawl, Chennai, Gangtok, Imphal, Itanagar, Kohima, Kolkata, and Shillong on account of New Year's Day.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-01T01:13:37Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [
+    "RBI / banking"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "d2470b89dc13",
+   "title": "Raja Venkatraman recommends three stocks for 1 January",
+   "link": "https://www.livemint.com/market/raja-venkatraman-recommends-three-stocks-for-1-january-11798763762266.html",
+   "summary": "Market expert Raja Venkatraman shares his top stock picks for 1 January. Here’s his technical outlook and trade strategy.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-01T00:50:16Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "4243cf3c56b4",
+   "title": "Stock recommendations for 1 January from MarketSmith India",
+   "link": "https://www.livemint.com/market/stock-market-news/stock-recommendations-for-1-january-from-marketsmith-india-11798719603259.html",
+   "summary": "MarketSmith India reveals its top stock recommendations for today, 1 January. Get expert insights into the best-performing stocks to guide your investment decisions.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-01T00:30:16Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "2db0fcbd019e",
+   "title": "Ola Electric's dealer bet fails to buoy, sales hit new lows",
+   "link": "https://www.livemint.com/companies/bhavish-aggarwal-ola-electric-sales-dealers-electric-twowheeler-11798707341520.html",
+   "summary": "Once India’s largest electric two-wheeler maker, Ola Electric is losing ground in a booming market despite its optimism over a switch to a dealer-led sales model. With its market share shrinking, cash reserves dwindling and losses mounting, the pressure to turn around is growing.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-01T00:30:14Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "e7f9e5c4fe6c",
+   "title": "After Shoffr, can debt-backed mobility fleets make the math work?",
+   "link": "https://www.livemint.com/companies/after-shoffr-can-debt-backed-mobility-fleets-make-the-math-work-11798617556996.html",
+   "summary": "Shoffr’s shutdown highlights the challenges facing India’s asset-heavy mobility startups: high vehicle costs, expensive debt, and difficulty keeping fleets busy. Premium electric cars cost far more to acquire than their fares can recover, while thin utilization and steep depreciation hurt.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-01T00:10:13Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "f232e6c00b7e",
+   "title": "Adani Power’s ₹2 trillion expansion sparks bonanza for L&T, Bhel, other vendors",
+   "link": "https://www.livemint.com/companies/adani-power-45gw-expansion-bhel-lt-btg-orders-kirloskar-brothers-thermal-capex-11798613730484.html",
+   "summary": "Adani Power's ₹2 trillion expansion is bringing big orders for equipment makers, with Bhel and L&T alone securing contracts worth around ₹50,000 crore.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-01T00:05:13Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "c474dc2c25c7",
+   "title": "US Treasury Benchmark Ends the Year at Highest Level Since 1999",
+   "link": "https://www.livemint.com/market/us-treasury-benchmark-ends-the-year-at-highest-level-since-1999-11798754544347.html",
+   "summary": "US Treasury yields jumped on the final trading day of the year as investors faced off against inflationary concerns, with the 10-year rate ending at its highest level in almost three decades.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-31T22:02:23Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "48ed5a2708b4",
+   "title": "Bitcoin Briefly Tops $50,000 on Quantum Security Plan Optimism",
+   "link": "https://www.livemint.com/market/bitcoin-briefly-tops-50-000-on-quantum-security-plan-optimism-11798751906080.html",
+   "summary": "Bitcoin briefly reclaimed the $50,000 price level on the final day of the year, boosted by signs that developers are edging closer to consensus on how to improve security for the original cryptocurrency.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2026-12-31T21:18:25Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "e5beaff2e161",
+   "title": "Indias SpiceJet delays overdue June-quarter results amid funding crisis",
+   "link": "https://www.livemint.com/companies/indias-spicejet-delays-overdue-june-quarter-results-amid-funding-crisis-11798749571447.html",
+   "summary": "SPICEJET-INDIA/RESULTS:India's SpiceJet delays overdue June-quarter results amid funding crisis",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2026-12-31T20:39:31Z",
+   "date_known": true,
+   "first_seen": "2027-01-01T01:37:38Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Funding"
+   ]
+  },
   {
    "id": "afd04964aebb",
    "title": "Dollar posts best year in a decade",
