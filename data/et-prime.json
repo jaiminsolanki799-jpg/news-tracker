@@ -1,7 +1,7 @@
 {
  "key": "et-prime",
  "title": "Business Desk",
- "generated_at": "2027-01-02T00:05:09Z",
+ "generated_at": "2027-01-02T05:58:26Z",
  "retention_days": 10,
  "groups": [
   "ET Prime",
@@ -59,7 +59,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2027-01-01T17:07:06Z",
+   "sample_date": "2027-01-02T05:05:05Z",
    "error": null
   },
   {
@@ -69,7 +69,7 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2027-01-01T16:08:07Z",
+   "sample_date": "2027-01-02T05:49:38Z",
    "error": null
   },
   {
@@ -79,11 +79,412 @@
    "ok": true,
    "fetched": 35,
    "kept": 35,
-   "sample_date": "2027-01-01T17:54:24Z",
+   "sample_date": "2027-01-02T05:27:22Z",
    "error": null
   }
  ],
  "items": [
+  {
+   "id": "b7299ea0b2a6",
+   "title": "US markets: Anthropic’s 74% rally comes with 3 warning signs for OpenAI’s 2027 IPO | What investors should watch",
+   "link": "https://www.livemint.com/market/ipo/us-markets-anthropics-74-rally-comes-with-3-warning-signs-for-openais-2027-ipo-what-investors-should-watch-11798865862286.html",
+   "summary": "Anthropic’s stock performance, upcoming share-sale eligibility and rising computing costs will test investor demand and profitability. Its results could offer a valuation benchmark for OpenAI, which is preparing for a possible 2027 IPO amid rapid revenue growth and substantial operating losses.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-02T05:49:38Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "SEBI / capital markets",
+    "Valuation / M&A"
+   ],
+   "val_score": 4,
+   "val_signals": [
+    "Valuation",
+    "IPO",
+    "Results"
+   ]
+  },
+  {
+   "id": "5fca349c5136",
+   "title": "Buying electronics on EMI in January 2027? Experts explain personal loan and credit card borrowing costs",
+   "link": "https://www.livemint.com/money/personal-finance/buying-electronics-on-emi-in-january-2027-experts-explain-personal-loan-and-credit-card-borrowing-costs-11798866251882.html",
+   "summary": "Buying electronics on EMI in January 2027? Experts explain whether personal loans or credit card EMIs are cheaper, covering interest rates, 18% GST on credit card EMI interest, processing fees, no-cost EMI offers and repayment costs.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-02T05:27:22Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "GST"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "892a6e10b51c",
+   "title": "Merger News: ACC-Ambuja Cements amalgamation becomes effective; check share swap ratio, record date",
+   "link": "https://www.livemint.com/companies/merger-news-acc-ambuja-cements-amalgamation-becomes-effective-check-share-swap-ratio-record-date-11798865708540.html",
+   "summary": "Merger News: Ambuja Cement and ACC merger has become effective from January 1, 2027. The merger record date is January 13. Ambuja Cements and ACC have also fixed the share swap ratio or the merger ratio. ACC will cease to exist as a separate listed company.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-02T05:05:05Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "SEBI / capital markets",
+    "Valuation / M&A"
+   ],
+   "val_score": 8,
+   "val_signals": [
+    "M&A",
+    "Valuation",
+    "Buyback & payout"
+   ]
+  },
+  {
+   "id": "c104e98e0c2e",
+   "title": "Floating Rate Savings Bonds: RBI retains 8.05% interest rate for January-June 2027; here's what investors should know",
+   "link": "https://www.livemint.com/money/personal-finance/floating-rate-savings-bonds-rbi-retains-8-05-interest-rate-for-january-june-2027-heres-what-investors-should-know-11798862783315.html",
+   "summary": "The RBI has kept the interest rate on Floating Rate Savings Bonds unchanged at 8.05% for January-June 2027, retaining the rate from the previous six-month period. The interest rate on these bonds is reset every six months.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-02T04:49:20Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "RBI / banking"
+   ],
+   "val_score": 1,
+   "val_signals": [
+    "Rates & macro"
+   ]
+  },
+  {
+   "id": "51837b52e577",
+   "title": "2027 Market Outlook: SAHI’s Gaurav Arora on top investment themes, hidden opportunities and sectors to watch on D-Street",
+   "link": "https://www.livemint.com/market/stock-market-news/2027-market-outlook-sahi-s-gaurav-arora-on-top-investment-themes-hidden-opportunities-and-sectors-to-watch-on-dstreet-11798862702447.html",
+   "summary": "SAHI’s Gaurav Arora expects 2027 markets to improve after a volatile start, supported by recovering earnings, lower valuations and a possible return of foreign investors. He favors banks, financials, infrastructure and electronics manufacturing, prefers gold among commodities.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-02T04:48:28Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "11b9f6408e50",
+   "title": "Bitcoin’s 2027 comeback: What could revive crypto markets after a bruising year | Experts flag 3 triggers to watch for",
+   "link": "https://www.livemint.com/market/cryptocurrency/bitcoins-2027-comeback-what-could-revive-crypto-markets-after-a-bruising-year-experts-flag-3-triggers-to-watch-for-11798860746958.html",
+   "summary": "Crypto’s 2027 recovery may depend on interest-rate expectations, Bitcoin regaining key price thresholds, and credible upgrades to counter quantum and AI security risks. Industry leaders say practical blockchain adoption could also help drive a comeback.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-02T04:20:43Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "98428abb0df3",
+   "title": "EPFO new notification: What employers and salaried employees need to know about PF administrative charges",
+   "link": "https://www.livemint.com/money/personal-finance/epfo-new-notification-what-employers-and-salaried-employees-need-to-know-about-pf-administrative-charges-11798862556152.html",
+   "summary": "EPFO's latest notification retains the 0.50% PF administrative charge payable by employers. Check the minimum monthly payments of ₹500 and ₹75, the effective date and whether the new EPF rules affect employees' salaries or PF savings.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-02T04:11:20Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "dcc25c7724ec",
+   "title": "Urban Co, Eternal shares: Top 2 stocks to buy on Mon; check expected returns, stop loss, target price by Chandan Taparia",
+   "link": "https://www.livemint.com/market/stock-market-news/urban-co-eternal-shares-top-2-stocks-to-buy-on-mon-check-expected-returns-stop-loss-target-price-by-chandan-taparia-11798860709607.html",
+   "summary": "Nifty 50, Sensex edged lower as Brent crude jumped 7% above $90 a barrel amid heightened Iran war tensions.The Nifty 50 closed at 25,275.50 and the Sensex at 82,154.55. Analyst Chandan Taparia recommended Urban Company and Eternal, with targets of ₹225 and ₹440, respectively.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-02T04:00:26Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "4d8699a8c992",
+   "title": "Legacy small-cap mutual funds: These 7 schemes consistently delivered benchmark-beating returns over 1, 3, 5, 10 years",
+   "link": "https://www.livemint.com/money/personal-finance/legacy-small-cap-mutual-funds-these-7-schemes-consistently-delivered-benchmark-beating-returns-over-1-3-5-10-years-11798857319277.html",
+   "summary": "7 of the 13 small-cap mutual funds have consistently outperformed the benchmark index. Union Small Cap Fund leads the 1-year and 3-year charts with returns of 26.83% and 15.28%, respectively. Quant Small Cap Fund tops the 5-year chart, while Nippon India Small Cap Fund leads over the 10-year period.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-02T03:47:49Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "6e0cf39127c2",
+   "title": "BYD logs weakest sales growth in 6 years as China EV price war intensifies, overseas expansion slows",
+   "link": "https://www.livemint.com/companies/news/byd-logs-weakest-sales-growth-in-6-years-as-china-ev-price-war-intensifies-overseas-expansion-slows-11798858131955.html",
+   "summary": "BYD’s global sales rose just a little in 2026, reaching 4.6 million vehicles, as domestic competition intensified and overseas growth slowed.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-02T03:17:46Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "1396562b4659",
+   "title": "Mumbai brothers eye ₹1,000 crore revenue, IPO by expanding their fashion business that has stayed profitable every year",
+   "link": "https://www.livemint.com/companies/mumbai-brothers-eye-1-000-crore-revenue-ipo-by-expanding-their-fashion-business-that-has-stayed-profitable-every-year-11798859103169.html",
+   "summary": "Brothers Amar and Raghav Pawar founded Mumbai-based fashion brand Powerlook after struggling to find affordable, fashionable T-shirts.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-02T03:09:17Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "SEBI / capital markets"
+   ],
+   "val_score": 4,
+   "val_signals": [
+    "IPO",
+    "Results"
+   ]
+  },
+  {
+   "id": "2a16f1add756",
+   "title": "Bitcoin Stalls Below $50,000 as Geopolitical Tensions Escalate",
+   "link": "https://www.livemint.com/market/bitcoin-stalls-below-50-000-as-geopolitical-tensions-escalate-11798858351525.html",
+   "summary": "Bitcoin dropped below $50,000 on Monday after the US launched an airstrike on military sites in Cuba, adding geopolitical risks to an already fragile market for digital assets.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-02T02:52:31Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "4703cacc3bde",
+   "title": "Sukanya Samriddhi Yojana 2027: 8.2% interest rate retained for Jan-Mar 2027; check deposit, withdrawal and tax benefits",
+   "link": "https://www.livemint.com/money/personal-finance/sukanya-samriddhi-yojana-2027-8-2-interest-rate-retained-for-jan-mar-2027-check-deposit-withdrawal-and-tax-benefits-11798855631533.html",
+   "summary": "The Sukanya Samriddhi Yojana interest rate remains at 8.2% for January-March 2027. Check the latest SSY deposit limits, eligibility, maturity period, partial withdrawal rules and tax benefits before investing in this government-backed savings scheme for your daughter's future.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-02T02:35:10Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 1,
+   "val_signals": [
+    "Rates & macro"
+   ]
+  },
+  {
+   "id": "57e20d4a309a",
+   "title": "Cash-strapped SpiceJet delays June quarterly results to January 30 amid mounting challenges",
+   "link": "https://www.livemint.com/companies/news/cashstrapped-spicejet-delays-june-quarterly-results-to-january-30-amid-mounting-challenges-11798856723186.html",
+   "summary": "Cash-strapped SpiceJet has pushed its June quarter results deadline to January 30, 2027, citing a change in statutory auditors. The delay comes amid mounting financial woes, flight cancellations and employee protests over unpaid salaries.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-02T02:33:24Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "Audit / accounting"
+   ],
+   "val_score": 4,
+   "val_signals": [
+    "Results",
+    "Distress"
+   ]
+  },
+  {
+   "id": "849351210ca6",
+   "title": "Gold rate today Tanishq vs Malabar vs Kalyan Jewellers vs Joyalukkas 2 January; check latest 24k, 22k, 18k gold prices",
+   "link": "https://www.livemint.com/money/personal-finance/gold-rate-today-tanishq-vs-malabar-vs-kalyan-jewellers-vs-joyalukkas-2-january-check-latest-24k-22k-18k-gold-prices-11798853496442.html",
+   "summary": "Gold prices in India are hovering around ₹1.25 lakh per 10 grams. Tanishq has listed its 22k gold price at ₹1,15,850 per 10 grams on 2 January. Check the latest 24k, 22k and 18k gold prices at Tanishq, Malabar Gold and Diamonds, Kalyan Jewellers and Joyalukkas.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-02T02:19:17Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "1439e76e7699",
+   "title": "The Iran war reignites. Markets face a rocky start to 2027.",
+   "link": "https://www.livemint.com/market/stock-market-news/the-iran-war-reignites-markets-face-a-rocky-start-to-2027-11798855097578.html",
+   "summary": "Investors had already begun pricing in the possibility of renewed hostilities on Thursday.",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-02T02:00:44Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "f0f5d26042ea",
+   "title": "Cupid says FY27 revenue could exceed ₹880 crore guidance, PAT to beat ₹275 crore target",
+   "link": "https://www.livemint.com/companies/news/cupid-says-fy27-revenue-could-exceed-880-crore-guidance-pat-to-beat-275-crore-target-11798851944549.html",
+   "summary": "Cupid shares fell as much as 26% after the stock joined India’s derivatives market, giving traders a new way to bet against it. The decline followed a roughly 126-fold gain since 2021.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-02T01:37:43Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 2,
+   "val_signals": [
+    "Results"
+   ]
+  },
+  {
+   "id": "f4d2d08432db",
+   "title": "Gold, silver prices today, 2 January: Check retail rates of 24K, 22K gold, 999 silver in Delhi, Mumbai and Kolkata",
+   "link": "https://www.livemint.com/money/personal-finance/gold-silver-prices-today-2-january-check-retail-rates-of-24k-22k-gold-999-silver-in-delhi-mumbai-and-kolkata-11798590558238.html",
+   "summary": "Gold and silver prices today, 2 January: Check the latest 24K, 22K gold and 999 silver retail rates across Delhi, Mumbai, Kolkata and other major Indian cities, along with MCX market updates.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-02T01:34:55Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "c3fe783ef76d",
+   "title": "Five defence stocks to watch ahead of Budget 2027",
+   "link": "https://www.livemint.com/market/stock-market-news/defence-stocks-india-defence-stocks-budget-2027-11798806985236.html",
+   "summary": "Last year, defence stocks fell across the board as the Budget delivered a smaller-than-expected increase in spending, offered no fresh procurement announcements and raised taxes on futures and options trading. What will this year bring?",
+   "source": "Mint — Markets",
+   "group": "Mint",
+   "category": "Markets",
+   "publisher": null,
+   "published": "2027-01-02T01:30:03Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "SEBI / capital markets",
+    "Budget / policy"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "0705ee80f4e2",
+   "title": "Adani bets ₹2.5 lakh cr on nuclear energy, commits $100 bn to AI data centres in 5-pronged expansion: Details here",
+   "link": "https://www.livemint.com/companies/news/adani-bets-rs-2-5-lakh-cr-on-nuclear-energy-commits-100-bn-to-ai-data-centres-in-5-pronged-expansion-details-here-11798852253577.html",
+   "summary": "Adani Group Chairman Gautam Adani outlined an ambitious expansion into five strategic sectors — nuclear power, artificial intelligence (AI) infrastructure, renewable energy, aluminium and aircraft manufacturing.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-02T01:22:27Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "0dcbf971b07f",
+   "title": "Bank holiday today, 2 January: Are SBI, HDFC and ICICI Bank branches open or closed on Saturday? Check state-wise list",
+   "link": "https://www.livemint.com/money/personal-finance/bank-holiday-today-2-january-are-sbi-hdfc-and-icici-bank-branches-open-or-closed-on-saturday-check-state-wise-list-11798850624153.html",
+   "summary": "Bank holiday today: Bank branches in Aizawl, Kochi, and Thiruvananthapuram will remain closed on 2 January 2027 for New Year's Day celebrations or Mannam Jayanthi. The closure will apply to public and private sector banks, including SBI, HDFC Bank, ICICI Bank, and Punjab National Bank.",
+   "source": "Mint — Money",
+   "group": "Mint",
+   "category": "Money",
+   "publisher": null,
+   "published": "2027-01-02T01:14:57Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "RBI / banking"
+   ],
+   "val_score": 0,
+   "val_signals": []
+  },
+  {
+   "id": "9262807b45b2",
+   "title": "Of a law tweak and Adani’s cement mega merger",
+   "link": "https://www.livemint.com/companies/news/adani-ambuja-acc-cement-holcim-consolidation-ultratech-11798801644229.html",
+   "summary": "The Adani Group has leveraged a 2021 change in India's mining laws to achieve what Swiss giant Holcim couldn't for years: the merger of Ambuja and ACC. Its wider cement consolidation could unlock significant cost savings and sharpen its competitive edge against UltraTech.",
+   "source": "Mint — Companies",
+   "group": "Mint",
+   "category": "Companies",
+   "publisher": null,
+   "published": "2027-01-02T00:10:01Z",
+   "date_known": true,
+   "first_seen": "2027-01-02T05:58:26Z",
+   "topics": [
+    "Valuation / M&A"
+   ],
+   "val_score": 3,
+   "val_signals": [
+    "M&A"
+   ]
+  },
   {
    "id": "fdb86f93d45c",
    "title": "Govt tightens PNG rules: Gas distributors face ₹750 penalty for every missed household target",
@@ -7084,388 +7485,6 @@
    "category": "Money",
    "publisher": null,
    "published": "2026-12-29T12:36:04Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "742be28c9bb6",
-   "title": "Starting your first investment portfolio? 7 costly mistakes young earners must avoid to build long-term wealth",
-   "link": "https://www.livemint.com/money/personal-finance/starting-your-first-investment-portfolio-7-costly-mistakes-young-earners-must-avoid-to-build-long-term-wealth-11798544979709.html",
-   "summary": "Chasing quick gains, overlooking risk, and investing without clear goals can derail even a solid financial plan.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T12:30:24Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "0065e027aafd",
-   "title": "India gold rate forecast 2027: After 33% correction from peak, is a rebound on the cards next year? Experts weigh in",
-   "link": "https://www.livemint.com/market/commodities/india-gold-rate-forecast-2027-after-33-correction-from-peak-is-gold-set-for-a-rebound-next-year-experts-weigh-in-11798544945172.html",
-   "summary": "Gold prices have corrected 33% from their peak, but SBI Funds Management sees 15% upside in a year. Should you buy gold on dips in 2027? Experts share their outlook",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T12:17:43Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "2cd81c5736e5",
-   "title": "360 ONE WAM, Divis Lab, KFin Tech shares: Top 3 stocks to buy; check ratings, target price, stop loss by Jay Thakkar",
-   "link": "https://www.livemint.com/market/stock-market-news/360-one-wam-divis-lab-kfin-tech-shares-top-3-stocks-to-buy-check-ratings-target-price-stop-loss-by-jay-thakkar-11798544773774.html",
-   "summary": "Indian markets fell Tuesday as escalating Middle East tensions and attacks on Strait of Hormuz shipping lifted Brent crude near $91 a barrel. The Nifty 50 lost 0.46% and the Sensex 0.41%, while broad sectoral weakness and oil-related economic concerns weighed on sentiment.",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T12:14:00Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [
-    "SEBI / capital markets"
-   ],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "77d74d16fb98",
-   "title": "₹1.93 lakh cr in inactive accounts: What happens to your money and how to reclaim it — RBI portal, bank rules explained",
-   "link": "https://www.livemint.com/money/193-lakh-cr-in-inactive-accounts-what-happens-to-your-money-and-how-to-reclaim-it-rbi-portal-bank-rules-explained-11798544642008.html",
-   "summary": "Have you forgotten an old bank account? Govt reveals ₹1.93 lakh crore in inactive accounts and explains how banks are tracing rightful owners.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T12:11:43Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [
-    "RBI / banking"
-   ],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "69cf447615d0",
-   "title": "All you need is ₹1 lakh before you even think about complex investments: This one move fixes what most budgets miss",
-   "link": "https://www.livemint.com/money/all-you-need-is-1-lakh-before-you-even-think-about-complex-investments-this-one-move-fixes-what-most-budgets-miss-11798544991605.html",
-   "summary": "Build an emergency fund before exploring riskier investments. Start with a ₹1 lakh milestone, save automatically, and keep the money accessible but separate. Also budget monthly for predictable annual costs.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T11:58:24Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "17b60bc000cc",
-   "title": "Tata Group's 2026 roller coaster: ₹3 lakh crore market-cap loss, TCS selloff and 10 defining events | Experts decode",
-   "link": "https://www.livemint.com/market/stock-market-news/tata-groups-2026-roller-coaster-rs-3-lakh-crore-market-cap-loss-tcs-selloff-and-10-defining-events-experts-decode-11798540573395.html",
-   "summary": "Tata Group’s combined market value fell by about ₹3.02 lakh crore in 2026, with TCS accounting for 88% of the decline, as AI-disruption concerns, subdued technology spending weighed on shares. Other businesses struggled, while the group advanced investments in semiconductors, batteries, aerospace.",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T11:44:28Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [
-    "Valuation / M&A"
-   ],
-   "val_score": 3,
-   "val_signals": [
-    "Valuation"
-   ]
-  },
-  {
-   "id": "fc6216242dc5",
-   "title": "Health insurance checklist for 2027: 5 important things every family should review before the new year begins",
-   "link": "https://www.livemint.com/money/personal-finance/health-insurance-checklist-for-2027-5-important-things-every-family-should-review-before-the-new-year-begins-11798544278480.html",
-   "summary": "Families should review their health insurance before 2027 to check whether their coverage is adequate. Sum insured, waiting periods, exclusions, co-payments, hospital networks and employer-provided cover are five key areas to assess.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T11:40:44Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "871a2790453c",
-   "title": "Ola, Uber, Rapido must get bike taxi permits by January 31: What Maharashtra Govt directive means for operators, drivers",
-   "link": "https://www.livemint.com/companies/news/ola-uber-rapido-must-get-bike-taxi-permits-by-january-31-what-maharashtra-govt-directive-means-for-operators-drivers-11798542035683.html",
-   "summary": "Under the reported January 31 deadline, companies that continue to operate without the necessary permissions could face criminal proceedings. Company owners responsible for unauthorised services could also face action.",
-   "source": "Mint — Companies",
-   "group": "Mint",
-   "category": "Companies",
-   "publisher": null,
-   "published": "2026-12-29T11:32:54Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "b33ec5da74ad",
-   "title": "Saudi Prince Alwaleed’s Kingdom Holding sells $2 billion in global stocks, trims stakes in Meta, Uber, Citigroup",
-   "link": "https://www.livemint.com/market/saudi-prince-alwaleed-s-kingdom-holding-sells-2-billion-in-global-stocks-trims-stakes-in-meta-uber-citigroup-11798540623946.html",
-   "summary": "Saudi Prince Alwaleed bin Talal’s Kingdom Holding has sold over $2 billion in shares across more than 10 global companies, including Meta, Uber, Citigroup and Alibaba. The divestments are part of its strategy to reshape its portfolio and reinvest in new opportunities, including in Saudi Arabia.",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T11:27:17Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [
-    "Valuation / M&A"
-   ],
-   "val_score": 3,
-   "val_signals": [
-    "M&A"
-   ]
-  },
-  {
-   "id": "000379c950b6",
-   "title": "Match Group’s India business revives as Tinder takes dating offline",
-   "link": "https://www.livemint.com/companies/company-results/match-group-s-india-business-revives-as-tinder-takes-dating-offline-11798514485927.html",
-   "summary": "After five years of decline, Match Group’s India revenue surged 89% in FY26 as the Tinder and Hinge owner steps up marketing and explores offline events to attract younger users.",
-   "source": "Mint — Companies",
-   "group": "Mint",
-   "category": "Companies",
-   "publisher": null,
-   "published": "2026-12-29T11:25:24Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "eb50e371548b",
-   "title": "PSU dividend race: IRCTC vs IRCON vs RVNL - Which railway PSU stock to buy ahead of record date? Check technical targets",
-   "link": "https://www.livemint.com/market/stock-market-news/psu-dividend-battle-irctc-vs-ircon-vs-rvnl-which-railway-psu-stock-to-buy-ahead-of-upcoming-record-date-check-techni-11798538996206.html",
-   "summary": "IRCTC, RVNL and IRCON have upcoming dividend record dates, with per-share payouts of ₹6, ₹1 and ₹2, respectively. IRCTC offers the largest dividend. All three railway stocks have fallen over the past year and trade below key moving averages.",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T11:04:44Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 2,
-   "val_signals": [
-    "Buyback & payout"
-   ]
-  },
-  {
-   "id": "0aa03b2f20c6",
-   "title": "Dolby brings world's first standalone cinema to Hyderabad's Mythri Ranga: What audiences can expect - 726 seats & more",
-   "link": "https://www.livemint.com/companies/news/dolby-brings-worlds-first-standalone-cinema-to-hyderabads-mythri-cinema-what-audiences-can-expect-726-seats-m-11798537503140.html",
-   "summary": "Mythri Ranga Cinemas has opened a 726-seat Dolby Cinema in Jeedimetla, Hyderabad. Dolby and its partners describe it as the world’s first standalone Dolby Cinema, combining Dolby Vision and Dolby Atmos in a single-screen theatre.",
-   "source": "Mint — Companies",
-   "group": "Mint",
-   "category": "Companies",
-   "publisher": null,
-   "published": "2026-12-29T10:59:17Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "8022a1ef43ee",
-   "title": "Gold price in India vs global markets: Why Indian investors lost less | Explained",
-   "link": "https://www.livemint.com/money/personal-finance/gold-price-in-india-vs-global-markets-why-indian-investors-lost-less-explained-11798538566063.html",
-   "summary": "Gold Price: India depends heavily on gold imports and international gold is priced in US dollars. This price is converted into rupees, and import duty is added.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T10:46:26Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [
-    "Budget / policy"
-   ],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "c0e285dce71c",
-   "title": "US markets today: Meta shares fall continues in pre-market session; Facebook parent doubles AI investment opting layoffs",
-   "link": "https://www.livemint.com/market/us-markets-today-meta-shares-fall-continues-in-pre-market-session-facebook-parent-doubles-ai-investment-opting-layoffs-11798537174823.html",
-   "summary": "Meta’s layoffs may modestly reduce operating costs, but they offer limited relief as AI-related capital spending surges and free cash flow falls. Analyst Gaurav Sharma says Meta’s stock and the Nasdaq remain more sensitive to AI spending, earnings guidance, interest rates, and returns on investment.",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T10:37:13Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 4,
-   "val_signals": [
-    "Results",
-    "Rates & macro",
-    "Distress"
-   ]
-  },
-  {
-   "id": "10d433d8294d",
-   "title": "Gold price outlook 2027: Prices could hit fresh record highs as US Fed runs out of room to raise interest rates",
-   "link": "https://www.livemint.com/money/personal-finance/gold-price-outlook-2027-prices-could-hit-fresh-record-highs-as-us-fed-runs-out-of-room-to-raise-interest-rates-11798539840800.html",
-   "summary": "Gold prices could hit fresh record highs in 2027 as the US Federal Reserve runs out of room to raise interest rates. Here's how Fed policy, inflation, the dollar and geopolitical risks could shape gold prices and what Indian investors should watch.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T10:33:57Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 1,
-   "val_signals": [
-    "Rates & macro"
-   ]
-  },
-  {
-   "id": "4fbb9fa4f19b",
-   "title": "IBM’s relocation-or-exit move, Microsoft’s voluntary buyouts: What December 31 means for employees",
-   "link": "https://www.livemint.com/companies/news/ibms-relocation-or-exit-move-microsoft-s-voluntary-buyouts-what-december-31-means-for-employees-11798538615540.html",
-   "summary": "The developments come against a backdrop of changing workforce requirements, tighter US immigration policies and efforts by technology companies to adapt their employee base to evolving business needs.",
-   "source": "Mint — Companies",
-   "group": "Mint",
-   "category": "Companies",
-   "publisher": null,
-   "published": "2026-12-29T10:30:42Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "5b142c4cd44b",
-   "title": "FDs for wealth creation: Are fixed deposits the smartest thing for portfolio diversification? Experts weigh in",
-   "link": "https://www.livemint.com/money/personal-finance/fds-for-wealth-creation-are-fixed-deposits-the-smartest-thing-for-portfolio-diversification-experts-weigh-in-11798539329684.html",
-   "summary": "Experts said that fixed deposits give a known return for a fixed period, which can suit an emergency fund or a goal a few years away.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T10:25:18Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "ca32fd069afd",
-   "title": "US markets: Not any AI stock, but this Covid-19 winner is 2026's best performing stock, up 661%; is more steam left?",
-   "link": "https://www.livemint.com/market/stock-market-news/us-markets-not-any-ai-stock-but-this-covid-19-winner-is-2026-best-performing-stock-up-661-is-more-steam-left-11798536466820.html",
-   "summary": "US markets: Moderna shares have surged 661% in 2026, emerging as the best-performing large-cap stock in the US market, but have slipped nearly 17% from their record high. Experts weigh in on whether investors should book profits or hold on to the stock",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T10:16:42Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "29282aa853a6",
-   "title": "Stop using UPI apps for 7 days, and your bank statement will quietly expose a spending habit you didn’t know existed",
-   "link": "https://www.livemint.com/money/stop-using-upi-apps-for-7-days-and-your-bank-statement-will-quietly-expose-a-spending-habit-you-didn-t-know-existed-11798537734725.html",
-   "summary": "A week without UPI payments can help reveal unnoticed spending habits. Use cash for everyday expenses, record purchases you considered making, and compare transaction patterns afterwards.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T09:58:28Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "859b9f80ad17",
-   "title": "BSE vs NSE vs Groww vs Angel One: Motilal Oswal shares target prices after earnings upgrade for capital market stocks",
-   "link": "https://www.livemint.com/market/stock-market-news/bse-vs-nse-vs-groww-vs-angel-one-motilal-oswal-shares-target-prices-after-earnings-upgrade-for-capital-market-stocks-11798537455985.html",
-   "summary": "Capital market stocks: Motilal Oswal has shared a positive outlook on capital market stocks, including BSE, NSE, Groww and Angel One. The brokerage has raised its earnings estimates and shared revised target prices for each stock.",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T09:54:23Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [
-    "SEBI / capital markets"
-   ],
-   "val_score": 3,
-   "val_signals": [
-    "Results",
-    "Ratings"
-   ]
-  },
-  {
-   "id": "3047330e0d24",
-   "title": "Union Budget 2027: Higher tax exemption, home loan deductions, LTCG relief, joint ITR filing — 5 changes experts want",
-   "link": "https://www.livemint.com/money/personal-finance/union-budget-2027-higher-tax-exemption-home-loan-deductions-ltcg-relief-joint-itr-filing-5-changes-experts-want-11798534373034.html",
-   "summary": "Union Budget 2027 expectations include a higher income tax exemption limit, increased home loan deductions, LTCG tax relief, higher Section 80C and 80D limits, and optional joint taxation for married couples.",
-   "source": "Mint — Money",
-   "group": "Mint",
-   "category": "Money",
-   "publisher": null,
-   "published": "2026-12-29T09:51:08Z",
-   "date_known": true,
-   "first_seen": "2026-12-29T13:24:02Z",
-   "topics": [
-    "Income tax",
-    "Budget / policy"
-   ],
-   "val_score": 0,
-   "val_signals": []
-  },
-  {
-   "id": "9c6315ca2250",
-   "title": "HUDCO share price jumps 7%, still down 32% in 2026: Relief rally or fresh uptrend? Check support and resistance levels",
-   "link": "https://www.livemint.com/market/stock-market-news/hudco-share-price-jumps-7-still-down-32-in-2026-relief-rally-or-fresh-uptrend-check-support-and-resistance-levels-11798533667978.html",
-   "summary": "HUDCO shares rose 7% after fresh financing developments, including a $300 million AIIB loan for climate-resilient infrastructure in Amaravati and a ₹5,000 cr commitment to Mumbai’s Dharavi redevelopment. Analysts remain cautious, identifying ₹173–175 as key resistance after a steep 2026 decline.",
-   "source": "Mint — Markets",
-   "group": "Mint",
-   "category": "Markets",
-   "publisher": null,
-   "published": "2026-12-29T09:47:25Z",
    "date_known": true,
    "first_seen": "2026-12-29T13:24:02Z",
    "topics": [],
