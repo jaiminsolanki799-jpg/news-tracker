@@ -35,6 +35,11 @@ jobs:
     steps:
       - name: Check out the repository
         uses: actions/checkout@v5
+        with:
+          # The newest commit of the branch when the job starts, not the commit the
+          # run was queued on. A run that waited its turn behind another refresh
+          # then builds on that refresh's data.
+          ref: ${{ github.ref }}
 
       - name: Fetch feeds
         run: python3 scripts/fetch_news.py
@@ -55,8 +60,16 @@ jobs:
               echo "Data committed."
               exit 0
             fi
-            echo "Push was rejected (attempt $attempt); rebasing on the latest main."
-            git pull --quiet --rebase origin main
+            echo "Push was rejected (attempt $attempt): main has moved since this run started."
+            git fetch --quiet origin main
+            if ! git diff --quiet HEAD~1 FETCH_HEAD -- data; then
+              # Another refresh published while this one ran. Its data is as new as
+              # ours, and the two files cannot be combined line by line.
+              echo "::notice::Another refresh already published newer data. This run's copy is not needed."
+              exit 0
+            fi
+            # Only other files changed on main, so our one data commit moves over cleanly.
+            git rebase --quiet FETCH_HEAD
           done
           echo "::error::Could not push the data commit after 3 attempts."
           exit 1
